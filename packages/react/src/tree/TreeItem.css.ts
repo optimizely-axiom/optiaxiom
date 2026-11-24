@@ -179,6 +179,24 @@ export const icon = recipe({
   ],
 });
 
+/**
+ * The slot after the label, pushed to the end of the row: the option's
+ * `addonAfter`, then the actions button.
+ */
+export const addonAfter = recipe({
+  base: [
+    {
+      alignItems: "center",
+      display: "flex",
+      flex: "none",
+      gap: "8",
+    },
+    style({
+      marginInlineStart: "auto",
+    }),
+  ],
+});
+
 export const actions = recipe({
   base: [
     {
@@ -186,7 +204,6 @@ export const actions = recipe({
       flex: "none",
     },
     style({
-      marginInlineStart: "auto",
       visibility: "hidden",
 
       selectors: {
