@@ -11,6 +11,7 @@ import { useRef, useState } from "react";
 import { Box } from "../box";
 import { EllipsisMenuButton } from "../ellipsis-menu-button";
 import { useTimeout } from "../hooks";
+import { HoverCardAnchorContextProvider } from "../hover-card/HoverCardAnchorContext";
 import { ListboxItemTooltip } from "../listbox/ListboxItemTooltip";
 import { useMessages } from "../locale";
 import { resolveItemProperty } from "../select/SelectContext";
@@ -299,7 +300,10 @@ export function TreeItem({ option }: TreeItemProps) {
                   gap="4"
                   id={addonAfterId}
                 >
-                  {option.addonAfter}
+                  {/* A hover card here opens beside the whole row. */}
+                  <HoverCardAnchorContextProvider anchorRef={rowRef}>
+                    {option.addonAfter}
+                  </HoverCardAnchorContextProvider>
                 </Box>
               )}
 
