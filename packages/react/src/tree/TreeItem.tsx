@@ -66,6 +66,7 @@ export function TreeItem({ option }: TreeItemProps) {
   const canEdit = isEditable(option, onLabelChange);
   const rowRef = useRef<HTMLDivElement>(null);
   const detailId = useId();
+  const addonAfterId = useId();
   const [focused, setFocused] = useState(false);
 
   /**
@@ -96,7 +97,14 @@ export function TreeItem({ option }: TreeItemProps) {
       label={option.label}
       render={
         <Box
-          aria-describedby={option.detail ? detailId : undefined}
+          aria-describedby={
+            [
+              option.detail ? detailId : undefined,
+              option.addonAfter ? addonAfterId : undefined,
+            ]
+              .filter(Boolean)
+              .join(" ") || undefined
+          }
           aria-haspopup={hasActions ? "dialog" : undefined}
           aria-keyshortcuts={hasActions ? "Shift+F10" : undefined}
           {...styles.item()}
@@ -281,40 +289,56 @@ export function TreeItem({ option }: TreeItemProps) {
             </Box>
           )}
 
-          {hasActions && !isEditing && (
-            /**
-             * A shortcut for pointer users to the menu the keyboard opens
-             * with Shift+F10, which the item announces, so it stays out of
-             * the accessibility tree and the tab order.
-             */
-            <Box aria-hidden {...styles.actions({ open: menuOpen })}>
-              <EllipsisMenuButton
-                appearance="subtle"
-                aria-label={messages.Menu}
-                onClick={(event) => {
-                  /**
-                   * UI SDK skips a prevented click, so the item isn't
-                   * selected. Not `stopPropagation`: a click that never
-                   * reaches the document doesn't dismiss the open menu.
-                   */
-                  event.preventDefault();
-                  const item =
-                    event.currentTarget.closest<HTMLElement>(
-                      '[role="treeitem"]',
-                    );
-                  if (item && !menuWasOpenRef.current) {
-                    openMenu(option, item, event.currentTarget, false);
-                  }
-                }}
-                onDoubleClick={(event) => event.stopPropagation()}
-                // Keeps focus on the item.
-                onMouseDown={(event) => event.preventDefault()}
-                onPointerDown={() => {
-                  menuWasOpenRef.current = menuOpen;
-                }}
-                size="sm"
-                tabIndex={-1}
-              />
+          {(option.addonAfter || (hasActions && !isEditing)) && (
+            <Box {...styles.addonAfter()}>
+              {option.addonAfter && (
+                <Box
+                  alignItems="center"
+                  display="flex"
+                  flex="none"
+                  gap="4"
+                  id={addonAfterId}
+                >
+                  {option.addonAfter}
+                </Box>
+              )}
+
+              {hasActions && !isEditing && (
+                /**
+                 * A shortcut for pointer users to the menu the keyboard opens
+                 * with Shift+F10, which the item announces, so it stays out of
+                 * the accessibility tree and the tab order.
+                 */
+                <Box aria-hidden {...styles.actions({ open: menuOpen })}>
+                  <EllipsisMenuButton
+                    appearance="subtle"
+                    aria-label={messages.Menu}
+                    onClick={(event) => {
+                      /**
+                       * UI SDK skips a prevented click, so the item isn't
+                       * selected. Not `stopPropagation`: a click that never
+                       * reaches the document doesn't dismiss the open menu.
+                       */
+                      event.preventDefault();
+                      const item =
+                        event.currentTarget.closest<HTMLElement>(
+                          '[role="treeitem"]',
+                        );
+                      if (item && !menuWasOpenRef.current) {
+                        openMenu(option, item, event.currentTarget, false);
+                      }
+                    }}
+                    onDoubleClick={(event) => event.stopPropagation()}
+                    // Keeps focus on the item.
+                    onMouseDown={(event) => event.preventDefault()}
+                    onPointerDown={() => {
+                      menuWasOpenRef.current = menuOpen;
+                    }}
+                    size="sm"
+                    tabIndex={-1}
+                  />
+                </Box>
+              )}
             </Box>
           )}
         </Box>
