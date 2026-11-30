@@ -1,3 +1,4 @@
+import { FillContext } from "@optiaxiom/icons/internals";
 import { createSlot } from "@radix-ui/react-slot";
 import { useLayoutEffect } from "@radix-ui/react-use-layout-effect";
 import { forwardRef, type ReactNode } from "react";
@@ -19,7 +20,7 @@ export type NavItemProps = BoxProps<
     /**
      * Whether the nav item is currently active. Sets `aria-current="page"`,
      * or `aria-current="true"` in the primary nav while a `SubNav` item is
-     * active.
+     * active. Renders an `@optiaxiom/icons` `icon` filled while active.
      */
     active?: boolean;
     /**
@@ -74,7 +75,9 @@ export const NavItem = forwardRef<HTMLButtonElement, NavItemProps>(
         <>
           {icon ? (
             <Box display="grid" flex="none" placeItems="center" size="lg">
-              <Icon asChild>{icon}</Icon>
+              <FillContext.Provider value={{ filled: active }}>
+                <Icon asChild>{icon}</Icon>
+              </FillContext.Provider>
             </Box>
           ) : (
             <Box flex="none" size="12" />
