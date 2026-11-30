@@ -30,7 +30,9 @@ To set up tests in an app that uses Axiom (Jest or Vitest, jsdom or happy-dom), 
 
 const reactVersion = process.env.REACT_VERSION;
 
-const instructions = `This MCP documents @optiaxiom/react ${reactVersion}. Most components list the release that added them as \`since\`.
+const instructions = `Mandatory Axiom swaps (check every file before finishing): a heading (page, section, card or dialog title) -> Heading with level (plus asChild for a different tag), not bold Text; a bold label that is not a heading stays Text; bordered panel -> Card, not Box with border/rounded; row/column layout -> Group, not Box display="flex"; status pill -> Badge intent, not bg/color. Never write style={{}} or hex colors: use size, w, p, gap and color/bg token props. Behaviour: brief success confirmation -> toaster.create(); dates -> Time; don't repeat component defaults.
+
+This MCP documents @optiaxiom/react ${reactVersion}. Most components list the release that added them as \`since\`.
 
 Projects often resolve an older @optiaxiom/react. When the project's types reject a component or prop documented here, the project may be behind: check the version the package you're editing resolves (its lockfile, or node_modules/@optiaxiom/react/package.json), and if it's older, offer the user an upgrade before building a workaround. If its declared range already allows ${reactVersion}, refreshing the lockfile is enough (e.g. \`npm update @optiaxiom/react\`); otherwise raise the range.
 
