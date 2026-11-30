@@ -16,6 +16,7 @@ patchedDependencies:
   "@dnd-kit/react": patches/@dnd-kit__react.patch
   "@ui-sdk/core": patches/@ui-sdk__core.patch
   "@ui-sdk/react": patches/@ui-sdk__react.patch
+  "@vanilla-extract/rollup-plugin": patches/@vanilla-extract__rollup-plugin.patch
   "@vanilla-extract/sprinkles": patches/@vanilla-extract__sprinkles.patch
   nextra-theme-docs: patches/nextra-theme-docs.patch
   react-docgen-typescript: patches/react-docgen-typescript.patch

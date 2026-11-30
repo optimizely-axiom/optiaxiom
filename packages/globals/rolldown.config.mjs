@@ -49,6 +49,7 @@ export default defineConfig([
         },
         format: "es",
         preserveModules: true,
+        sourcemap: "hidden",
       },
     ],
     plugins: [

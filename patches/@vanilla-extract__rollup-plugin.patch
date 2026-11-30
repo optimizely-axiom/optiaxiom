@@ -1,0 +1,132 @@
+diff --git a/dist/vanilla-extract-rollup-plugin.cjs.dev.js b/dist/vanilla-extract-rollup-plugin.cjs.dev.js
+index f0a93a32eeb7177c853ded5b4cc716959760ce04..7125a56e181c0e77e2b6ad65bfb30845c1a244bd 100644
+--- a/dist/vanilla-extract-rollup-plugin.cjs.dev.js
++++ b/dist/vanilla-extract-rollup-plugin.cjs.dev.js
+@@ -120,6 +120,17 @@ const {
+   dirname,
+   basename
+ } = path.posix;
++// The output is evaluated from the .css.ts file, so no line maps back to it:
++// map every line to the top of the file, which names the file as the source.
++function wholeFileMap(code, filePath) {
++  return {
++    version: 3,
++    names: [],
++    sources: [filePath],
++    mappings: code.split('\n').map(() => 'AAAA').join(';')
++  };
++}
++
+ function vanillaExtractPlugin({
+   identifiers,
+   cwd = process.cwd(),
+@@ -153,9 +164,7 @@ function vanillaExtractPlugin({
+         });
+         return {
+           code: transformedCode,
+-          map: {
+-            mappings: ''
+-          }
++          map: wholeFileMap(transformedCode, id.split('?')[0])
+         };
+       }
+       const {
+@@ -177,9 +186,7 @@ function vanillaExtractPlugin({
+       });
+       return {
+         code: output,
+-        map: {
+-          mappings: ''
+-        }
++        map: wholeFileMap(output, filePath)
+       };
+     },
+     // Resolve .css to external module
+diff --git a/dist/vanilla-extract-rollup-plugin.cjs.prod.js b/dist/vanilla-extract-rollup-plugin.cjs.prod.js
+index 1742d7b1a4b5b7d8d0d662c3bf871cfa560af158..30d973090bd3ffaf5bc90d6f462c322bcaf609dd 100644
+--- a/dist/vanilla-extract-rollup-plugin.cjs.prod.js
++++ b/dist/vanilla-extract-rollup-plugin.cjs.prod.js
+@@ -120,6 +120,17 @@ const {
+   dirname,
+   basename
+ } = path.posix;
++// The output is evaluated from the .css.ts file, so no line maps back to it:
++// map every line to the top of the file, which names the file as the source.
++function wholeFileMap(code, filePath) {
++  return {
++    version: 3,
++    names: [],
++    sources: [filePath],
++    mappings: code.split('\n').map(() => 'AAAA').join(';')
++  };
++}
++
+ function vanillaExtractPlugin({
+   identifiers,
+   cwd = process.cwd(),
+@@ -152,9 +163,7 @@ function vanillaExtractPlugin({
+         });
+         return {
+           code: transformedCode,
+-          map: {
+-            mappings: ''
+-          }
++          map: wholeFileMap(transformedCode, id.split('?')[0])
+         };
+       }
+       const {
+@@ -176,9 +185,7 @@ function vanillaExtractPlugin({
+       });
+       return {
+         code: output,
+-        map: {
+-          mappings: ''
+-        }
++        map: wholeFileMap(output, filePath)
+       };
+     },
+     // Resolve .css to external module
+diff --git a/dist/vanilla-extract-rollup-plugin.esm.js b/dist/vanilla-extract-rollup-plugin.esm.js
+index 3a67c47bf3bc86b48dfe351216f5a00340a06027..202d9007154c703fbc171604b80499bf0f102474 100644
+--- a/dist/vanilla-extract-rollup-plugin.esm.js
++++ b/dist/vanilla-extract-rollup-plugin.esm.js
+@@ -112,6 +112,17 @@ const {
+   dirname,
+   basename
+ } = posix;
++// The output is evaluated from the .css.ts file, so no line maps back to it:
++// map every line to the top of the file, which names the file as the source.
++function wholeFileMap(code, filePath) {
++  return {
++    version: 3,
++    names: [],
++    sources: [filePath],
++    mappings: code.split('\n').map(() => 'AAAA').join(';')
++  };
++}
++
+ function vanillaExtractPlugin({
+   identifiers,
+   cwd = process.cwd(),
+@@ -145,9 +156,7 @@ function vanillaExtractPlugin({
+         });
+         return {
+           code: transformedCode,
+-          map: {
+-            mappings: ''
+-          }
++          map: wholeFileMap(transformedCode, id.split('?')[0])
+         };
+       }
+       const {
+@@ -169,9 +178,7 @@ function vanillaExtractPlugin({
+       });
+       return {
+         code: output,
+-        map: {
+-          mappings: ''
+-        }
++        map: wholeFileMap(output, filePath)
+       };
+     },
+     // Resolve .css to external module

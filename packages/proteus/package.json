@@ -10,6 +10,7 @@
   "version": "3.12.1",
   "files": [
     "dist/**",
+    "!dist/**/*.map",
     "LICENSE"
   ],
   "license": "Apache-2.0",
