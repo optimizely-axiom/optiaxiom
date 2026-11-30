@@ -10,6 +10,7 @@ import { Text } from "../text";
 import { Transition, TransitionGroup } from "../transition";
 import * as styles from "./TooltipContent.css";
 import { useTooltipContext } from "./TooltipContext";
+import { useTooltipScope } from "./useTooltipScope";
 
 export type TooltipContentProps = ExcludeProps<
   BoxProps<typeof RadixTooltip.Content, styles.ContentVariants>,
@@ -58,6 +59,7 @@ export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(
                 ref={ref}
                 side={side}
                 sideOffset={4}
+                {...useTooltipScope()}
               >
                 <Text asChild fontSize="sm">
                   <div>{children}</div>
@@ -67,6 +69,7 @@ export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(
                   fill={theme.colors["bg.default.inverse"]}
                   height={4}
                   width={8}
+                  {...useTooltipScope()}
                 />
               </RadixTooltip.Content>
             </Box>

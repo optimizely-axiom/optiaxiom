@@ -154,6 +154,7 @@
     "./ToastProvider": "./dist/components/ToastProvider.js",
     "./ToggleButton": "./dist/components/ToggleButton.js",
     "./Tooltip": "./dist/components/Tooltip.js",
+    "./TooltipAnchor": "./dist/components/TooltipAnchor.js",
     "./TooltipContent": "./dist/components/TooltipContent.js",
     "./TooltipProvider": "./dist/components/TooltipProvider.js",
     "./TooltipRoot": "./dist/components/TooltipRoot.js",

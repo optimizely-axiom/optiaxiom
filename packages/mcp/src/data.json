@@ -122213,6 +122213,26 @@
         {
           "code": [
             {
+              "content": "import { IconFileLines } from \"@optiaxiom/icons\";\nimport {\n  Group,\n  Link,\n  Text,\n  TooltipAnchor,\n  TooltipContent,\n  TooltipRoot,\n  TooltipTrigger,\n} from \"@optiaxiom/react\";\n\nexport function App() {\n  return (\n    <TooltipRoot>\n      <TooltipAnchor asChild>\n        <Group\n          alignItems=\"center\"\n          border=\"1\"\n          fontSize=\"md\"\n          gap=\"8\"\n          p=\"12\"\n          rounded=\"md\"\n          w=\"224\"\n        >\n          <IconFileLines />\n          <TooltipTrigger asChild>\n            <Link href=\"data:,\">\n              <Text truncate>Quarterly business review materials</Text>\n            </Link>\n          </TooltipTrigger>\n        </Group>\n      </TooltipAnchor>\n      <TooltipContent side=\"right\">\n        Quarterly business review materials for the leadership team\n      </TooltipContent>\n    </TooltipRoot>\n  );\n}\n",
+              "filename": "App.tsx"
+            }
+          ],
+          "components": [
+            "Group",
+            "Link",
+            "Text",
+            "TooltipAnchor",
+            "TooltipContent",
+            "TooltipRoot",
+            "TooltipTrigger"
+          ],
+          "title": "anchor-usage",
+          "description": "Compose `TooltipRoot`, `TooltipTrigger` and `TooltipContent` and wrap a larger element in `TooltipAnchor` to place the tooltip against that element instead of the trigger, such as beside a whole row while only its label opens it.",
+          "heading": "Anchor"
+        },
+        {
+          "code": [
+            {
               "content": "\"use client\";\n\nimport type { ComponentPropsWithoutRef } from \"react\";\n\nimport { Group, Link, Text, Tooltip } from \"@optiaxiom/react\";\n\nexport function App({\n  auto = true,\n}: Pick<ComponentPropsWithoutRef<typeof Tooltip>, \"auto\">) {\n  return (\n    <Group\n      alignItems=\"start\"\n      flexDirection=\"column\"\n      fontSize=\"md\"\n      gap=\"16\"\n      w=\"224\"\n    >\n      <Tooltip\n        auto={auto}\n        content=\"The quick brown fox jumps over the lazy dog.\"\n      >\n        <Link href=\"data:,\">\n          <Text lineClamp=\"1\">\n            The quick brown fox jumps over the lazy dog.\n          </Text>\n        </Link>\n      </Tooltip>\n      <Tooltip auto={auto} content=\"Sample non-clipped link\">\n        <Link href=\"data:,\">Sample non-clipped link</Link>\n      </Tooltip>\n    </Group>\n  );\n}\n",
               "filename": "App.tsx"
             }

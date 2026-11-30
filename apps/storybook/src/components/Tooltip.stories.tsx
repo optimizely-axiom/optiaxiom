@@ -8,6 +8,10 @@ import {
   Switch,
   Text,
   Tooltip,
+  TooltipAnchor,
+  TooltipContent,
+  TooltipRoot,
+  TooltipTrigger,
 } from "@optiaxiom/react";
 import { useState } from "react";
 import { expect, screen, userEvent, waitFor } from "storybook/test";
@@ -201,4 +205,47 @@ export const LongContent: Story = {
       "This is a really long piece of tooltip content to check how the text is wrapped.",
     defaultOpen: true,
   },
+};
+
+export const Anchor: Story = {
+  play: async ({ canvas }) => {
+    await userEvent.hover(canvas.getByRole("button", { name: "Info" }));
+    const tooltip = await screen.findByRole("tooltip", {
+      name: "Shown beside the card",
+    });
+
+    // The tooltip opens beside the anchor, not beside the trigger.
+    const card = canvas.getByTestId("card").getBoundingClientRect();
+    await waitFor(async () => {
+      const rect = tooltip.getBoundingClientRect();
+      await expect(rect.left).toBeGreaterThanOrEqual(card.right);
+      await expect(rect.top + rect.height / 2).toBeCloseTo(
+        card.top + card.height / 2,
+        0,
+      );
+    });
+  },
+  render: () => (
+    <TooltipRoot>
+      <TooltipAnchor asChild>
+        <Group
+          alignItems="center"
+          border="1"
+          data-testid="card"
+          gap="8"
+          p="16"
+          rounded="md"
+          w="224"
+        >
+          <Text flex="1">Quarterly review</Text>
+          <TooltipTrigger asChild>
+            <Button appearance="subtle" size="sm">
+              Info
+            </Button>
+          </TooltipTrigger>
+        </Group>
+      </TooltipAnchor>
+      <TooltipContent side="right">Shown beside the card</TooltipContent>
+    </TooltipRoot>
+  ),
 };
