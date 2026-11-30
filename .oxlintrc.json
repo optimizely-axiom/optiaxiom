@@ -345,7 +345,7 @@
     {
       "files": ["**/*.tsx"],
       "rules": {
-        "local/compat-react-display-name": "error",
+        "react/display-name": "error",
         "local/compat-react-no-deprecated": "error",
         "local/compat-react-prop-types": "error",
         "local/consistent-recipe-sprinkles": "error",
