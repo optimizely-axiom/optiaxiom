@@ -11,15 +11,21 @@ import { useRef, useState } from "react";
 import { Box } from "../box";
 import { EllipsisMenuButton } from "../ellipsis-menu-button";
 import { useTimeout } from "../hooks";
+import { ListboxItemTooltip } from "../listbox/ListboxItemTooltip";
 import { useMessages } from "../locale";
 import { resolveItemProperty } from "../select/SelectContext";
 import { Spinner } from "../spinner";
 import { Text } from "../text";
+import {
+  TooltipAnchor,
+  TooltipContent,
+  TooltipRoot,
+  TooltipTrigger,
+} from "../tooltip";
 import { TransitionGlobalConfig } from "../transition";
 import { isEditable, type TreeOption, useTreeContext } from "./TreeContext";
 import * as styles from "./TreeItem.css";
 import { TreeItemEditor } from "./TreeItemEditor";
-import { TreeItemTooltip } from "./TreeItemTooltip";
 import { TreeLoadMore } from "./TreeLoadMore";
 
 export type TreeItemProps = {
@@ -200,12 +206,7 @@ export function TreeItem({ option }: TreeItemProps) {
       }
       value={option.value}
     >
-      <TreeItemTooltip
-        disabledReason={disabledReason}
-        editing={isEditing}
-        highlighted={focused}
-        label={option.label}
-      >
+      <ListboxItemTooltip content={disabledReason} highlighted={focused}>
         <Box
           onDoubleClick={() => {
             if (canEdit) {
@@ -245,14 +246,33 @@ export function TreeItem({ option }: TreeItemProps) {
               }}
             />
           ) : (
-            /* The item's accessible name: the label alone. */
-            <UiTreeItemLabel
-              render={
-                <Text asChild truncate>
-                  <span>{option.label}</span>
-                </Text>
-              }
-            />
+            /**
+             * The item's accessible name: the label alone. Hovering a
+             * truncated label shows it in full beside the row. Hoverable
+             * content is off: the end of the row lies on the way to the
+             * tooltip, and would keep it open over the actions.
+             */
+            <TooltipRoot auto disableHoverableContent>
+              <TooltipAnchor virtualRef={rowRef} />
+              <UiTreeItemLabel
+                render={
+                  /**
+                   * Inside `render`: UI SDK parts don't forward refs, and
+                   * `auto` measures the element the trigger ref points at.
+                   */
+                  <TooltipTrigger asChild>
+                    <Text asChild truncate>
+                      <span>{option.label}</span>
+                    </Text>
+                  </TooltipTrigger>
+                }
+              />
+              {!disabledReason && (
+                <TooltipContent disableHoverableContent side="right">
+                  {option.label}
+                </TooltipContent>
+              )}
+            </TooltipRoot>
           )}
 
           {option.detail && (
@@ -298,7 +318,7 @@ export function TreeItem({ option }: TreeItemProps) {
             </Box>
           )}
         </Box>
-      </TreeItemTooltip>
+      </ListboxItemTooltip>
 
       {children && (
         <UiTreeGroup
