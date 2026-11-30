@@ -9,7 +9,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import postcss from "postcss";
-import { defineConfig } from "rolldown";
+import { defineConfig, RolldownMagicString } from "rolldown";
 import { dts } from "rolldown-plugin-dts";
 
 const env = process.env.NODE_ENV ?? "development";
@@ -104,6 +104,7 @@ function getConfig({ input, plugins = [] }) {
           },
           format: "es",
           preserveModules: true,
+          sourcemap: "hidden",
         },
       ],
       plugins: [
@@ -114,7 +115,16 @@ function getConfig({ input, plugins = [] }) {
             const directives = chunk.moduleIds.some(
               (id) => this.getModuleInfo(id)?.meta.preserveDirectives,
             );
-            return directives ? '"use client";\n' + code : code;
+            if (!directives) {
+              return null;
+            }
+            const output = new RolldownMagicString(code).prepend(
+              '"use client";\n',
+            );
+            return {
+              code: output.toString(),
+              map: output.generateMap({ hires: true }).toString(),
+            };
           },
           transform(code, id) {
             if (
@@ -122,7 +132,13 @@ function getConfig({ input, plugins = [] }) {
               id.endsWith(".tsx") ||
               id.includes("node_modules/@mantine/hooks")
             ) {
-              return { code, meta: { preserveDirectives: "client" } };
+              // `map: null` keeps the source map: the code is unchanged, and an omitted
+              // map would drop it.
+              return {
+                code,
+                map: null,
+                meta: { preserveDirectives: "client" },
+              };
             }
 
             return null;
@@ -147,7 +163,14 @@ function getConfig({ input, plugins = [] }) {
             if (!code.includes(search)) {
               throw new Error("Could not find sprinkles imports to rewrite");
             }
-            return code.replace(search, replace);
+            const output = new RolldownMagicString(code).replace(
+              search,
+              replace,
+            );
+            return {
+              code: output.toString(),
+              map: output.generateMap({ hires: true, source: id }).toString(),
+            };
           },
         },
         env === "production" && stylePlugin(),

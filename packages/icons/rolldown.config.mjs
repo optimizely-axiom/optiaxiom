@@ -125,6 +125,7 @@ export default defineConfig([
         dir: "dist/esm",
         format: "es",
         preserveModules: true,
+        sourcemap: "hidden",
       },
     ],
     plugins: [
