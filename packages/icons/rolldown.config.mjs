@@ -21,6 +21,7 @@ const external = new RegExp(
 // generates one file per icon in `src/entries`.
 const input = {
   index: "src/index.ts",
+  internals: "src/internals.ts",
   ...Object.fromEntries(
     readdirSync("src/entries").map((file) => [
       basename(file, ".ts"),
@@ -130,6 +131,26 @@ export default defineConfig([
     ],
     plugins: [
       materialSymbolsPlugin(),
+      {
+        // The cjs chunks drop module-level directives, so add "use client"
+        // back to any chunk that bundles a client module.
+        name: "preserve-directives",
+        renderChunk(code, chunk) {
+          if (code.startsWith('"use client";')) {
+            return null;
+          }
+          const directives = chunk.moduleIds.some(
+            (id) => this.getModuleInfo(id)?.meta.preserveDirectives,
+          );
+          return directives ? '"use client";\n' + code : null;
+        },
+        transform(code) {
+          if (code.startsWith('"use client";')) {
+            return { code, map: null, meta: { preserveDirectives: "client" } };
+          }
+          return null;
+        },
+      },
       {
         generateBundle() {
           this.emitFile({

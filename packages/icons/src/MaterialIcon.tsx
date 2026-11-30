@@ -1,5 +1,8 @@
-import { type ComponentPropsWithoutRef, forwardRef } from "react";
+"use client";
 
+import { type ComponentPropsWithoutRef, forwardRef, useContext } from "react";
+
+import { FillContext } from "./internals";
 import "./MaterialIcon.css";
 
 const ICON_CLASSNAME = "_9939fd78";
@@ -54,7 +57,7 @@ export const MaterialIcon = forwardRef<SVGSVGElement, MaterialIconProps>(
   (
     {
       className,
-      filled = false,
+      filled: filledProp,
       filledPath,
       size,
       style,
@@ -63,6 +66,8 @@ export const MaterialIcon = forwardRef<SVGSVGElement, MaterialIconProps>(
     },
     ref,
   ) => {
+    const context = useContext(FillContext);
+    const filled = filledProp ?? context.filled ?? false;
     const resolved = size !== undefined ? resolveSize(size) : undefined;
 
     return (

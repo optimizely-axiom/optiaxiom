@@ -1840,6 +1840,11 @@
       "import": "./dist/esm/IconXmark.js",
       "require": "./dist/cjs/IconXmark.js"
     },
+    "./internals": {
+      "types": "./dist/internals.d.ts",
+      "import": "./dist/esm/internals.js",
+      "require": "./dist/cjs/internals.js"
+    },
     "./package.json": "./package.json"
   },
   "sideEffects": [
