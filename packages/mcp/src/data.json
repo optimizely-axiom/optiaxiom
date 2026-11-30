@@ -7853,6 +7853,10 @@
           ],
           "responsive": true
         },
+        "presence": {
+          "description": "Show a status dot in the corner of the avatar.",
+          "enum": ["paused", "away", "busy", "deactivated", "offline", "online"]
+        },
         "pt": {
           "description": "Set the element's top padding. Only accepts predefined spacing tokens.",
           "enum": [
@@ -8043,6 +8047,18 @@
           "title": "group-usage",
           "description": "Use the `<AvatarGroup />` component to stack avatars together.",
           "heading": "Grouping avatars"
+        },
+        {
+          "code": [
+            {
+              "content": "\"use client\";\n\nimport type { ComponentPropsWithRef } from \"react\";\n\nimport { Avatar } from \"@optiaxiom/react\";\n\nexport function App({\n  presence = \"online\",\n}: Pick<ComponentPropsWithRef<typeof Avatar>, \"presence\">) {\n  return (\n    <Avatar\n      name=\"John Snow\"\n      presence={presence}\n      src=\"https://i.pravatar.cc/150?img=7\"\n    />\n  );\n}\n",
+              "filename": "App.tsx"
+            }
+          ],
+          "components": ["Avatar"],
+          "title": "presence-usage",
+          "description": "Use the `presence` prop to show a status dot in the corner of the avatar. Screen readers announce the dot as an image labeled with the status.",
+          "heading": "Presence"
         },
         {
           "code": [
@@ -131625,7 +131641,7 @@
     "Avatar": {
       "components": ["Avatar"],
       "name": "Avatar",
-      "source": "import { describe, it } from \"vitest\";\n\nimport { render, screen } from \"../../vitest.rtl\";\nimport { Avatar } from \"./Avatar\";\n\ndescribe(\"Avatar component\", () => {\n  describe(\"Avatar fallback\", () => {\n    it(\"should render children if only children is provided\", async () => {\n      render(<Avatar>TH</Avatar>);\n      await screen.findByText(\"TH\");\n    });\n\n    it(\"should render initials if name is provided and children is not\", async () => {\n      render(<Avatar name=\"Mary Celine\" />);\n      await screen.findByText(\"MC\");\n    });\n\n    it(\"should render children if name is provided but children is also set\", async () => {\n      render(<Avatar name=\"Mary Celine\">TH</Avatar>);\n      await screen.findByText(\"TH\");\n    });\n  });\n});\n"
+      "source": "import { describe, it } from \"vitest\";\n\nimport { render, screen } from \"../../vitest.rtl\";\nimport { Avatar } from \"./Avatar\";\n\ndescribe(\"Avatar component\", () => {\n  describe(\"Avatar fallback\", () => {\n    it(\"should render children if only children is provided\", async () => {\n      render(<Avatar>TH</Avatar>);\n      await screen.findByText(\"TH\");\n    });\n\n    it(\"should render initials if name is provided and children is not\", async () => {\n      render(<Avatar name=\"Mary Celine\" />);\n      await screen.findByText(\"MC\");\n    });\n\n    it(\"should render children if name is provided but children is also set\", async () => {\n      render(<Avatar name=\"Mary Celine\">TH</Avatar>);\n      await screen.findByText(\"TH\");\n    });\n  });\n\n  it(\"should announce the presence status\", async () => {\n    render(<Avatar name=\"Mary Celine\" presence=\"away\" />);\n    await screen.findByRole(\"img\", { name: \"Away\" });\n  });\n});\n"
     },
     "Box": {
       "components": ["Box"],
