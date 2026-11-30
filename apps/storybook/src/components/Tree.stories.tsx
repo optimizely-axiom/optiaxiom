@@ -93,10 +93,13 @@ export const LongLabels: Story = {
     options: [
       page("home", "Home", [
         page("blog", "Blog"),
-        page(
-          "launch",
-          "Spring product launch announcement for enterprise customers",
-        ),
+        {
+          ...page(
+            "launch",
+            "Spring product launch announcement for enterprise customers",
+          ),
+          actions: [{ label: "Delete" }],
+        },
         page(
           "review",
           "Quarterly business review materials for the leadership team",
@@ -109,10 +112,21 @@ export const LongLabels: Story = {
       ]),
     ],
   },
-  play: async ({ canvas }) => {
+  // The play context userEvent tracks the pointer, so leaving the label fires.
+  play: async ({ canvas, userEvent }) => {
     await userEvent.hover(canvas.getByText(/^Spring product launch/));
     await expect(await screen.findByRole("tooltip")).toHaveTextContent(
       "Spring product launch announcement for enterprise customers",
+    );
+
+    // The tooltip closes once the pointer is on the actions button.
+    await userEvent.hover(
+      within(
+        canvas.getByRole("treeitem", { name: /^Spring product launch/ }),
+      ).getByLabelText("Menu"),
+    );
+    await waitFor(() =>
+      expect(screen.queryByRole("tooltip")).not.toBeInTheDocument(),
     );
   },
 };
