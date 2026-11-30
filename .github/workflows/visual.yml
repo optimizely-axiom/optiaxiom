@@ -28,10 +28,24 @@ jobs:
           pnpm install
           pnpm exec playwright install
           pnpm build
+          pnpm -F @optiaxiom/storybook build
 
       - uses: chromaui/action@latest
         with:
-          buildScriptName: build
           exitZeroOnChanges: true
+          # Build inputs that no dist source map names, so
+          # scripts/trace-sources.mjs cannot trace them. A change to any of
+          # them snapshots every story.
+          externals: |
+            packages/*/rolldown.config.mjs
+            packages/*/plugins/**
+            packages/icons/custom/**
+            packages/icons/icons.json
+            packages/icons/scripts/**
+            packages/icons/src/MaterialIcon.css
+            packages/proteus/src/proteus-bridge/openai-shim.ts
+            packages/react/.browserslistrc
+          onlyChanged: true
           projectToken: chpt_1768d7812fc589a
+          storybookBuildDir: storybook-static
           workingDir: apps/storybook
