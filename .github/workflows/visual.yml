@@ -48,4 +48,8 @@ jobs:
           onlyChanged: true
           projectToken: chpt_1768d7812fc589a
           storybookBuildDir: storybook-static
+          # Storybook imports nothing from the docs site. Untraced, a docs
+          # package.json the baseline lacks cannot fail the dependency check
+          # that otherwise snapshots every story.
+          untraced: apps/docs/**
           workingDir: apps/storybook
