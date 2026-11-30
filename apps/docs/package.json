@@ -8,7 +8,7 @@
     "postbuild": "node build-search-index.mjs"
   },
   "devDependencies": {
-    "@cfworker/json-schema": "^4.1.6",
+    "@cfworker/json-schema": "^4.1.7",
     "@faker-js/faker": "^10.6.0",
     "@monaco-editor/react": "^4.7.0",
     "@optiaxiom/icons": "workspace:^",
@@ -17,7 +17,7 @@
     "@optiaxiom/shared": "workspace:^",
     "@radix-ui/react-visually-hidden": "1.2.12",
     "@stackblitz/sdk": "^1.11.1",
-    "@tabler/icons-react": "^3.52.0",
+    "@tabler/icons-react": "^3.53.0",
     "@tanstack/react-table": "^9.3.1",
     "@types/cssesc": "^3.0.2",
     "better-opn": "^3.0.2",
@@ -38,7 +38,7 @@
     "react-dom": "^18.3.1",
     "react-hook-form": "^7.92.0",
     "react-select": "^5.10.2",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "unist-util-visit": "^5.2.0"
   }
 }

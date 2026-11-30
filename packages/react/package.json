@@ -391,7 +391,7 @@
     "test": "vitest"
   },
   "dependencies": {
-    "@cfworker/json-schema": "^4.1.6",
+    "@cfworker/json-schema": "^4.1.7",
     "@optiaxiom/globals": "workspace:^",
     "@optiaxiom/icons": "workspace:^",
     "@radix-ui/react-arrow": "1.1.16",
@@ -433,7 +433,7 @@
     "react-day-picker": "^10.0.2",
     "react-remove-scroll": "^2.7.2",
     "react-resizable-panels": "^3.0.6",
-    "recharts": "^3.11.0",
+    "recharts": "^3.11.2",
     "use-sync-external-store": "^1.7.0"
   },
   "devDependencies": {
@@ -447,14 +447,14 @@
     "@mantine/hooks": "^8.3.18",
     "@preact/signals-core": "^1.14.5",
     "@tanstack/react-table": "^9.3.1",
-    "@types/node": "^22.20.5",
+    "@types/node": "^22.20.7",
     "@types/use-sync-external-store": "^1.7.0",
     "@ui-sdk/core": "0.1.0-beta.13",
     "@ui-sdk/react": "0.1.0-beta.13",
     "@vanilla-extract/css": "^1.21.3",
     "@vanilla-extract/sprinkles": "^1.7.1",
-    "autoprefixer": "^10.7.0",
-    "postcss": "^8.5.33",
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.34",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
