@@ -1,7 +1,12 @@
 import { theme } from "@optiaxiom/globals";
 
 import { rem } from "../utils";
-import { recipe, type RecipeVariants, style } from "../vanilla-extract";
+import {
+  createVar,
+  recipe,
+  type RecipeVariants,
+  style,
+} from "../vanilla-extract";
 
 import * as styles from "./AvatarGroup.css";
 
@@ -13,10 +18,10 @@ export const avatar = recipe({
       flex: "none",
       fontWeight: "500",
       justifyContent: "center",
-      overflow: "hidden",
       rounded: "full",
     },
     style({
+      position: "relative",
       userSelect: "none",
 
       selectors: {
@@ -149,6 +154,7 @@ export const fallback = recipe({
     alignItems: "center",
     display: "flex",
     justifyContent: "center",
+    overflow: "hidden",
     rounded: "inherit",
     size: "full",
     textTransform: "uppercase",
@@ -174,4 +180,83 @@ export const icon = recipe({
   },
 });
 
+const diameterVar = createVar();
+const ringVar = createVar();
+const small = style({
+  vars: { [diameterVar]: rem("6px"), [ringVar]: rem("1.5px") },
+});
+const medium = style({
+  vars: { [diameterVar]: rem("10px"), [ringVar]: rem("2px") },
+});
+const large = style({
+  vars: { [diameterVar]: rem("12px"), [ringVar]: rem("2px") },
+});
+const huge = style({
+  vars: { [diameterVar]: rem("20px"), [ringVar]: rem("2px") },
+});
+
+export const presence = recipe({
+  base: [
+    {
+      alignItems: "center",
+      bg: "current",
+      display: "flex",
+      justifyContent: "center",
+      pointerEvents: "none",
+      rounded: "full",
+      // Keeps the dot above the next avatar in an AvatarGroup.
+      z: "10",
+    },
+    style({
+      // Centers the dot on the circle edge at 45 degrees, r(1 - 1/sqrt(2)) in
+      // from each side, so it overlaps the avatar at every size.
+      bottom: `calc(14.645% - ${diameterVar} / 2)`,
+      boxShadow: `0 0 0 ${ringVar} ${theme.colors["bg.default"]}`,
+      height: diameterVar,
+      position: "absolute",
+      right: `calc(14.645% - ${diameterVar} / 2)`,
+      width: diameterVar,
+    }),
+  ],
+  variants: {
+    /**
+     * Match the dot to the avatar size.
+     */
+    size: {
+      "2xs": small,
+      xs: small,
+      sm: small,
+      md: medium,
+      lg: medium,
+      xl: large,
+      "3xl": huge,
+    },
+    /**
+     * Show the presence status of the user.
+     */
+    status: {
+      away: { color: "fg.warning" },
+      busy: { color: "fg.error" },
+      deactivated: { color: "fg.error" },
+      offline: { color: "fg.tertiary" },
+      online: { color: "fg.success" },
+      paused: { color: "fg.tertiary" },
+    },
+  },
+});
+
+export const cross = recipe({
+  base: [
+    {
+      // Dark on the lighter dark-theme dots, white on the light-theme ones.
+      color: "fg.default.inverse",
+    },
+    style({
+      height: `calc(${diameterVar} * 0.6)`,
+      width: `calc(${diameterVar} * 0.6)`,
+    }),
+  ],
+});
+
 export type AvatarVariants = RecipeVariants<typeof avatar>;
+export type PresenceVariants = RecipeVariants<typeof presence>;
