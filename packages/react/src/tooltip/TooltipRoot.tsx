@@ -1,8 +1,14 @@
 import * as RadixTooltip from "@radix-ui/react-tooltip";
 import { useControllableState } from "@radix-ui/react-use-controllable-state";
-import { type ComponentPropsWithoutRef, useRef } from "react";
+import {
+  type ComponentPropsWithoutRef,
+  useCallback,
+  useRef,
+  useState,
+} from "react";
 
 import { TooltipProvider } from "./TooltipContext";
+import { useTooltipScope } from "./useTooltipScope";
 
 export type TooltipRootProps = ComponentPropsWithoutRef<
   typeof RadixTooltip.Root
@@ -23,6 +29,7 @@ export function TooltipRoot({
   ...props
 }: TooltipRootProps) {
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const [hasCustomAnchor, setHasCustomAnchor] = useState(false);
   const [open, setOpen] = useControllableState({
     caller: "@optiaxiom/react/TooltipRoot",
     defaultProp: defaultOpen,
@@ -51,8 +58,16 @@ export function TooltipRoot({
       }
       open={open}
       {...props}
+      {...useTooltipScope()}
     >
-      <TooltipProvider open={open} setOpen={setOpen} triggerRef={triggerRef}>
+      <TooltipProvider
+        hasCustomAnchor={hasCustomAnchor}
+        onCustomAnchorAdd={useCallback(() => setHasCustomAnchor(true), [])}
+        onCustomAnchorRemove={useCallback(() => setHasCustomAnchor(false), [])}
+        open={open}
+        setOpen={setOpen}
+        triggerRef={triggerRef}
+      >
         {children}
       </TooltipProvider>
     </RadixTooltip.Root>

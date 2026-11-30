@@ -34,6 +34,12 @@ Use the `auto` prop to only show the tooltip when the underlying text is clipped
 
 <Demo component="tooltip/auto-usage" />
 
+### Anchor
+
+Compose `TooltipRoot`, `TooltipTrigger` and `TooltipContent` and wrap a larger element in `TooltipAnchor` to place the tooltip against that element instead of the trigger, such as beside a whole row while only its label opens it.
+
+<Demo component="tooltip/anchor-usage" />
+
 ### Delay
 
 Use the `delayDuration` prop to control how long to wait to open the tooltip after mouse hover.
@@ -51,6 +57,8 @@ Use the `delayDuration` prop to control how long to wait to open the tooltip aft
 <PropsTable component="Tooltip" />
 ### TooltipProvider
 <PropsTable component="TooltipProvider" />
+### TooltipAnchor
+<PropsTable component="TooltipAnchor" />
 
 ## Accessibility
 
@@ -60,6 +68,10 @@ Use the `delayDuration` prop to control how long to wait to open the tooltip aft
 - Keep content to a short plain-text label. A tooltip doesn't open on tap and closes when the pointer moves onto it, so put longer or interactive help in a [Popover](/components/popover/).
 
 ## Changelog
+
+### 3.7.1
+
+- Added `TooltipAnchor` to place the tooltip against another element
 
 ### 0.1.0
 
