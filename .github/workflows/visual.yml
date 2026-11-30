@@ -51,5 +51,11 @@ jobs:
           # Storybook imports nothing from the docs site. Untraced, a docs
           # package.json the baseline lacks cannot fail the dependency check
           # that otherwise snapshots every story.
-          untraced: apps/docs/**
+          #
+          # Package manifests reach every story through the `version` import
+          # in AxiomProvider. Dependency changes still show up in
+          # pnpm-lock.yaml, which stays traced.
+          untraced: |
+            apps/docs/**
+            packages/*/package.json
           workingDir: apps/storybook
