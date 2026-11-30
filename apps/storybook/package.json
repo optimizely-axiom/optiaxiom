@@ -4,7 +4,7 @@
   "type": "module",
   "version": "0.0.0",
   "scripts": {
-    "build": "pnpm run build:federated-widget && storybook build --docs",
+    "build": "pnpm run build:federated-widget && storybook build --docs --stats-json && node scripts/trace-sources.mjs",
     "build:federated-widget": "rolldown -c src/fixtures/federated-widget/rolldown.config.mjs",
     "dev": "pnpm run build:federated-widget && wait-on ../../packages/icons/dist/index.d.ts ../../packages/proteus/dist/index.d.ts ../../packages/react/dist/index.d.ts ../../packages/react/dist/unstable.d.ts ../../packages/shared/data/docs.json && storybook dev -p 6006",
     "test": "vitest"
@@ -25,6 +25,7 @@
     "@vitest/browser": "^4.1.12",
     "@vitest/browser-playwright": "^4.1.12",
     "chromatic": "^18.15.3",
+    "esbuild": "^0.27.7",
     "raw-loader": "^4.0.2",
     "react": "^18.3.1",
     "react-docgen": "^8.0.4",
