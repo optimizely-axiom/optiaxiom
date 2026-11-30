@@ -29,7 +29,7 @@
   "main": "dist/src/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "build": "wait-on ../../packages/react/dist/index.d.ts && rm -rf dist && NODE_ENV=production rolldown -c"
+    "build": "rm -rf dist && NODE_ENV=production rolldown -c"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
@@ -38,7 +38,6 @@
   },
   "devDependencies": {
     "@optiaxiom/globals": "workspace:^",
-    "@optiaxiom/react": "workspace:^",
     "@optiaxiom/shared": "workspace:^",
     "@types/fuzzysearch": "^1.0.2",
     "@types/node": "^22.20.7"

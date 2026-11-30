@@ -538,9 +538,6 @@ importers:
       '@optiaxiom/globals':
         specifier: workspace:^
         version: link:../globals
-      '@optiaxiom/react':
-        specifier: workspace:^
-        version: link:../react
       '@optiaxiom/shared':
         specifier: workspace:^
         version: link:../shared
