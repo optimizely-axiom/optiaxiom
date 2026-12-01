@@ -1,5 +1,22 @@
 # @optiaxiom/web-components
 
+## 3.6.1
+
+### Patch Changes
+
+- f30b690: updated dependencies to their latest compatible versions
+- d213a94: updated dependencies to their latest compatible versions
+- 0a01bcf: updated dependencies to their latest compatible versions
+- d4311fd: documented that `Heading` takes its size and weight from `level`
+- 6764fe4: documented `inputMode` on `Input`, `SearchInput` and `Textarea`
+- 6ad78c1: active `NavItem` renders its `icon` filled
+- 129406f: changed Pill text to regular small body typography
+- 43aa16a: fixed Breadcrumb hiding items without `href` or `execute`
+- 9e1b6ae: documented that `SearchInput` needs a `Field` label or `aria-label`
+- 0b141ff: added `TooltipAnchor` to place tooltips against another element
+- e92f0f0: added `pattern` property to `Input` and `SearchInput`
+- c7770e1: fixed `Input` and `SearchInput` ignoring their input `type`
+
 ## 3.6.0
 
 ### Minor Changes

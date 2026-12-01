@@ -1,5 +1,34 @@
 # @optiaxiom/proteus
 
+## 3.12.2
+
+### Patch Changes
+
+- d213a94: updated dependencies to their latest compatible versions
+- 0a01bcf: updated dependencies to their latest compatible versions
+- dffddcd: added `inputMode` and `pattern` to `Input`
+- Updated dependencies [d3cbd17]
+- Updated dependencies [e92f0f0]
+- Updated dependencies [f30b690]
+- Updated dependencies [d213a94]
+- Updated dependencies [0a01bcf]
+- Updated dependencies [d4311fd]
+- Updated dependencies [6ad78c1]
+- Updated dependencies [6764fe4]
+- Updated dependencies [e92f0f0]
+- Updated dependencies [b073f93]
+- Updated dependencies [6ad78c1]
+- Updated dependencies [129406f]
+- Updated dependencies [43aa16a]
+- Updated dependencies [9e1b6ae]
+- Updated dependencies [0b141ff]
+- Updated dependencies [ecadfbc]
+- Updated dependencies [325bf0c]
+- Updated dependencies [fac7fc6]
+- Updated dependencies [76de88a]
+  - @optiaxiom/react@3.7.1
+  - @optiaxiom/icons@1.14.0
+
 ## 3.12.1
 
 ### Patch Changes

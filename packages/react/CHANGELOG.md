@@ -1,5 +1,30 @@
 # @optiaxiom/react
 
+## 3.7.1
+
+### Patch Changes
+
+- d3cbd17: documented `DataTable` v8 default sorting and column sizing
+- e92f0f0: removed `pattern` from `DateInput`, where browsers ignore it
+- f30b690: updated dependencies to their latest compatible versions
+- d213a94: updated dependencies to their latest compatible versions
+- 0a01bcf: updated dependencies to their latest compatible versions
+- d4311fd: documented that `Heading` takes its size and weight from `level`
+- 6764fe4: documented `inputMode` on `Input`, `SearchInput` and `Textarea`
+- e92f0f0: documented `pattern` on `Input` and `SearchInput`
+- b073f93: moved disabled item tooltips to the right of `Select`, `Menu` and `Tree` items
+- 6ad78c1: active `NavItem` renders its `icon` filled
+- 129406f: changed Pill text to regular small body typography
+- 43aa16a: fixed Breadcrumb hiding items without `href` or `execute`
+- 9e1b6ae: documented that `SearchInput` needs a `Field` label or `aria-label`
+- 0b141ff: added `TooltipAnchor` to place tooltips against another element
+- ecadfbc: added `addonAfter` to `Tree` options for status items
+- 325bf0c: renamed `Tree` option `addon` to `icon`
+- fac7fc6: removed `description` from `Tree` options
+- 76de88a: show truncated `Tree` labels in full in a tooltip
+- Updated dependencies [6ad78c1]
+  - @optiaxiom/icons@1.14.0
+
 ## 3.7.0
 
 ### Minor Changes
