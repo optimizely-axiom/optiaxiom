@@ -91,13 +91,6 @@
         "order": "asc"
       }
     ],
-    "perfectionist/sort-heritage-clauses": [
-      "error",
-      {
-        "type": "natural",
-        "order": "asc"
-      }
-    ],
     "perfectionist/sort-array-includes": [
       "error",
       {
@@ -133,13 +126,6 @@
         "order": "asc"
       }
     ],
-    "perfectionist/sort-decorators": [
-      "error",
-      {
-        "type": "natural",
-        "order": "asc"
-      }
-    ],
     "sort-imports": [
       "error",
       {
@@ -162,13 +148,6 @@
       }
     ],
     "perfectionist/sort-modules": [
-      "error",
-      {
-        "type": "natural",
-        "order": "asc"
-      }
-    ],
-    "perfectionist/sort-classes": [
       "error",
       {
         "type": "natural",
@@ -200,21 +179,7 @@
         "type": "natural"
       }
     ],
-    "perfectionist/sort-enums": [
-      "error",
-      {
-        "type": "natural",
-        "order": "asc"
-      }
-    ],
     "perfectionist/sort-sets": [
-      "error",
-      {
-        "type": "natural",
-        "order": "asc"
-      }
-    ],
-    "perfectionist/sort-maps": [
       "error",
       {
         "type": "natural",
