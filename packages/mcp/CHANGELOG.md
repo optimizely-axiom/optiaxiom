@@ -1,5 +1,11 @@
 # @optiaxiom/mcp
 
+## 3.6.1
+
+### Patch Changes
+
+- 8c56e46: replaced deprecated `Flex` in the DataTable list view example
+
 ## 3.6.0
 
 ### Minor Changes

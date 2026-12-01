@@ -1,5 +1,11 @@
 # @optiaxiom/web-components
 
+## 3.6.2
+
+### Patch Changes
+
+- 267b601: load component styles after the styles of their parts
+
 ## 3.6.1
 
 ### Patch Changes
