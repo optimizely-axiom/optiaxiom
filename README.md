@@ -30,7 +30,7 @@ See the [MCP guide](https://optimizely-axiom.github.io/optiaxiom/guides/mcp) for
 - **Node.js**: Version specified in [.node-version](.node-version)
   - Install with [fnm](https://github.com/Schniz/fnm): `fnm install`
 - **pnpm**: Version specified in [package.json](./package.json)
-  - Install with [corepack](https://nodejs.org/api/corepack.html): `corepack enable`
+  - Install with `npm install -g pnpm`; it switches to the pinned version on its own
 
 ### Project Structure
 

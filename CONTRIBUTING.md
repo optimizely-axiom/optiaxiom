@@ -9,10 +9,8 @@ Before you begin, ensure you have the following installed:
 - **Node.js**: Install the version specified in [.node-version](.node-version)
   - We recommend using a version manager like [fnm](https://github.com/Schniz/fnm) or [nvm](https://github.com/nvm-sh/nvm)
   - With fnm: `fnm install` (automatically reads .node-version)
-- **pnpm**: Install the version specified in [package.json](package.json)
-  - We recommend using [corepack](https://nodejs.org/api/corepack.html) (comes with Node.js)
-  - Enable corepack: `corepack enable`
-  - Corepack will automatically use the correct pnpm version
+- **pnpm**: Install with `npm install -g pnpm`
+  - Inside the repo, pnpm switches to the version pinned in [package.json](package.json) on its own
 
 ## Getting Started
 
