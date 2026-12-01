@@ -1,6 +1,6 @@
 {
   "name": "optiaxiom",
-  "packageManager": "pnpm@12.6.0",
+  "packageManager": "pnpm@12.25.1",
   "private": true,
   "type": "module",
   "version": "0.0.0",
