@@ -340,7 +340,6 @@
       "rules": {
         "react/display-name": "error",
         "local/compat-react-no-deprecated": "error",
-        "local/compat-react-prop-types": "error",
         "local/consistent-recipe-sprinkles": "error",
         "react/jsx-key": "error",
         "react/jsx-no-comment-textnodes": "error",
