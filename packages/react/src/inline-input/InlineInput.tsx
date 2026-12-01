@@ -6,8 +6,9 @@ import { forwardRef, useEffect, useRef } from "react";
 import { Box, type BoxProps } from "../box";
 import { useFieldContext } from "../field/internals";
 import { useFieldLabelTrigger } from "../hooks";
-import * as styles from "./InlineInput.css";
 import { getText, insertText, setText } from "./text";
+
+import * as styles from "./InlineInput.css";
 
 export type InlineInputProps = BoxProps<
   "div",

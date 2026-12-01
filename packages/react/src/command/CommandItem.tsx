@@ -14,6 +14,7 @@ import {
   resolveItemProperty,
   useCommandContext,
 } from "./CommandContext";
+
 import * as styles from "./CommandItem.css";
 
 export type CommandItemProps = BoxProps<

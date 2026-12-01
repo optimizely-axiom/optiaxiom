@@ -6,11 +6,12 @@ import {
   createSprinkles,
 } from "@vanilla-extract/sprinkles";
 
-import * as styles from "./properties.css";
 import {
   responsiveSpacingProps,
   responsiveSpacingVars,
 } from "./responsiveSpacing";
+
+import * as styles from "./properties.css";
 
 export const vars = {
   fontFamilyVar: styles.fontFamilyVar,

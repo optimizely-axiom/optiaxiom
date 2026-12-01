@@ -3,8 +3,9 @@ import { forwardRef } from "react";
 
 import { Box, type BoxProps } from "../box";
 import { useMessages } from "../locale";
-import * as styles from "./SortableHandle.css";
 import { useSortableItemContext } from "./SortableItemContext";
+
+import * as styles from "./SortableHandle.css";
 
 export type SortableHandleProps = BoxProps;
 

@@ -1,6 +1,7 @@
-import * as styles from "../button/ButtonRoot.css";
 import { rem } from "../utils";
 import { recipe, style } from "../vanilla-extract";
+
+import * as styles from "../button/ButtonRoot.css";
 
 export const button = recipe({
   base: [

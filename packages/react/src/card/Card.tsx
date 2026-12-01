@@ -4,8 +4,9 @@ import { forwardRef } from "react";
 import { ActionsRoot } from "../actions";
 import { type BoxProps } from "../box";
 import { Group } from "../group";
-import * as styles from "./Card.css";
 import { CardProvider } from "./CardContext";
+
+import * as styles from "./Card.css";
 
 export type CardProps = BoxProps<"div">;
 

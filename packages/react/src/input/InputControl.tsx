@@ -17,6 +17,7 @@ import { useTimeout } from "../hooks";
 import { useSurface } from "../surface";
 import { useDebouncedTrack } from "../surface/internals";
 import { useInputContext } from "./InputContext";
+
 import * as styles from "./InputControl.css";
 
 const Slot = createSlot("@optiaxiom/react/InputControl");

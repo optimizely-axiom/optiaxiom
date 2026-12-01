@@ -1,6 +1,7 @@
 import { theme } from "@optiaxiom/globals";
 
 import { recipe, type RecipeVariants, style } from "../vanilla-extract";
+
 import * as rootStyles from "./ActionsRoot.css";
 
 export const content = recipe({

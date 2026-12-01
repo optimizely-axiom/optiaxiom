@@ -14,6 +14,7 @@ import {
 import { type ComponentType, useMemo, useRef, useState } from "react";
 
 import tags from "../../../../packages/icons/tags.json";
+
 import styles from "./IconGallery.module.css";
 
 type IconComponent = ComponentType<{

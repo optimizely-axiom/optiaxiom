@@ -12,6 +12,7 @@ import {
   fallbackSpan,
   isHoverSupported,
 } from "../utils";
+
 import * as styles from "./ListboxItem.css";
 
 const Slot = createSlot("@optiaxiom/react/ListboxItem");

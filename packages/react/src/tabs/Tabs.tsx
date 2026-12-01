@@ -3,6 +3,7 @@ import { forwardRef, useEffect, useState } from "react";
 
 import { Box, type BoxProps, extractBoxProps } from "../box";
 import { useSurface } from "../surface";
+
 import * as styles from "./Tabs.css";
 
 export type TabsProps = BoxProps<typeof RadixTabs.Root>;

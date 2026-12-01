@@ -2,6 +2,7 @@ import { forwardRef, type ReactNode } from "react";
 
 import { Box, type BoxProps } from "../box";
 import { Resizable, ResizableHandle, ResizablePanel } from "../resizable";
+
 import * as styles from "./Layout.css";
 
 export type LayoutProps = BoxProps<

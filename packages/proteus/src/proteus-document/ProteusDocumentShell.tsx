@@ -36,12 +36,13 @@ import {
   type UploadFile,
   type UseResource,
 } from "./ProteusDocumentContext";
-import * as styles from "./ProteusDocumentShell.css";
 import { resolveProteusValue } from "./resolveProteusValue";
 import {
   resolveThemeOverride,
   type ThemeOverride,
 } from "./resolveThemeOverride";
+
+import * as styles from "./ProteusDocumentShell.css";
 
 export type ProteusDocumentShellProps = {
   /**

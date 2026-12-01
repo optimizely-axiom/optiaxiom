@@ -18,6 +18,7 @@ import { Group } from "../group";
 import { useMessages } from "../locale";
 import { ToggleButton } from "../toggle-button";
 import { Tooltip } from "../tooltip";
+
 import * as styles from "./RichTextEditor.css";
 
 export type RichTextEditorProps = BoxProps<

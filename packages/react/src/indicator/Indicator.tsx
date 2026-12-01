@@ -4,6 +4,7 @@ import { forwardRef, type ReactNode } from "react";
 import { Badge } from "../badge";
 import { Box, type BoxProps } from "../box";
 import { Group } from "../group";
+
 import * as styles from "./Indicator.css";
 
 const Slot = createSlot("@optiaxiom/react/Indicator");

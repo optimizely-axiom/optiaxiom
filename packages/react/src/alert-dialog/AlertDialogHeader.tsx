@@ -7,6 +7,7 @@ import { Group } from "../group";
 import { Heading } from "../heading";
 import { Icon } from "../icon";
 import { fallbackSpan } from "../utils";
+
 import * as styles from "./AlertDialogHeader.css";
 
 export type AlertDialogHeaderProps = BoxProps<

@@ -6,6 +6,7 @@ import { useRef } from "react";
 
 import { applyFormatter } from "../proteus-document/getProteusValue";
 import { useProteusChartContainer } from "./ProteusChartContext";
+
 import * as styles from "./ProteusChartTooltipContent.css";
 
 const OFFSET = 10;

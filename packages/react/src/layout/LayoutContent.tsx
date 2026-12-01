@@ -2,6 +2,7 @@ import { forwardRef } from "react";
 
 import { type BoxProps } from "../box";
 import { Group } from "../group";
+
 import * as styles from "./LayoutContent.css";
 
 export type LayoutContentProps = BoxProps<"div">;

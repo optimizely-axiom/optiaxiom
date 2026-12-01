@@ -12,6 +12,7 @@ import { Group } from "../group";
 import { Icon } from "../icon";
 import { IconOpal } from "../icons/IconOpal";
 import { useMessages } from "../locale";
+
 import * as styles from "./Alert.css";
 
 export type AlertProps = BoxProps<

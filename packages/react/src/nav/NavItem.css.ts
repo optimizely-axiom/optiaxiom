@@ -1,7 +1,8 @@
 import { theme } from "@optiaxiom/globals";
 
-import * as styles from "../button/ButtonRoot.css";
 import { recipe, style } from "../vanilla-extract";
+
+import * as styles from "../button/ButtonRoot.css";
 
 export const item = recipe({
   base: [

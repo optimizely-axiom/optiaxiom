@@ -11,9 +11,10 @@ import { Portal } from "../portal";
 import { usePortalContext } from "../portal/internals";
 import { Toast } from "./Toast";
 import { ToastAction } from "./ToastAction";
-import * as styles from "./ToastProvider.css";
 import { ToastTitle } from "./ToastTitle";
 import { useOverflowAnchor } from "./useOverflowAnchor";
+
+import * as styles from "./ToastProvider.css";
 
 export type ToastProviderProps = BoxProps<
   typeof RadixToast.Viewport,

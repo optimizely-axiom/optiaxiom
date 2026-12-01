@@ -3,6 +3,7 @@
 import { type ComponentPropsWithoutRef, forwardRef, useContext } from "react";
 
 import { FillContext } from "./internals";
+
 import "./MaterialIcon.css";
 
 const ICON_CLASSNAME = "_9939fd78";

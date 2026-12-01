@@ -4,6 +4,7 @@ import { type ComponentPropsWithRef, forwardRef } from "react";
 import { ButtonProvider } from "../button/internals";
 import { Group } from "../group";
 import { useDialogContext } from "./DialogContext";
+
 import * as styles from "./DialogFooter.css";
 
 export type DialogFooterProps = ComponentPropsWithRef<typeof Group>;

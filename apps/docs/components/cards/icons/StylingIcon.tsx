@@ -1,6 +1,7 @@
 import { Group } from "@optiaxiom/react";
 
 import { IconBox } from "./IconBox";
+
 import styles from "./StylingIcon.module.css";
 
 export const StylingIcon = () => (

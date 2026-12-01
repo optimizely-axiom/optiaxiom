@@ -9,6 +9,7 @@ import { useFieldContext } from "../field/internals";
 import { useMessages } from "../locale";
 import { VisuallyHidden } from "../visually-hidden";
 import { useMenuContext } from "./MenuContext";
+
 import * as styles from "./MenuDialogContent.css";
 
 export type MenuDialogContentProps = ComponentPropsWithoutRef<

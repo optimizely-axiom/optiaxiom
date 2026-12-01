@@ -1,4 +1,5 @@
 import { recipe, type RecipeVariants, style } from "../vanilla-extract";
+
 import * as styles from "./TableRow.css";
 
 const row = styles.className;

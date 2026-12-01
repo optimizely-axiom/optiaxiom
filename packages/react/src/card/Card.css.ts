@@ -1,7 +1,8 @@
 import { theme } from "@optiaxiom/globals";
 
-import * as coverStyles from "../cover/Cover.css";
 import { recipe, style } from "../vanilla-extract";
+
+import * as coverStyles from "../cover/Cover.css";
 
 export const className = style({});
 

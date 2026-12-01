@@ -5,6 +5,7 @@ import type { ExtendProps } from "../utils";
 
 import { useSurface } from "../surface";
 import { useToggleInputContext } from "./ToggleInputContext";
+
 import * as styles from "./ToggleInputHiddenInput.css";
 
 export type ToggleInputHiddenInputProps = ExtendProps<

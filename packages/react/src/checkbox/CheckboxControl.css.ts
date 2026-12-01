@@ -1,7 +1,5 @@
 import { theme } from "@optiaxiom/globals";
 
-import * as rootStyles from "../toggle-input/ToggleInput.css";
-import * as inputStyles from "../toggle-input/ToggleInputHiddenInput.css";
 import { rem } from "../utils";
 import {
   createVar,
@@ -9,6 +7,9 @@ import {
   type RecipeVariants,
   style,
 } from "../vanilla-extract";
+
+import * as rootStyles from "../toggle-input/ToggleInput.css";
+import * as inputStyles from "../toggle-input/ToggleInputHiddenInput.css";
 
 const sizeVar = createVar();
 

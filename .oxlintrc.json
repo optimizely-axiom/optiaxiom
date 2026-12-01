@@ -105,13 +105,6 @@
         "order": "asc"
       }
     ],
-    "perfectionist/sort-named-imports": [
-      "error",
-      {
-        "type": "natural",
-        "order": "asc"
-      }
-    ],
     "perfectionist/sort-named-exports": [
       "error",
       {
@@ -147,6 +140,13 @@
         "order": "asc"
       }
     ],
+    "sort-imports": [
+      "error",
+      {
+        "ignoreCase": true,
+        "ignoreDeclarationSort": true
+      }
+    ],
     "perfectionist/sort-interfaces": [
       "error",
       {
@@ -169,13 +169,6 @@
       }
     ],
     "perfectionist/sort-classes": [
-      "error",
-      {
-        "type": "natural",
-        "order": "asc"
-      }
-    ],
-    "perfectionist/sort-imports": [
       "error",
       {
         "type": "natural",

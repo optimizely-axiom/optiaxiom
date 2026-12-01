@@ -3,6 +3,7 @@ import { useControllableState } from "@radix-ui/react-use-controllable-state";
 import { forwardRef } from "react";
 
 import { Box, type BoxProps, extractBoxProps } from "../box";
+
 import * as styles from "./TextareaAutosize.css";
 
 const Slot = createSlot("@optiaxiom/react/TextareaAutosize");

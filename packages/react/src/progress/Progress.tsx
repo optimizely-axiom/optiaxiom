@@ -2,6 +2,7 @@ import * as ProgressPrimitive from "@radix-ui/react-progress";
 import { forwardRef } from "react";
 
 import { Box, type BoxProps } from "../box";
+
 import * as styles from "./Progress.css";
 
 export type ProgressProps = BoxProps<typeof ProgressPrimitive.Root> &

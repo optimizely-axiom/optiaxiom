@@ -7,8 +7,9 @@ import { useMessages } from "../locale";
 import { Menu, MenuContent, MenuTrigger } from "../menu";
 import { Text } from "../text";
 import { Tooltip } from "../tooltip";
-import * as styles from "./Breadcrumb.css";
 import { BreadcrumbNode } from "./BreadcrumbNode";
+
+import * as styles from "./Breadcrumb.css";
 
 export type BreadcrumbProps = BoxProps<
   "nav",

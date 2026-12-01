@@ -1,8 +1,9 @@
 import { forwardRef, Fragment, type ReactElement, type ReactNode } from "react";
 
 import { Box, type BoxProps } from "../box";
-import * as styles from "./Highlight.css";
 import { useHighlightedChunks } from "./useHighlightedChunks";
+
+import * as styles from "./Highlight.css";
 
 export type HighlightProps = BoxProps<
   "div",

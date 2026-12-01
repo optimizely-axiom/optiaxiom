@@ -14,6 +14,7 @@ import { Icon } from "../icon";
 import { useMessages } from "../locale";
 import { Tooltip } from "../tooltip";
 import { VisuallyHidden } from "../visually-hidden";
+
 import * as styles from "./Pagination.css";
 
 export type PaginationProps = BoxProps<

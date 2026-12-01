@@ -5,6 +5,7 @@ import { forwardRef, type ReactNode } from "react";
 import { Box, type BoxProps, extractBoxProps } from "../box";
 import { Group } from "../group";
 import { decorateChildren } from "../utils";
+
 import * as styles from "./TabsTrigger.css";
 
 const Slot = createSlot("@optiaxiom/react/TabsTrigger");

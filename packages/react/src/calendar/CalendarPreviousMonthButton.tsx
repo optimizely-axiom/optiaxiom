@@ -4,8 +4,9 @@ import { Button } from "../button";
 import { useMessages } from "../locale";
 import { Tooltip } from "../tooltip";
 import { useCalendarContext } from "./CalendarContext";
-import * as styles from "./CalendarPreviousMonthButton.css";
 import { withYear } from "./utils";
+
+import * as styles from "./CalendarPreviousMonthButton.css";
 
 export type CalendarPreviousMonthButtonProps =
   ComponentPropsWithoutRef<"button">;

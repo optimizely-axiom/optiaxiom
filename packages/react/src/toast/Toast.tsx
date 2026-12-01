@@ -15,6 +15,7 @@ import { Box, type BoxProps, extractBoxProps } from "../box";
 import { Button } from "../button";
 import { Icon } from "../icon";
 import { useMessages } from "../locale";
+
 import * as styles from "./Toast.css";
 
 export type ToastProps = ExcludeProps<

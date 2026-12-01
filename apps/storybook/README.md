@@ -10,6 +10,7 @@ All stories follow a consistent pattern using TypeScript and Storybook's CSF (Co
 
 ```tsx
 import type { Meta, StoryObj } from "@storybook/react-vite";
+
 import { MyComponent } from "@optiaxiom/react";
 
 export default {

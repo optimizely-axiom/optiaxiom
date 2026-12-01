@@ -1,6 +1,5 @@
 import { Grid } from "@optiaxiom/react";
 
-import styles from "./Cards.module.css";
 import { CardsItem } from "./CardsItem";
 import { AlertDialogIcon } from "./icons/AlertDialogIcon";
 import { AlertIcon } from "./icons/AlertIcon";
@@ -40,6 +39,8 @@ import { TextIcon } from "./icons/TextIcon";
 import { ToastIcon } from "./icons/ToastIcon";
 import { ToggleButtonIcon } from "./icons/ToggleButtonIcon";
 import { TooltipIcon } from "./icons/TooltipIcon";
+
+import styles from "./Cards.module.css";
 
 const PAGES = {
   Alert: {

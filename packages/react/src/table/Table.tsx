@@ -2,6 +2,7 @@ import { useComposedRefs } from "@radix-ui/react-compose-refs";
 import { forwardRef, useEffect, useRef } from "react";
 
 import { Box, type BoxProps } from "../box";
+
 import * as styles from "./Table.css";
 
 export type TableProps = BoxProps<"div", styles.TableVariants>;

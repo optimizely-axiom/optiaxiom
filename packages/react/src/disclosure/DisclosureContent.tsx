@@ -6,8 +6,9 @@ import type { ExcludeProps } from "../utils";
 import { Box, type BoxProps } from "../box";
 import { useAnimationFrame } from "../hooks";
 import { Transition, TransitionGroup } from "../transition";
-import * as styles from "./DisclosureContent.css";
 import { useDisclosureContext } from "./DisclosureContext";
+
+import * as styles from "./DisclosureContent.css";
 
 export type DisclosureContentProps = ExcludeProps<
   BoxProps<

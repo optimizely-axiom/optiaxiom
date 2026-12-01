@@ -8,9 +8,10 @@ import { Box, type BoxProps } from "../box";
 import { Portal } from "../portal";
 import { Text } from "../text";
 import { Transition, TransitionGroup } from "../transition";
-import * as styles from "./TooltipContent.css";
 import { useTooltipContext } from "./TooltipContext";
 import { useTooltipScope } from "./useTooltipScope";
+
+import * as styles from "./TooltipContent.css";
 
 export type TooltipContentProps = ExcludeProps<
   BoxProps<typeof RadixTooltip.Content, styles.ContentVariants>,

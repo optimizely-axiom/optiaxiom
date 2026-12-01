@@ -8,10 +8,11 @@ import {
 import { extractBoxProps } from "../box";
 import { SuggestionPopover } from "../suggestion";
 import { fallbackSpan } from "../utils";
-import * as styles from "./Input.css";
 import { InputAddon } from "./InputAddon";
 import { InputControl, type InputControlProps } from "./InputControl";
 import { InputRoot } from "./InputRoot";
+
+import * as styles from "./Input.css";
 
 const Slot = createSlot("@optiaxiom/react/Input");
 

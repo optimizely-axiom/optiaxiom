@@ -4,6 +4,7 @@ import { type BoxProps } from "../box";
 import { Group } from "../group";
 import { useMessages } from "../locale";
 import { useSidebarContext } from "../sidebar/internals";
+
 import * as styles from "./Nav.css";
 
 export type NavProps = BoxProps<

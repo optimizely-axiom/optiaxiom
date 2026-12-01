@@ -3,6 +3,7 @@ import { forwardRef } from "react";
 import { type BoxProps } from "../box";
 import { Group } from "../group";
 import { useSidebarContext } from "../sidebar/internals";
+
 import * as styles from "./NavBody.css";
 
 export type NavBodyProps = BoxProps<"div">;

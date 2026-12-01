@@ -4,6 +4,7 @@ import * as ResizablePrimitive from "react-resizable-panels";
 
 import { Box } from "../box";
 import { Group } from "../group";
+
 import * as styles from "./ResizableHandle.css";
 
 export type ResizableHandleProps = ComponentPropsWithoutRef<

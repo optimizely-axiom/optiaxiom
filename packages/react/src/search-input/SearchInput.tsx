@@ -8,6 +8,7 @@ import { Group } from "../group";
 import { useObserveValue } from "../hooks";
 import { Input } from "../input";
 import { useMessages } from "../locale";
+
 import * as styles from "./SearchInput.css";
 
 export type SearchInputProps = ComponentPropsWithRef<typeof Input> & {

@@ -10,8 +10,9 @@ import type { ExtendProps } from "../utils";
 
 import { version } from "../../package.json";
 import { type Sprinkles, sprinkles, sprinklesMerge } from "../sprinkles";
-import * as styles from "./Box.css";
 import { extractBoxProps } from "./extractBoxProps";
+
+import * as styles from "./Box.css";
 
 const Slot = createSlot("@optiaxiom/react/Box");
 

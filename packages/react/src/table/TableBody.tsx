@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 
 import { Box, type BoxProps } from "../box";
+
 import * as styles from "./TableBody.css";
 
 export type TableBodyProps = BoxProps<"tbody">;

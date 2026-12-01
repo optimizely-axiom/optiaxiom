@@ -2,6 +2,7 @@ import { createSlot } from "@radix-ui/react-slot";
 import { forwardRef, type ReactElement } from "react";
 
 import { Box, type BoxProps } from "../box";
+
 import * as styles from "./Skeleton.css";
 
 const Slot = createSlot("@optiaxiom/react/Skeleton");

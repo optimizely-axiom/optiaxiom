@@ -7,8 +7,9 @@ import { forwardRef, useEffect, useState } from "react";
 import { Box, type BoxProps } from "../box";
 import { useSortableContext } from "./SortableContext";
 import { useSortableGroupContext } from "./SortableGroupContext";
-import * as styles from "./SortableItem.css";
 import { SortableItemProvider } from "./SortableItemContext";
+
+import * as styles from "./SortableItem.css";
 
 export type SortableItemProps = BoxProps<
   "div",

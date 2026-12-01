@@ -15,7 +15,6 @@ import { useLocaleContext } from "../locale";
 import { usePopoverContentContext } from "../popover/internals";
 import { Text } from "../text";
 import { formatDate, toInstant, toPlainDate, toPlainTime } from "../utils";
-import * as styles from "./Calendar.css";
 import { CalendarCaptionLabel } from "./CalendarCaptionLabel";
 import { CalendarChevron } from "./CalendarChevron";
 import { CalendarProvider } from "./CalendarContext";
@@ -30,6 +29,8 @@ import { CalendarWeek } from "./CalendarWeek";
 import { CalendarWeekday } from "./CalendarWeekday";
 import { CalendarWeekdays } from "./CalendarWeekdays";
 import { toTimeZoneName } from "./toTimeZoneName";
+
+import * as styles from "./Calendar.css";
 
 /**
  * Derive the first day of the week from the locale via `Intl.Locale`, falling

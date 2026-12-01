@@ -12,8 +12,9 @@ import { Separator } from "../separator";
 import { TableHeaderCell } from "../table";
 import { VisuallyHidden } from "../visually-hidden";
 import { useDataTableContext } from "./DataTableContext";
-import * as styles from "./DataTableHeaderCell.css";
 import { type TanStackHeader } from "./tanstack";
+
+import * as styles from "./DataTableHeaderCell.css";
 
 export type DataTableHeaderCellProps = BoxProps<
   typeof TableHeaderCell,

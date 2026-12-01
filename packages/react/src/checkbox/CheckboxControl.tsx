@@ -4,6 +4,7 @@ import { Box, type BoxProps } from "../box";
 import { CheckboxCheck } from "../icons/CheckboxCheck";
 import { IconMinus } from "../icons/IconMinus";
 import { ToggleInputControl } from "../toggle-input";
+
 import * as styles from "./CheckboxControl.css";
 
 export type CheckboxControlProps = BoxProps<

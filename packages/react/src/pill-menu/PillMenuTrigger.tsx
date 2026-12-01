@@ -12,6 +12,7 @@ import { PopoverAnchor } from "../popover";
 import { RovingFocusGroup, RovingFocusItem } from "../roving-focus";
 import { usePillMenuContext } from "./PillMenuContext";
 import { PillMenuPill } from "./PillMenuPill";
+
 import * as styles from "./PillMenuTrigger.css";
 
 export type PillMenuTriggerProps = BoxProps<

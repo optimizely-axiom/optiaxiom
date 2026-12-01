@@ -2,6 +2,7 @@ import * as RadixTabs from "@radix-ui/react-tabs";
 import { forwardRef } from "react";
 
 import { Box, type BoxProps } from "../box";
+
 import * as styles from "./TabsList.css";
 
 export type TabsListProps = BoxProps<typeof RadixTabs.List>;

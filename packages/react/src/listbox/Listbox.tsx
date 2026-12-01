@@ -2,6 +2,7 @@ import { forwardRef } from "react";
 
 import { Box, type BoxProps } from "../box";
 import { TransitionGlobalConfig } from "../transition";
+
 import * as styles from "./Listbox.css";
 
 export type ListboxProps = BoxProps<

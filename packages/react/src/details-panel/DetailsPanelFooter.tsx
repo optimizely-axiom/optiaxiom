@@ -2,6 +2,7 @@ import { type ComponentPropsWithRef, forwardRef } from "react";
 
 import { ButtonProvider } from "../button/internals";
 import { Group } from "../group";
+
 import * as styles from "./DetailsPanelFooter.css";
 
 export type DetailsPanelFooterProps = ComponentPropsWithRef<typeof Group>;

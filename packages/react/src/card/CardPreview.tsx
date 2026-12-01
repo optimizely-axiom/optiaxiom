@@ -1,6 +1,7 @@
 import { forwardRef, type ReactNode } from "react";
 
 import { Box, type BoxProps } from "../box";
+
 import * as styles from "./CardPreview.css";
 
 export type CardPreviewProps = BoxProps<

@@ -10,6 +10,7 @@ import { Box } from "../box";
 import { CommandInput } from "../command";
 import { useCommandContext } from "../command/internals";
 import { useMenuContext } from "./MenuContext";
+
 import * as styles from "./MenuInput.css";
 
 export type MenuInputProps = ComponentPropsWithoutRef<typeof CommandInput>;

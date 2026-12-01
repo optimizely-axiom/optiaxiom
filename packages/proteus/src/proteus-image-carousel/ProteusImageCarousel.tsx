@@ -14,6 +14,7 @@ import { IconAngleRight } from "../icons/IconAngleRight";
 import { ProteusAction } from "../proteus-action/ProteusAction";
 import { useProteusDocumentContext } from "../proteus-document/ProteusDocumentContext";
 import { ProteusImage } from "../proteus-image/ProteusImage";
+
 import * as styles from "./ProteusImageCarousel.css";
 
 export type ProteusImageCarouselProps = {

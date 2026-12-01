@@ -10,6 +10,7 @@ import { useMessages } from "../locale";
 import { Text, type TextProps } from "../text";
 import { DialogClose } from "./DialogClose";
 import { useDialogContext } from "./DialogContext";
+
 import * as styles from "./DialogHeader.css";
 
 export type DialogHeaderProps = TextProps<

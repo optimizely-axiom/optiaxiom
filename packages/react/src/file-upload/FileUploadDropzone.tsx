@@ -9,13 +9,14 @@ import { useMessages } from "../locale";
 import { Text } from "../text";
 import { VisuallyHidden } from "../visually-hidden";
 import { useFileUploadContext } from "./FileUploadContext";
-import * as styles from "./FileUploadDropzone.css";
 import { FileUploadTrigger } from "./FileUploadTrigger";
 import { useContainerSize } from "./useContainerSize";
 import { useDraggingOverBody } from "./useDraggingOverBody";
 import { useFileUploadDragging } from "./useFileUploadDragging";
 import { useFileUploadDrop } from "./useFileUploadDrop";
 import { useStickyPosition } from "./useStickyPosition";
+
+import * as styles from "./FileUploadDropzone.css";
 
 export type FileUploadDropzoneProps = BoxProps<
   "div",

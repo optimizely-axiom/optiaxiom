@@ -8,8 +8,9 @@ import type { ExcludeProps } from "../utils";
 import { Checkbox } from "../checkbox";
 import { useMessages } from "../locale";
 import { VisuallyHidden } from "../visually-hidden";
-import * as styles from "./CardCheckbox.css";
 import { useCardContext } from "./CardContext";
+
+import * as styles from "./CardCheckbox.css";
 
 export type CardCheckboxProps = ExcludeProps<
   ComponentPropsWithoutRef<typeof Checkbox>,

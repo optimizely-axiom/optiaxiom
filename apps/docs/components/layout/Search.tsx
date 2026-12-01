@@ -17,6 +17,7 @@ import {
   stripTitle,
   toRoute,
 } from "./pagefind";
+
 import styles from "./Search.module.css";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";

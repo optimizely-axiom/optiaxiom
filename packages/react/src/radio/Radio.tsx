@@ -9,8 +9,9 @@ import {
   ToggleInputHiddenInput,
   ToggleInputLabel,
 } from "../toggle-input";
-import * as styles from "./Radio.css";
 import { useRadioGroupContext } from "./RadioGroupContext";
+
+import * as styles from "./Radio.css";
 
 export type RadioProps = BoxProps<
   typeof ToggleInputHiddenInput,
