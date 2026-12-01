@@ -91920,7 +91920,7 @@
       "examples": []
     },
     "SearchInput": {
-      "description": "Basic search input field with clear button.",
+      "description": "Basic search input field with clear button.\n\nRenders its own search icon, so don't add one. It has no visible label:\nwrap it in Field with a label, or pass `aria-label` (e.g.\n`aria-label=\"Search users\"`).",
       "entryPoint": "@optiaxiom/react/search-input",
       "import": "import { SearchInput } from '@optiaxiom/react';",
       "name": "SearchInput",

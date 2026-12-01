@@ -20,6 +20,10 @@ export type SearchInputProps = ComponentPropsWithRef<typeof Input> & {
 /**
  * Basic search input field with clear button.
  *
+ * Renders its own search icon, so don't add one. It has no visible label:
+ * wrap it in Field with a label, or pass `aria-label` (e.g.
+ * `aria-label="Search users"`).
+ *
  * @category form
  * @since 0.1.0
  * @extends Input
