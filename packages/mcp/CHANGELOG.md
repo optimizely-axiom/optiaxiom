@@ -1,5 +1,26 @@
 # @optiaxiom/mcp
 
+## 3.6.0
+
+### Minor Changes
+
+- 016d560: added a checklist of component swaps to the server instructions
+
+### Patch Changes
+
+- d3cbd17: documented `DataTable` v8 default sorting and column sizing
+- 08d2149: updated `DataTable` examples to TanStack Table v8
+- d4311fd: documented that `Heading` takes its size and weight from `level`
+- 6764fe4: documented `inputMode` on `Input`, `SearchInput` and `Textarea`
+- e92f0f0: documented `pattern` on `Input` and `SearchInput`
+- 7133edc: clarified that size props take tokens in `get_tokens`
+- 43aa16a: fixed Breadcrumb hiding items without `href` or `execute`
+- 9e1b6ae: documented that `SearchInput` needs a `Field` label or `aria-label`
+- 0b141ff: added `TooltipAnchor` to place tooltips against another element
+- ecadfbc: added `addonAfter` to `Tree` options for status items
+- 325bf0c: renamed `Tree` option `addon` to `icon`
+- fac7fc6: removed `description` from `Tree` options
+
 ## 3.5.1
 
 ### Patch Changes

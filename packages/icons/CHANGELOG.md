@@ -1,5 +1,11 @@
 # @optiaxiom/icons
 
+## 1.14.0
+
+### Minor Changes
+
+- 6ad78c1: icons follow `filled` from a parent `@optiaxiom/react` component
+
 ## 1.13.0
 
 ### Minor Changes
