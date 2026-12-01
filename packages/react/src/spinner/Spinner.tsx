@@ -3,6 +3,7 @@ import { forwardRef } from "react";
 import { Box, type BoxProps } from "../box";
 import { Group } from "../group";
 import { useMessages } from "../locale";
+
 import * as styles from "./Spinner.css";
 
 export type SpinnerProps = BoxProps<

@@ -6,8 +6,9 @@ import { forwardRef, useRef } from "react";
 import { Box, type BoxProps, extractBoxProps } from "../box";
 import { useFieldContext } from "../field/FieldContext";
 import { Tooltip } from "../tooltip";
-import * as styles from "./Range.css";
 import { useTooltipState } from "./useTooltipState";
+
+import * as styles from "./Range.css";
 
 export type RangeProps = BoxProps<
   "input",

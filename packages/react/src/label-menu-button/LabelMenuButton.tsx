@@ -8,6 +8,7 @@ import { ButtonAddon } from "../button/ButtonAddon";
 import { ButtonRoot } from "../button/ButtonRoot";
 import { Group } from "../group";
 import { Text } from "../text";
+
 import * as styles from "./LabelMenuButton.css";
 
 export type LabelMenuButtonProps = ComponentPropsWithoutRef<

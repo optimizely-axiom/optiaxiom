@@ -14,9 +14,10 @@ import {
   YAxis,
 } from "recharts";
 
-import * as styles from "./ProteusChart.css";
 import { ProteusChartContext } from "./ProteusChartContext";
 import { ProteusChartTooltipContent } from "./ProteusChartTooltipContent";
+
+import * as styles from "./ProteusChart.css";
 
 type Series = {
   dataKey: string;

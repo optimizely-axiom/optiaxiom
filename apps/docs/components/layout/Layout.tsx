@@ -9,6 +9,7 @@ import { getPageMap } from "nextra/page-map";
 
 import { CookieConsent } from "./CookieConsent";
 import { flattenPageMap, getLegacyPages } from "./flatten-page-map";
+
 import "./Layout.css";
 import { Search } from "./Search";
 import { VersionSwitcher } from "./VersionSwitcher";

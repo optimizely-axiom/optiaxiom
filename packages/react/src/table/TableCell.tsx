@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 
 import { Box, type BoxProps } from "../box";
+
 import * as styles from "./TableCell.css";
 
 export type TableCellProps = BoxProps<"td", NonNullable<styles.CellVariants>>;

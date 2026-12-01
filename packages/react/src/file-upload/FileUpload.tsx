@@ -2,8 +2,9 @@ import { useComposedRefs } from "@radix-ui/react-compose-refs";
 import { forwardRef, useRef } from "react";
 
 import { Box, type BoxProps } from "../box";
-import * as styles from "./FileUpload.css";
 import { FileUploadProvider } from "./FileUploadContext";
+
+import * as styles from "./FileUpload.css";
 
 export type FileUploadProps = BoxProps<
   "div",

@@ -2,6 +2,7 @@ import { forwardRef } from "react";
 
 import { type BoxProps } from "../box";
 import { Icon } from "../icon";
+
 import * as styles from "./ButtonIcon.css";
 
 export type ButtonIconProps = BoxProps<"div", NonNullable<styles.IconVariants>>;

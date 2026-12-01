@@ -6,6 +6,7 @@ import { Box, type BoxProps } from "../box";
 import { Group } from "../group";
 import { useSidebarContext } from "../sidebar/internals";
 import { Text } from "../text";
+
 import * as styles from "./NavAccountItem.css";
 
 export type NavAccountItemProps = BoxProps<

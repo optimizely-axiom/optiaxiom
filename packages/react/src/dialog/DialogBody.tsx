@@ -2,6 +2,7 @@ import { type ComponentPropsWithRef, forwardRef } from "react";
 
 import { Box } from "../box";
 import { Group } from "../group";
+
 import * as styles from "./DialogBody.css";
 
 export type DialogBodyProps = ComponentPropsWithRef<typeof Box>;

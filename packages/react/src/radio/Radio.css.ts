@@ -1,8 +1,9 @@
 import { theme } from "@optiaxiom/globals";
 
-import * as styles from "../toggle-input/ToggleInput.css";
 import { rem } from "../utils";
 import { recipe, style } from "../vanilla-extract";
+
+import * as styles from "../toggle-input/ToggleInput.css";
 
 const marker = style({});
 const inputMarker = style({});

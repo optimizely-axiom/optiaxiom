@@ -25,9 +25,10 @@ import {
 } from "../tooltip";
 import { TransitionGlobalConfig } from "../transition";
 import { isEditable, type TreeOption, useTreeContext } from "./TreeContext";
-import * as styles from "./TreeItem.css";
 import { TreeItemEditor } from "./TreeItemEditor";
 import { TreeLoadMore } from "./TreeLoadMore";
+
+import * as styles from "./TreeItem.css";
 
 export type TreeItemProps = {
   /**

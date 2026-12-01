@@ -3,6 +3,7 @@ import type { ComponentPropsWithoutRef } from "react";
 import { Months } from "react-day-picker";
 
 import { Group } from "../group";
+
 import * as styles from "./CalendarMonths.css";
 
 export type CalendarMonthsProps = ComponentPropsWithoutRef<typeof Months>;

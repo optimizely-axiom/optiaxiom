@@ -7,6 +7,7 @@ import {
   type RecipeVariants,
   style,
 } from "../vanilla-extract";
+
 import * as styles from "./ButtonRoot.css";
 
 const iconSizeVar = createGlobalVar("ax-styles-iconSize");

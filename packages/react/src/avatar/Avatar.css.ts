@@ -2,6 +2,7 @@ import { theme } from "@optiaxiom/globals";
 
 import { rem } from "../utils";
 import { recipe, type RecipeVariants, style } from "../vanilla-extract";
+
 import * as styles from "./AvatarGroup.css";
 
 export const avatar = recipe({

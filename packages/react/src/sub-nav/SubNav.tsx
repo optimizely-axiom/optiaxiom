@@ -5,6 +5,7 @@ import { Group } from "../group";
 import { useEvent } from "../hooks";
 import { useMessages } from "../locale";
 import { SidebarProvider, useSidebarContext } from "../sidebar/internals";
+
 import * as styles from "./SubNav.css";
 
 export type SubNavProps = BoxProps<"nav">;

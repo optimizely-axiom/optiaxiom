@@ -21,6 +21,7 @@ import { IconAngleRight } from "../icons/IconAngleRight";
 import { IconX } from "../icons/IconX";
 import { useProteusDocumentContext } from "../proteus-document/ProteusDocumentContext";
 import { ProteusMarkdown } from "../proteus-markdown";
+
 import * as styles from "./ProteusQuestion.css";
 
 export type ProteusQuestionProps = {

@@ -4,6 +4,7 @@ import { type ElementType, forwardRef } from "react";
 import type { ExtendProps } from "../utils";
 
 import { Text, type TextProps } from "../text";
+
 import * as styles from "./Heading.css";
 
 const Slot = createSlot("@optiaxiom/react/Heading");

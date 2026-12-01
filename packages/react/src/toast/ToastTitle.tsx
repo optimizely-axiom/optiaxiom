@@ -2,6 +2,7 @@ import * as RadixToast from "@radix-ui/react-toast";
 import { forwardRef } from "react";
 
 import { Text, type TextProps } from "../text";
+
 import * as styles from "./ToastTitle.css";
 
 export type ToastTitleProps = TextProps<typeof RadixToast.Title>;

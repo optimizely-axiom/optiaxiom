@@ -4,6 +4,7 @@ import { type ElementType, forwardRef } from "react";
 import type { ExtendProps } from "../utils";
 
 import { Box, type BoxProps } from "../box";
+
 import * as styles from "./Text.css";
 
 const Slot = createSlot("@optiaxiom/react/Text");

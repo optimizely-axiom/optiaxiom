@@ -2,6 +2,7 @@ import { theme } from "@optiaxiom/globals";
 
 import { groupStyle } from "../button/groupStyle";
 import { recipe, style } from "../vanilla-extract";
+
 import * as styles from "./InputControl.css";
 
 const marker = styles.className;

@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 
 import { Box, type BoxProps } from "../box";
+
 import * as styles from "./ButtonLoadable.css";
 
 export type ButtonLoadableProps = BoxProps<"div">;

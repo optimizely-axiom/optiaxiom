@@ -4,8 +4,9 @@ import { forwardRef } from "react";
 
 import { Box, type BoxProps, extractBoxProps } from "../box";
 import { useHoverCardAnchorContext } from "./HoverCardAnchorContext";
-import * as styles from "./HoverCardTrigger.css";
 import { useHoverCardScope } from "./useHoverCardScope";
+
+import * as styles from "./HoverCardTrigger.css";
 
 export type HoverCardTriggerProps = BoxProps<typeof RadixHoverCard.Trigger>;
 

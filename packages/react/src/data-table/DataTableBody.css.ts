@@ -1,7 +1,5 @@
 import { theme } from "@optiaxiom/globals";
 
-import * as tableStyles from "../table/Table.css";
-import * as styles from "../table/TableRow.css";
 import { rem } from "../utils";
 import {
   createVar,
@@ -10,6 +8,9 @@ import {
   recipe,
   style,
 } from "../vanilla-extract";
+
+import * as tableStyles from "../table/Table.css";
+import * as styles from "../table/TableRow.css";
 
 const row = styles.className;
 const table = tableStyles.className;

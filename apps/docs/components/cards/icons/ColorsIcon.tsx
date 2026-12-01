@@ -1,7 +1,8 @@
 import { Group } from "@optiaxiom/react";
 
-import styles from "./ColorsIcon.module.css";
 import { IconBox } from "./IconBox";
+
+import styles from "./ColorsIcon.module.css";
 
 export const ColorsIcon = () => (
   <Group w="xl">

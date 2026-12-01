@@ -12,6 +12,7 @@ import { Icon } from "../icon";
 import { useMessages } from "../locale";
 import { Spinner } from "../spinner";
 import { Text } from "../text";
+
 import * as styles from "./FileUploadListItem.css";
 
 export type FileUploadListItemProps = BoxProps<"div"> & {

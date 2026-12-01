@@ -4,8 +4,9 @@ import { forwardRef } from "react";
 
 import { type BoxProps, extractBoxProps } from "../box";
 import { Group } from "../group";
-import * as styles from "./ToggleInput.css";
 import { ToggleInputProvider } from "./ToggleInputContext";
+
+import * as styles from "./ToggleInput.css";
 
 const Slot = createSlot("@optiaxiom/react/ToggleInput");
 

@@ -4,9 +4,10 @@ import { Box, Group } from "@optiaxiom/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { CopyButton } from "./CopyButton";
-import styles from "./DemoCode.module.css";
 import { DemoSizeToggle } from "./DemoSizeToggle";
 import { StackblitzButton } from "./StackblitzButton";
+
+import styles from "./DemoCode.module.css";
 
 export function DemoCode({
   children,

@@ -3,6 +3,7 @@ import { type ComponentPropsWithoutRef, forwardRef } from "react";
 import { Box, type BoxProps } from "../box";
 import { Avatar } from "./Avatar";
 import { AvatarProvider } from "./AvatarContext";
+
 import * as styles from "./AvatarGroup.css";
 
 export type AvatarGroupProps = BoxProps<

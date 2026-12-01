@@ -8,6 +8,7 @@ import { Pagination } from "../pagination";
 import { Select, SelectContent, SelectTrigger } from "../select";
 import { Text } from "../text";
 import { useDataTableContext } from "./DataTableContext";
+
 import * as styles from "./DataTableFooter.css";
 
 export type DataTableFooterProps = BoxProps<

@@ -5,6 +5,7 @@ import { forwardRef } from "react";
 import { Box, type BoxProps } from "../box";
 import { useResponsiveMatches } from "../hooks";
 import { normalizeResponsiveValue } from "../sprinkles";
+
 import * as styles from "./Separator.css";
 
 export type SeparatorProps = BoxProps<

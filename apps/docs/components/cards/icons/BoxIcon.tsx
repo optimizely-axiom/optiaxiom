@@ -2,8 +2,9 @@ import { Grid } from "@optiaxiom/react";
 
 import { AlertDialogIcon } from "./AlertDialogIcon";
 import { AlertIcon } from "./AlertIcon";
-import styles from "./BoxIcon.module.css";
 import { DialogIcon } from "./DialogIcon";
+
+import styles from "./BoxIcon.module.css";
 
 export const BoxIcon = () => (
   <Grid

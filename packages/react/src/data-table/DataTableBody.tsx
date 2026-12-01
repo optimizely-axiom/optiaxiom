@@ -18,7 +18,6 @@ import {
 import { Box, type BoxProps } from "../box";
 import { useAnimationFrame } from "../hooks";
 import { Table, TableBody, TableCell, TableHeader, TableRow } from "../table";
-import * as styles from "./DataTableBody.css";
 import { useDataTableContext } from "./DataTableContext";
 import { DataTableHeaderCell } from "./DataTableHeaderCell";
 import { DataTableRow } from "./DataTableRow";
@@ -29,6 +28,8 @@ import {
   type TanStackColumn,
   type TanStackRow,
 } from "./tanstack";
+
+import * as styles from "./DataTableBody.css";
 
 export type DataTableBodyProps = BoxProps<
   "div",

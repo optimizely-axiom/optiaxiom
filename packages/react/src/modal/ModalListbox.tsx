@@ -5,6 +5,7 @@ import type { BoxProps } from "../box";
 import { Listbox } from "../listbox";
 import { Paper } from "../paper";
 import { Transition } from "../transition";
+
 import * as styles from "./ModalListbox.css";
 
 export type ModalListboxProps = BoxProps<

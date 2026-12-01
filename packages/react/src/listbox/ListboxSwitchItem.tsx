@@ -3,8 +3,9 @@ import { type ComponentPropsWithoutRef, forwardRef } from "react";
 import { Box } from "../box";
 import { Group } from "../group";
 import { Switch } from "../switch";
-import * as styles from "./ListboxCheckboxItem.css";
 import { ListboxItem } from "./ListboxItem";
+
+import * as styles from "./ListboxCheckboxItem.css";
 
 export type ListboxSwitchItemProps = ComponentPropsWithoutRef<
   typeof ListboxItem

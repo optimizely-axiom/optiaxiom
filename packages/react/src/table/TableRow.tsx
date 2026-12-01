@@ -2,6 +2,7 @@ import { forwardRef } from "react";
 
 import { ActionsRoot } from "../actions";
 import { Box, type BoxProps } from "../box";
+
 import * as styles from "./TableRow.css";
 
 export type TableRowProps = BoxProps<"tr">;

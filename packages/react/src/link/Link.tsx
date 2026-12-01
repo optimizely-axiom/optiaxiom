@@ -5,6 +5,7 @@ import { type ComponentPropsWithoutRef, forwardRef } from "react";
 import { Box, type BoxProps, extractBoxProps } from "../box";
 import { Cover } from "../cover";
 import { decorateChildren } from "../utils";
+
 import * as styles from "./Link.css";
 
 const Slot = createSlot("@optiaxiom/react/Link");

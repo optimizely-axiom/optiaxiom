@@ -5,8 +5,9 @@ import { forwardRef } from "react";
 
 import { Box, type BoxProps } from "../box";
 import { IconOpal } from "../icons/IconOpal";
-import * as styles from "./Avatar.css";
 import { useAvatarContext } from "./AvatarContext";
+
+import * as styles from "./Avatar.css";
 
 export type AvatarProps = BoxProps<
   "span",

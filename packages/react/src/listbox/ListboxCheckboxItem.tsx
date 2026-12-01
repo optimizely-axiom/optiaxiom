@@ -4,8 +4,9 @@ import { Box } from "../box";
 import { Checkbox } from "../checkbox";
 import { Group } from "../group";
 import { Icon } from "../icon";
-import * as styles from "./ListboxCheckboxItem.css";
 import { ListboxItem } from "./ListboxItem";
+
+import * as styles from "./ListboxCheckboxItem.css";
 
 export type ListboxCheckboxItemProps = ComponentPropsWithoutRef<
   typeof ListboxItem

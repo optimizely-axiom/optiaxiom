@@ -6,6 +6,7 @@ import { Box } from "../box";
 import { Group } from "../group";
 import { Heading } from "../heading";
 import { useCardContext } from "./CardContext";
+
 import * as styles from "./CardHeader.css";
 
 export type CardHeaderProps = TextProps<

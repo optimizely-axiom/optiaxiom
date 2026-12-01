@@ -109,8 +109,8 @@ npx @optiaxiom/mcp@latest
 Importing the package has no side effects. Call `createServer()` to get an `McpServer` with every tool registered and connect it to your own transport. Each call returns an independent instance, so HTTP hosts should create one per request:
 
 ```ts
-import { createServer } from "@optiaxiom/mcp";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+import { createServer } from "@optiaxiom/mcp";
 
 app.post("/mcp", async (req, res) => {
   const server = createServer();

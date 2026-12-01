@@ -5,6 +5,7 @@ import { forwardRef } from "react";
 import { Box, type BoxProps, extractBoxProps } from "../box";
 import { Icon } from "../icon";
 import { Text } from "../text";
+
 import * as styles from "./Pill.css";
 
 const Slot = createSlot("@optiaxiom/react/Pill");

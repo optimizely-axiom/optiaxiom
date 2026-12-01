@@ -10,6 +10,7 @@ import {
   ToggleInputHiddenInput,
   ToggleInputLabel,
 } from "../toggle-input";
+
 import * as styles from "./Switch.css";
 
 export type SwitchProps = BoxProps<

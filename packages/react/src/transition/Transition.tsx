@@ -2,9 +2,10 @@ import { useComposedRefs } from "@radix-ui/react-compose-refs";
 import { createSlot } from "@radix-ui/react-slot";
 import { forwardRef, type ReactElement, useRef } from "react";
 
-import * as styles from "./Transition.css";
 import { TransitionGlobalConfig } from "./TransitionGlobalConfig";
 import { useTransitionStatus } from "./useTransitionStatus";
+
+import * as styles from "./Transition.css";
 
 const Slot = createSlot("@optiaxiom/react/Transition");
 

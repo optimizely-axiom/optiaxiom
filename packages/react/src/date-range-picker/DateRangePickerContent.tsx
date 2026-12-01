@@ -13,8 +13,9 @@ import { useAnimationFrame } from "../hooks";
 import { useMessages } from "../locale";
 import { PopoverContent } from "../popover";
 import { VisuallyHidden } from "../visually-hidden";
-import * as styles from "./DateRangePickerContent.css";
 import { useDateRangePickerContext } from "./DateRangePickerContext";
+
+import * as styles from "./DateRangePickerContent.css";
 
 export type DateRangePickerContentProps = ComponentPropsWithoutRef<
   typeof PopoverContent

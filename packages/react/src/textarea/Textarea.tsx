@@ -16,8 +16,9 @@ import {
 } from "../input";
 import { SuggestionPopover } from "../suggestion";
 import { fallbackSpan } from "../utils";
-import * as styles from "./Textarea.css";
 import { TextareaAutosize } from "./TextareaAutosize";
+
+import * as styles from "./Textarea.css";
 
 const Slot = createSlot("@optiaxiom/react/Textarea");
 

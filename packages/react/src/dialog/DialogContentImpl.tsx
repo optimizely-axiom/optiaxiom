@@ -3,8 +3,9 @@ import { setElementVars } from "@vanilla-extract/dynamic";
 import { forwardRef, useEffect, useRef } from "react";
 
 import { Box, type BoxProps } from "../box";
-import * as styles from "./DialogContent.css";
 import { useDialogContext } from "./DialogContext";
+
+import * as styles from "./DialogContent.css";
 
 export type DialogContentImplProps = BoxProps;
 

@@ -13,9 +13,10 @@ import { Portal } from "../portal";
 import { useSurface } from "../surface";
 import { Transition, TransitionGroup } from "../transition";
 import { type ExcludeProps, onReactSelectInputBlur } from "../utils";
-import * as styles from "./DialogContent.css";
 import { DialogContentImpl } from "./DialogContentImpl";
 import { useDialogContext } from "./DialogContext";
+
+import * as styles from "./DialogContent.css";
 
 export type DialogContentProps = ExcludeProps<
   BoxProps<typeof RadixDialog.Content, styles.DialogVariants>,

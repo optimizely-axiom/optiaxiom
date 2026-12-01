@@ -10,6 +10,7 @@ import { useSidebarContext } from "../sidebar/internals";
 import { Text } from "../text";
 import { Tooltip } from "../tooltip";
 import { decorateChildren, fallbackSpan } from "../utils";
+
 import * as styles from "./NavItem.css";
 
 const Slot = createSlot("@optiaxiom/react/NavItem");

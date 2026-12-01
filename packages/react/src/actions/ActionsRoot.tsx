@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 
 import { Box, type BoxProps } from "../box";
+
 import * as styles from "./ActionsRoot.css";
 
 export type ActionsRootProps = BoxProps<"div">;

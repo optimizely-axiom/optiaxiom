@@ -1,6 +1,7 @@
 import { type ComponentPropsWithRef, forwardRef } from "react";
 
 import { Box } from "../box";
+
 import * as styles from "./Icon.css";
 
 export type IconProps = ComponentPropsWithRef<typeof Box>;

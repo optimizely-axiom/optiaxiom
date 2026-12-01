@@ -7,6 +7,7 @@ import { Box, type BoxProps } from "../box";
 import { Cover } from "../cover";
 import { Group } from "../group";
 import { useDisclosureContext } from "./DisclosureContext";
+
 import * as styles from "./DisclosureTrigger.css";
 
 const Slot = createSlot("@optiaxiom/react/DisclosureTrigger");

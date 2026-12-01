@@ -1,6 +1,7 @@
 import type { sprinkles } from "./sprinkles";
 
 import { mapValues } from "../utils/mapValues";
+
 import * as styles from "./properties.css";
 
 /**

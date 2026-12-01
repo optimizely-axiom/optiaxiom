@@ -7,6 +7,7 @@ import { Heading } from "../heading";
 import { Text } from "../text";
 import { fallbackSpan } from "../utils";
 import { useDetailsPanelContext } from "./DetailsPanelContext";
+
 import * as styles from "./DetailsPanelHeader.css";
 
 export type DetailsPanelHeaderProps = BoxProps<

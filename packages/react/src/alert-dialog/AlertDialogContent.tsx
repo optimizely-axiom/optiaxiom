@@ -14,8 +14,9 @@ import { Group } from "../group";
 import { Paper } from "../paper";
 import { Portal } from "../portal";
 import { Transition, TransitionGroup } from "../transition";
-import * as styles from "./AlertDialogContent.css";
 import { useAlertDialogContext } from "./AlertDialogContext";
+
+import * as styles from "./AlertDialogContent.css";
 
 export type AlertDialogContentProps = ExcludeProps<
   BoxProps<typeof RadixDialog.Content, styles.DialogVariants>,

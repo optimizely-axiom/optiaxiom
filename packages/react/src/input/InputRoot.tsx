@@ -3,6 +3,7 @@ import { type ComponentPropsWithoutRef, forwardRef, useRef } from "react";
 import { type BoxProps } from "../box";
 import { Group } from "../group";
 import { InputProvider } from "./InputContext";
+
 import * as styles from "./InputRoot.css";
 
 export type InputRootProps = BoxProps<

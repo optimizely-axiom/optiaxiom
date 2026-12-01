@@ -2,6 +2,7 @@ import { IconCheck } from "@optiaxiom/icons/IconCheck";
 import { forwardRef } from "react";
 
 import { Box, type BoxProps } from "../box";
+
 import * as styles from "./ListboxItemIndicator.css";
 
 export type ListboxItemIndicatorProps = BoxProps<

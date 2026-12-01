@@ -3,6 +3,7 @@ import { forwardRef, type ReactNode } from "react";
 import { Box, type BoxProps, extractBoxProps } from "../box";
 import { Group } from "../group";
 import { fallbackSpan } from "../utils";
+
 import * as styles from "./BreadcrumbNode.css";
 
 export type BreadcrumbNodeProps = BoxProps<
