@@ -40,6 +40,6 @@
     "@optiaxiom/globals": "workspace:^",
     "@optiaxiom/shared": "workspace:^",
     "@types/fuzzysearch": "^1.0.2",
-    "@types/node": "^22.20.7"
+    "@types/node": "^26.6.11"
   }
 }

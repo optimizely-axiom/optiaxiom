@@ -9,7 +9,6 @@ allowBuilds:
   edgedriver: true
   esbuild: true
   geckodriver: true
-  msw: true
   sharp: true
 
 overrides:
