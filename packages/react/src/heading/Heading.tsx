@@ -64,11 +64,8 @@ const mapLevelToTracking = {
  * - Card/panel titles
  * - Any text with fontSize='xl'+ and fontWeight='500'+
  *
- * ⚠️ All heading levels (1-4) default to fontWeight="700". If your design shows
- * lighter headings, explicitly set fontWeight="500" or "600".
- *
- * Set the font size with `fontSize`. `size` sets width and height, not font
- * size.
+ * Don't set `fontSize` or `fontWeight` on a Heading: `level` sets both. A bold
+ * label that isn't a heading (a stat label, a column caption) stays Text.
  *
  * Don't use Text component for headings - it lacks semantic meaning.
  *
