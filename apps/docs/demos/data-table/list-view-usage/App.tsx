@@ -6,7 +6,6 @@ import {
   DataTable,
   DataTableBody,
   DataTableFooter,
-  Flex,
   Group,
   LabelMenuButton,
   Menu,
@@ -55,7 +54,7 @@ export function App() {
   });
 
   return (
-    <Flex maxW="full" w="full">
+    <Group flexDirection="column" gap="16" maxW="full" w="full">
       <Group flexWrap="wrap" gap="12" justifyContent="space-between">
         <Group flexWrap="wrap" gap="8">
           <SearchInput
@@ -119,6 +118,6 @@ export function App() {
         />
         <DataTableFooter />
       </DataTable>
-    </Flex>
+    </Group>
   );
 }
