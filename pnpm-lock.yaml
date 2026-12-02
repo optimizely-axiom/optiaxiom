@@ -471,6 +471,9 @@ importers:
       esbuild:
         specifier: ^0.28.2
         version: 0.28.2
+      oxc-parser:
+        specifier: ^0.127.0
+        version: 0.127.0
       raw-loader:
         specifier: ^4.0.2
         version: 4.0.2(webpack@5.93.0(esbuild@0.28.2))
