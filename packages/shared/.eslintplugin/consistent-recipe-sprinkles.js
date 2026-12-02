@@ -150,14 +150,12 @@ export default {
           if (attribute.name.type !== "JSXIdentifier") {
             continue;
           }
-          if (
-            !(
-              attribute.value?.type == "Literal" ||
-              (attribute.value?.type === "JSXExpressionContainer" &&
-                attribute.value.expression.type === "Identifier" &&
-                attribute.value.expression.name === "undefined")
-            )
-          ) {
+          if (!(
+            attribute.value?.type == "Literal" ||
+            (attribute.value?.type === "JSXExpressionContainer" &&
+              attribute.value.expression.type === "Identifier" &&
+              attribute.value.expression.name === "undefined")
+          )) {
             continue;
           }
 

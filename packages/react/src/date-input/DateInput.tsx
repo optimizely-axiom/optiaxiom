@@ -228,12 +228,10 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
             }
           }}
           onInteractOutside={(event) => {
-            if (
-              !(
-                event.target instanceof Node &&
-                pickerRef.current?.contains(event.target)
-              )
-            ) {
+            if (!(
+              event.target instanceof Node &&
+              pickerRef.current?.contains(event.target)
+            )) {
               hasInteractedOutsideRef.current = true;
             }
           }}

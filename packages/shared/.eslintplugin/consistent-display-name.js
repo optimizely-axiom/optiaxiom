@@ -71,9 +71,9 @@ export default ESLintUtils.RuleCreator.withoutDocs({
             `@optiaxiom/icons/${provider.name.replace(/Provider$/, "")}`,
             `@optiaxiom/proteus/${provider.name.replace(/Provider$/, "")}`,
           ];
-          if (
-            !(typeof name.value === "string" && expected.includes(name.value))
-          ) {
+          if (!(
+            typeof name.value === "string" && expected.includes(name.value)
+          )) {
             context.report({
               fix: (fixer) => fixer.replaceText(name, `"${expected[0]}"`),
               messageId: "expected",
@@ -100,12 +100,10 @@ export default ESLintUtils.RuleCreator.withoutDocs({
             `@optiaxiom/icons/${node.left.object.name}`,
             `@optiaxiom/proteus/${node.left.object.name}`,
           ];
-          if (
-            !(
-              typeof node.right.value === "string" &&
-              expected.includes(node.right.value)
-            )
-          ) {
+          if (!(
+            typeof node.right.value === "string" &&
+            expected.includes(node.right.value)
+          )) {
             context.report({
               fix: (fixer) => fixer.replaceText(node.right, `"${expected[0]}"`),
               messageId: "expected",

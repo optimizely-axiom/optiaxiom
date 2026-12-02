@@ -120,12 +120,10 @@ export default defineConfig([
          * This ensures theme CSS variables are scoped to each web component instance
          */
         transform(code, id) {
-          if (
-            !(
-              code.includes(":root") &&
-              id.includes("packages/react/src/theme-provider")
-            )
-          ) {
+          if (!(
+            code.includes(":root") &&
+            id.includes("packages/react/src/theme-provider")
+          )) {
             return null;
           }
 
@@ -195,12 +193,10 @@ export default defineConfig([
          * the actual focusable element inside
          */
         transform(code, id) {
-          if (
-            !(
-              code.includes(".querySelectorAll(") &&
-              id.includes("react-collection")
-            )
-          ) {
+          if (!(
+            code.includes(".querySelectorAll(") &&
+            id.includes("react-collection")
+          )) {
             return null;
           }
 
@@ -238,9 +234,9 @@ export default defineConfig([
          * Original issue: commit 2557cbe2 (Oct 31, 2024)
          */
         transform(code, id) {
-          if (
-            !(code.includes("useEffect") && id.includes("react-collection"))
-          ) {
+          if (!(
+            code.includes("useEffect") && id.includes("react-collection")
+          )) {
             return null;
           }
 

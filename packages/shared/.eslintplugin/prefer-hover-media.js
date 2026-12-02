@@ -25,12 +25,10 @@ export default ESLintUtils.RuleCreator.withoutDocs({
           }
 
           let rule = node.parent.parent;
-          while (
-            !(
-              rule.type === "ObjectExpression" &&
-              rule.parent.type === "CallExpression"
-            )
-          ) {
+          while (!(
+            rule.type === "ObjectExpression" &&
+            rule.parent.type === "CallExpression"
+          )) {
             if (rule.parent) {
               rule = rule.parent;
             } else {
