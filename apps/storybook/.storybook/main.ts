@@ -32,7 +32,17 @@ const config: StorybookConfig = {
     config.optimizeDeps?.include?.push(
       "chromatic/isChromatic",
       "react/jsx-dev-runtime",
+      // Pulls in CommonJS use-sync-external-store, which needs pre-bundling.
+      "@tanstack/react-table > @tanstack/react-store",
     );
+    // proteus uses v8 and react uses v9; pre-bundling keeps one copy for both.
+    config.optimizeDeps = {
+      ...config.optimizeDeps,
+      exclude: [
+        ...(config.optimizeDeps?.exclude ?? []),
+        "@tanstack/react-table",
+      ],
+    };
     return config;
   },
 };
