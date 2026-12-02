@@ -18,8 +18,14 @@ export const item = recipe({
   ],
 });
 
+/**
+ * Marks the group, so a group opening inside another can tell.
+ */
+const groupMarker = style({});
+
 export const group = recipe({
   base: [
+    groupMarker,
     {
       flexDirection: "column",
       gap: "2",
@@ -54,12 +60,21 @@ export const group = recipe({
         transitionTimingFunction: "ease",
 
         selectors: {
-          "&[data-starting-style], &[data-ending-style]": {
-            height: 0,
-            marginTop: 0,
-            opacity: 0,
-            transform: `translateY(${rem("-8px")})`,
+          /**
+           * Opening a group mounts its expanded subgroups, which UI SDK opens
+           * too. They show at full size at once, so the group measures its
+           * whole height and opens as one piece.
+           */
+          [`${groupMarker}[data-starting-style] &`]: {
+            transitionProperty: "none",
           },
+          [`&[data-starting-style]:not(${groupMarker}[data-starting-style] *), &[data-ending-style]`]:
+            {
+              height: 0,
+              marginTop: 0,
+              opacity: 0,
+              transform: `translateY(${rem("-8px")})`,
+            },
         },
       }),
     },
