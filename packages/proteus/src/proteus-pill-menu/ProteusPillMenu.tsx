@@ -54,7 +54,7 @@ export function ProteusPillMenu({
     "@optiaxiom/proteus/ProteusPillMenu",
   );
 
-  const { inputValue, loading } = useInputValueChangeInteraction({
+  const { loading } = useInputValueChangeInteraction({
     inputName,
     onInputValueChange,
   });
@@ -103,8 +103,9 @@ export function ProteusPillMenu({
   );
 
   return (
+    // Not controlled by `inputName`: PillMenu reports the query 300ms late, so
+    // a controlled value would reset the input between keystrokes.
     <PillMenu
-      inputValue={inputName ? inputValue : undefined}
       loading={loading}
       onInputValueChange={(inputValue) => {
         if (inputName) {
