@@ -1,12 +1,12 @@
+import { IconAnglesUpDown } from "@optiaxiom/icons/IconAnglesUpDown";
+import { IconChevronDown } from "@optiaxiom/icons/IconChevronDown";
+import { IconChevronUp } from "@optiaxiom/icons/IconChevronUp";
 import { forwardRef } from "react";
 
 import { ActionsContent, ActionsRoot } from "../actions";
 import { type BoxProps } from "../box";
 import { Cover } from "../cover";
 import { Icon } from "../icon";
-import { IconSort } from "../icons/IconSort";
-import { IconSortDown } from "../icons/IconSortDown";
-import { IconSortUp } from "../icons/IconSortUp";
 import { useMessages } from "../locale";
 import { Separator } from "../separator";
 import { TableHeaderCell } from "../table";
@@ -104,13 +104,13 @@ export const DataTableHeaderCell = forwardRef<
                 visible={sortDir ? "always" : "if-needed"}
               >
                 <Icon asChild {...styles.icon({ active: sortDir === false })}>
-                  <IconSort />
+                  <IconAnglesUpDown />
                 </Icon>
                 <Icon asChild {...styles.icon({ active: sortDir === "asc" })}>
-                  <IconSortUp />
+                  <IconChevronUp />
                 </Icon>
                 <Icon asChild {...styles.icon({ active: sortDir === "desc" })}>
-                  <IconSortDown />
+                  <IconChevronDown />
                 </Icon>
               </ActionsContent>
             </button>
