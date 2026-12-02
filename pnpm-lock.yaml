@@ -186,8 +186,8 @@ overrides:
 
 patchedDependencies:
   '@dnd-kit/react': 4c6dc3bd22f53df0d628407d74e5233c6442a01425cfaa7f068e04685200ba36
-  '@ui-sdk/core': 80f1a13a1347fe6f82c5022d942ec901590df0a2d786fb2b8c9c920d1d59298d
-  '@ui-sdk/react': 23cf65b080439b8f8b8efc601c3e765a711dda1116f71639ed8d0643d71e91b5
+  '@ui-sdk/core': 238e88c169a80535c14ed4e2831933d3b4966c88015dcdb64445651a255078a7
+  '@ui-sdk/react': c15c7e5c2b2a3c3e83833f35f7133f18993204f69d7fb1933564fae5a0dcdf57
   '@vanilla-extract/rollup-plugin': 4db94d5bf1842d26a1ed27aa3b6674b0c82183fd7735572b98625946e2fef8c2
   '@vanilla-extract/sprinkles': 530004842e1937cf2ffe2728e2a18629c5dd638aa441e1158192285fcee2fe7e
   nextra-theme-docs: d5664af97a8f8f00e0864d5cdf10b8a6b414fd106069709460f027dfabcf1522
@@ -839,11 +839,11 @@ importers:
         specifier: ^1.7.0
         version: 1.7.0
       '@ui-sdk/core':
-        specifier: 0.1.0-beta.13
-        version: 0.1.0-beta.13(patch_hash=80f1a13a1347fe6f82c5022d942ec901590df0a2d786fb2b8c9c920d1d59298d)
+        specifier: ^0.1.0-beta.23
+        version: 0.1.0-beta.23(patch_hash=238e88c169a80535c14ed4e2831933d3b4966c88015dcdb64445651a255078a7)
       '@ui-sdk/react':
-        specifier: 0.1.0-beta.13
-        version: 0.1.0-beta.13(patch_hash=23cf65b080439b8f8b8efc601c3e765a711dda1116f71639ed8d0643d71e91b5)(@types/react@18.3.32)(@ui-sdk/core@0.1.0-beta.13(patch_hash=80f1a13a1347fe6f82c5022d942ec901590df0a2d786fb2b8c9c920d1d59298d))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        specifier: ^0.1.0-beta.23
+        version: 0.1.0-beta.23(patch_hash=c15c7e5c2b2a3c3e83833f35f7133f18993204f69d7fb1933564fae5a0dcdf57)(@types/react@18.3.32)(@ui-sdk/core@0.1.0-beta.23(patch_hash=238e88c169a80535c14ed4e2831933d3b4966c88015dcdb64445651a255078a7))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@vanilla-extract/css':
         specifier: ^1.21.3
         version: 1.21.3(babel-plugin-macros@3.1.0)
@@ -4654,14 +4654,14 @@ packages:
     peerDependencies:
       typescript: '*'
 
-  '@ui-sdk/core@0.1.0-beta.13':
-    resolution: {integrity: sha512-URjk9hqdc/cZKDtw6Gb9NqjY48U8l0EgoP4d5ghlooa3av+GrR0iSmsav133UU4oelcuKIO1ZPJ4j7gIPMr1Vg==}
+  '@ui-sdk/core@0.1.0-beta.23':
+    resolution: {integrity: sha512-lf+hlu/5gijnjXsPL/VtTPTSzzoL18lSt4WJ9jfUg7xdU3QN4WH/AjXs/z6Vdp6+Ctg2gqpliAqidlJkYg8omg==}
 
-  '@ui-sdk/react@0.1.0-beta.13':
-    resolution: {integrity: sha512-Gz85tAcPJHwnv90WMIAtED3fDamqVD3F3FF3uKsA/TsL+KbaeHSgX1gGdIpNcnzkmDO8YZk9aZBKgCFgpaCcHA==}
+  '@ui-sdk/react@0.1.0-beta.23':
+    resolution: {integrity: sha512-3ahRPFjaN5TgVV/lucbZ8mZ8G/vqmaEVPFS2EGAY0u5SsvvhW9BMTr5Mx5iiRcOvF5e/qd1WNmnj7wQs2o1ekQ==}
     peerDependencies:
       '@types/react': '>=19.2.10'
-      '@ui-sdk/core': ^0.1.0-beta.13
+      '@ui-sdk/core': ^0.1.0-beta.23
       react: '>=19'
       react-dom: '>=19'
     peerDependenciesMeta:
@@ -12311,11 +12311,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@ui-sdk/core@0.1.0-beta.13(patch_hash=80f1a13a1347fe6f82c5022d942ec901590df0a2d786fb2b8c9c920d1d59298d)': {}
+  '@ui-sdk/core@0.1.0-beta.23(patch_hash=238e88c169a80535c14ed4e2831933d3b4966c88015dcdb64445651a255078a7)': {}
 
-  '@ui-sdk/react@0.1.0-beta.13(patch_hash=23cf65b080439b8f8b8efc601c3e765a711dda1116f71639ed8d0643d71e91b5)(@types/react@18.3.32)(@ui-sdk/core@0.1.0-beta.13(patch_hash=80f1a13a1347fe6f82c5022d942ec901590df0a2d786fb2b8c9c920d1d59298d))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@ui-sdk/react@0.1.0-beta.23(patch_hash=c15c7e5c2b2a3c3e83833f35f7133f18993204f69d7fb1933564fae5a0dcdf57)(@types/react@18.3.32)(@ui-sdk/core@0.1.0-beta.23(patch_hash=238e88c169a80535c14ed4e2831933d3b4966c88015dcdb64445651a255078a7))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@ui-sdk/core': 0.1.0-beta.13(patch_hash=80f1a13a1347fe6f82c5022d942ec901590df0a2d786fb2b8c9c920d1d59298d)
+      '@ui-sdk/core': 0.1.0-beta.23(patch_hash=238e88c169a80535c14ed4e2831933d3b4966c88015dcdb64445651a255078a7)
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
     optionalDependencies:

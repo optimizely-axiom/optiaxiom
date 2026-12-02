@@ -1,8 +1,8 @@
 diff --git a/dist/render-element.js b/dist/render-element.js
-index 37161909267af55bdd2729ff9973817a789a9020..ad7036472f2bce6675b6042bf533cd352672022b 100644
+index d422705..590b576 100644
 --- a/dist/render-element.js
 +++ b/dist/render-element.js
-@@ -101,7 +101,14 @@ function renderElement(tag, props, render, state = {}) {
+@@ -102,7 +102,14 @@ function renderElement(tag, props, render, state = {}) {
    if (element) {
      return React.cloneElement(
        element,
@@ -19,10 +19,10 @@ index 37161909267af55bdd2729ff9973817a789a9020..ad7036472f2bce6675b6042bf533cd35
    }
    return React.createElement(tag, props);
 diff --git a/dist/use-primitive.js b/dist/use-primitive.js
-index 802fed406a26857ba37388a5fc871701585f1b75..2c7ef665b138249b9a2b9e0dccb5a0ff93eea2fd 100644
+index 7761122..c546d01 100644
 --- a/dist/use-primitive.js
 +++ b/dist/use-primitive.js
-@@ -22,6 +22,18 @@ import {
+@@ -22,6 +22,21 @@ import {
    yieldToAuthor
  } from "@ui-sdk/core/renderer";
  import * as React from "react";
@@ -38,24 +38,36 @@ index 802fed406a26857ba37388a5fc871701585f1b75..2c7ef665b138249b9a2b9e0dccb5a0ff
 +  return ref.current;
 +}
 +var useId = React["useId".toString()] || useFallbackId;
++// React 16/17 lack useInsertionEffect. A layout effect in its place still
++// runs before the layout effects declared after it.
++var useInsertionEffect = React["useInsertionEffect".toString()] || React.useLayoutEffect;
  import {
    mergeProps,
    mergeRefs,
-@@ -99,7 +111,7 @@ function toReactProps(attrs2) {
-   return props;
- }
+@@ -91,7 +106,7 @@ var host = {
+ };
+ var initialOptions = /* @__PURE__ */ new WeakMap();
  function usePrimitive(primitive, options) {
 -  const id = `ui-sdk-${React.useId()}`;
 +  const id = `ui-sdk-${useId()}`;
    const create = (from = {}) => unwatched(
      () => primitive({
        ...options,
-@@ -623,7 +635,7 @@ function createParts(primitive, tags) {
+@@ -701,7 +716,7 @@ function usePart(handle, slot, slotProps, props = {}, tag = "div") {
+     },
+     [part]
+   );
+-  React.useInsertionEffect(() => {
++  useInsertionEffect(() => {
+     if (part.props !== slotProps) {
+       renderedProps.set(part, slotProps);
+     }
+@@ -816,7 +831,7 @@ function createParts(primitive, tags) {
          rest.id = props.id;
        }
-       for (const key2 of ids) {
+       for (const idKey of ids) {
 -        const id = React.useId();
 +        const id = useId();
-         slotProps[key2] ??= id;
+         slotProps[idKey] ??= id;
        }
-       const scope = React.useContext(context);
+       if (needsScope) {

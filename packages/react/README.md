@@ -123,6 +123,8 @@ Every `@radix-ui/*` dependency is pinned to an exact version. Radix packages pin
 
 Every `@dnd-kit/*` package is a devDependency bundled into our dist, so consumers install none of them. They release together and require each other at matching versions; their `^0.x` ranges let the dependency update workflow move the whole family to the latest release at once. `@dnd-kit/react` calls React 18 APIs and is patched (`patches/@dnd-kit__react.patch`) to fall back on React 16/17. When a release changes the patched code, the install fails on the update PR and the patch needs regenerating by hand. `@preact/signals-core`, which `@dnd-kit/state` depends on, is listed as a ranged devDependency, not imported anywhere: listing it is how the dependency update workflow keeps the bundled copy current.
 
+`@ui-sdk/react` and `@ui-sdk/core` are bundled and ranged the same way. Both are patched: `@ui-sdk/react` to run the tree on React 16/17, `@ui-sdk/core` to skip `getAnimations` in jsdom.
+
 CI runs the specs on React 17 as well as 18, so a bump that breaks React 17 fails there.
 
 ## Contributing
