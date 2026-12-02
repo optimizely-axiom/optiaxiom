@@ -103,13 +103,20 @@ jobs:
         continue-on-error: true
         run: pnpm lint
 
+      # MCP data embeds the docs demos, which lint may have just reformatted.
+      - id: mcp
+        if: ${{ steps.build.outcome == 'success' }}
+        continue-on-error: true
+        run: pnpm -F mcp... build
+
       - name: Write the PR body
         env:
           BUILD: ${{ steps.build.outcome }}
+          MCP: ${{ steps.mcp.outcome }}
           LINT: ${{ steps.lint.outcome }}
           PATCH: ${{ steps.install.outputs.patch }}
         run: |
-          finish='pnpm install, pnpm -F icons... -F proteus... -F web-components... -F mcp... build and pnpm lint'
+          finish='pnpm install, pnpm -F icons... -F proteus... -F web-components... -F mcp... build, pnpm lint and pnpm -F mcp... build'
           {
             cat <<'EOF'
           Automated by `packages/shared/bin/update-deps.mjs`: bumps every workspace's dependencies, `^0.x` ranges to latest and other ranges within range, with a patch changeset for each published package whose shipped dependencies moved. Exact pins, peer ranges and `@module-federation/enhanced` stay put.
@@ -125,9 +132,9 @@ jobs:
 
           EOF
             fi
-            if [ "$BUILD" = failure ] || [ "$LINT" = failure ]; then
+            if [ "$BUILD" = failure ] || [ "$MCP" = failure ] || [ "$LINT" = failure ]; then
               broken=()
-              [ "$BUILD" = failure ] && broken+=(build)
+              { [ "$BUILD" = failure ] || [ "$MCP" = failure ]; } && broken+=(build)
               [ "$LINT" = failure ] && broken+=(lint)
               failed="${broken[*]}"
               failed="${failed// / and }"
