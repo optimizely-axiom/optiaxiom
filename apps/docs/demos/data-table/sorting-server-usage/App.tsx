@@ -39,13 +39,11 @@ export function App() {
 const sortData = (sorting: SortingState) =>
   data.toSorted((a, b) => {
     for (const state of sorting) {
-      if (
-        !(
-          state.id === "amount" ||
-          state.id === "firstName" ||
-          state.id === "lastName"
-        )
-      ) {
+      if (!(
+        state.id === "amount" ||
+        state.id === "firstName" ||
+        state.id === "lastName"
+      )) {
         return 0;
       }
 
