@@ -4,6 +4,22 @@ import { rem } from "../utils";
 import { recipe, style } from "../vanilla-extract";
 
 /**
+ * Marks the group, so a group opening inside another can tell.
+ */
+const groupMarker = style({});
+
+/**
+ * Marks a group that animates, so its items can slide with it.
+ */
+const animatedMarker = style({});
+
+/**
+ * A group about to open or starting to close. Not one opening inside another
+ * opening group: it shows at full size at once.
+ */
+const collapsed = `:is([data-starting-style]:not(${groupMarker}[data-starting-style] *), [data-ending-style])`;
+
+/**
  * Marks the item. It takes focus and carries the state attributes, and its
  * row shows them.
  */
@@ -14,14 +30,29 @@ export const item = recipe({
     itemMarker,
     style({
       outline: "none",
+
+      selectors: {
+        /**
+         * UI SDK sets `--tree-group-height` on the group before it opens or
+         * closes. Items start a full group height up, so they slide out from
+         * under the parent row as the group grows.
+         */
+        [`${animatedMarker}${collapsed} > &`]: {
+          transform: "translateY(calc(-1 * var(--tree-group-height)))",
+        },
+        /**
+         * Not while the group's starting style is on: items mount with the
+         * group, and would ease into the starting offset instead of jumping.
+         */
+        [`${animatedMarker}:not([data-starting-style]) > &`]: {
+          transitionDuration: theme.duration.md,
+          transitionProperty: "transform",
+          transitionTimingFunction: "ease",
+        },
+      },
     }),
   ],
 });
-
-/**
- * Marks the group, so a group opening inside another can tell.
- */
-const groupMarker = style({});
 
 export const group = recipe({
   base: [
@@ -46,37 +77,38 @@ export const group = recipe({
   variants: {
     animated: {
       false: {},
-      true: style({
-        /**
-         * UI SDK sets `--tree-group-height` to the group's pixel height while
-         * it opens or closes, and to `auto` once it settles. Clipping keeps
-         * rows from spilling over the items below meanwhile, with room for
-         * their 4px focus rings.
-         */
-        clipPath: `inset(${rem("-4px")})`,
-        height: "var(--tree-group-height)",
-        transitionDuration: theme.duration.md,
-        transitionProperty: "height, margin-top, opacity, transform",
-        transitionTimingFunction: "ease",
-
-        selectors: {
+      true: [
+        animatedMarker,
+        style({
           /**
-           * Opening a group mounts its expanded subgroups, which UI SDK opens
-           * too. They show at full size at once, so the group measures its
-           * whole height and opens as one piece.
+           * UI SDK sets `--tree-group-height` to the group's pixel height
+           * while it opens or closes, and to `auto` once it settles. Clipping
+           * hides the items while they slide, with room for their 4px focus
+           * rings.
            */
-          [`${groupMarker}[data-starting-style] &`]: {
-            transitionProperty: "none",
-          },
-          [`&[data-starting-style]:not(${groupMarker}[data-starting-style] *), &[data-ending-style]`]:
-            {
+          clipPath: `inset(${rem("-4px")})`,
+          height: "var(--tree-group-height)",
+          transitionDuration: theme.duration.md,
+          transitionProperty: "height, margin-top, opacity",
+          transitionTimingFunction: "ease",
+
+          selectors: {
+            /**
+             * Opening a group mounts its expanded subgroups, which UI SDK
+             * opens too. They show at full size at once, so the group
+             * measures its whole height and opens as one piece.
+             */
+            [`${groupMarker}[data-starting-style] &`]: {
+              transitionProperty: "none",
+            },
+            [`&${collapsed}`]: {
               height: 0,
               marginTop: 0,
               opacity: 0,
-              transform: `translateY(${rem("-8px")})`,
             },
-        },
-      }),
+          },
+        }),
+      ],
     },
   },
 });
