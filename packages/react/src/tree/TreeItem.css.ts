@@ -104,10 +104,12 @@ export const row = recipe({
       /**
        * UI SDK sets `--tree-level` on each item, 1 at the top level. The
        * start padding equals the space above and below the 24px chevron, so
-       * the chevron sits evenly inside the rounded row.
+       * the chevron sits evenly inside the rounded row. Each level indents
+       * by the 20px icon and the gap after it, so an item's icon lines up
+       * with its parent's label.
        */
       paddingInlineEnd: rem("4px"),
-      paddingInlineStart: `calc(${rem("4px")} + (var(--tree-level) - 1) * ${rem("20px")})`,
+      paddingInlineStart: `calc(${rem("4px")} + (var(--tree-level) - 1) * ${rem("28px")})`,
       userSelect: "none",
       /**
        * A long press opens the item's actions, so iOS shouldn't show its own
