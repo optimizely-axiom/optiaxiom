@@ -312,6 +312,31 @@ export const Basic: Story = {
   },
 };
 
+/**
+ * The sorted column shows a chevron in its direction; an unsorted sortable
+ * column shows its sort icon only on hover or focus.
+ */
+export const Sorting: Story = {
+  play: async ({ canvas }) => {
+    canvas.getByRole("button", { name: "Amount" }).focus();
+  },
+  render: function Render(args) {
+    return (
+      <DataTable
+        {...args}
+        table={useTable({
+          columns: columns.slice(0, 5),
+          data,
+          features: sortedPaginatedFeatures,
+          initialState: { sorting: [{ desc: false, id: "email" }] },
+        })}
+      >
+        <DataTableBody />
+      </DataTable>
+    );
+  },
+};
+
 const coreFeatures = tableFeatures({});
 
 /**

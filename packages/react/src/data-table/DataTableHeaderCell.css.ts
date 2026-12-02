@@ -1,5 +1,6 @@
 import { theme } from "@optiaxiom/globals";
 
+import { rem } from "../utils";
 import { recipe, style } from "../vanilla-extract";
 
 export const button = recipe({
@@ -43,12 +44,13 @@ export const button = recipe({
 export const icon = recipe({
   base: [
     {
-      h: "12",
       mx: "2",
       transition: "opacity",
     },
     style({
       gridArea: "1 / 1 / 2 / 2",
+      height: rem("14px"),
+      width: rem("14px"),
     }),
   ],
 
