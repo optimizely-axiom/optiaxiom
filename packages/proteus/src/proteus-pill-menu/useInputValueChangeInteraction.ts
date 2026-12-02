@@ -41,5 +41,5 @@ export const useInputValueChangeInteraction = ({
     }
   }, [inputName, inputValue, onInputValueChange]);
 
-  return { inputValue, loading };
+  return { loading };
 };
