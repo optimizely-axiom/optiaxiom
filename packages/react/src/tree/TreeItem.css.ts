@@ -255,12 +255,6 @@ export const actions = recipe({
     style({
       visibility: "hidden",
 
-      selectors: {
-        [`${itemMarker}[data-selected] > ${rowMarker} &`]: {
-          visibility: "visible",
-        },
-      },
-
       "@media": {
         "(hover: hover)": {
           selectors: {
@@ -274,7 +268,7 @@ export const actions = recipe({
   ],
 
   variants: {
-    open: {
+    visible: {
       false: {},
       true: style({
         visibility: "visible",
