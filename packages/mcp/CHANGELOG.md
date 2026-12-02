@@ -1,5 +1,11 @@
 # @optiaxiom/mcp
 
+## 3.6.2
+
+### Patch Changes
+
+- b94b18c: reformatted the DataTable server sorting example
+
 ## 3.6.1
 
 ### Patch Changes

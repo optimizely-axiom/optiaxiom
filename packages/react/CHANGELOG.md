@@ -1,5 +1,16 @@
 # @optiaxiom/react
 
+## 3.7.3
+
+### Patch Changes
+
+- b838384: updated dependencies to their latest compatible versions
+- 66f93cf: showed `Tree` actions button on a selected item only when alone
+- ec2ba54: fixed `Tree` groups snapping when reopened with expanded subgroups
+- 4ca9019: slid `Tree` items out from under the parent on expand
+- 2181017: aligned nested `Tree` item icons with their parent label
+- 00b8e66: selected `Tree` item renders its `icon` filled
+
 ## 3.7.2
 
 ### Patch Changes

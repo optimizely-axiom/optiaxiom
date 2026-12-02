@@ -1,5 +1,12 @@
 # @optiaxiom/web-components
 
+## 3.6.3
+
+### Patch Changes
+
+- b838384: updated dependencies to their latest compatible versions
+- 00b8e66: selected `Tree` item renders its `icon` filled
+
 ## 3.6.2
 
 ### Patch Changes
