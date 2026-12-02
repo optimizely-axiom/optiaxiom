@@ -1,4 +1,5 @@
 import { IconChevronRight } from "@optiaxiom/icons/IconChevronRight";
+import { FillContext } from "@optiaxiom/icons/internals";
 import { useId } from "@radix-ui/react-id";
 import {
   TreeGroup as UiTreeGroup,
@@ -243,7 +244,15 @@ export function TreeItem({ option }: TreeItemProps) {
             )}
           </Box>
 
-          {option.icon && <Box {...styles.icon()}>{option.icon}</Box>}
+          {option.icon && (
+            <Box {...styles.icon()}>
+              <FillContext.Provider
+                value={{ filled: value.includes(option.value) }}
+              >
+                {option.icon}
+              </FillContext.Provider>
+            </Box>
+          )}
 
           {isEditing ? (
             <TreeItemEditor

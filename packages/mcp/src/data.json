@@ -122929,7 +122929,7 @@
                 "type": "boolean"
               },
               "icon": {
-                "description": "An icon to show before the item label.",
+                "description": "An icon to show before the item label. Renders an `@optiaxiom/icons`\nicon filled while the item is selected.",
                 "tsType": "ReactNode"
               },
               "label": {
