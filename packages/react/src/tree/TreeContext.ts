@@ -61,7 +61,8 @@ export type TreeOption = {
    */
   editable?: boolean;
   /**
-   * An icon to show before the item label.
+   * An icon to show before the item label. Renders an `@optiaxiom/icons`
+   * icon filled while the item is selected.
    */
   icon?: ReactNode;
   /**
