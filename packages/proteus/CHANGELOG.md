@@ -1,5 +1,18 @@
 # @optiaxiom/proteus
 
+## 3.12.3
+
+### Patch Changes
+
+- e01ea40: kept typed characters in `PillMenu` live search input
+- Updated dependencies [b838384]
+- Updated dependencies [66f93cf]
+- Updated dependencies [ec2ba54]
+- Updated dependencies [4ca9019]
+- Updated dependencies [2181017]
+- Updated dependencies [00b8e66]
+  - @optiaxiom/react@3.7.3
+
 ## 3.12.2
 
 ### Patch Changes
