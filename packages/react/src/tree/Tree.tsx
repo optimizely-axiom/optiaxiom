@@ -252,6 +252,7 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(
           }));
         }}
         setEditing={setEditing}
+        value={value}
       >
         <UiTree
           announcement={({ type }) =>

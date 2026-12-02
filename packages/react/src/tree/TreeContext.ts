@@ -175,6 +175,10 @@ export const [TreeProvider, useTreeContext] = createContext<{
     keyboard: boolean,
   ) => void;
   setEditing: (value: null | string) => void;
+  /**
+   * The values of the selected items.
+   */
+  value: string[];
 }>("@optiaxiom/react/Tree");
 
 const moreValuePrefix = "\u0000more\u0000";

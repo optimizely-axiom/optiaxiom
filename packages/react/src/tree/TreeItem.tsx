@@ -55,8 +55,15 @@ const longPressDelay = 500;
 const longPressSlop = 10;
 
 export function TreeItem({ option }: TreeItemProps) {
-  const { editing, loaded, menuRequest, onLabelChange, openMenu, setEditing } =
-    useTreeContext("@optiaxiom/react/TreeItem");
+  const {
+    editing,
+    loaded,
+    menuRequest,
+    onLabelChange,
+    openMenu,
+    setEditing,
+    value,
+  } = useTreeContext("@optiaxiom/react/TreeItem");
   const menuOpen = Boolean(
     menuRequest?.open && menuRequest.option?.value === option.value,
   );
@@ -314,7 +321,16 @@ export function TreeItem({ option }: TreeItemProps) {
                  * with Shift+F10, which the item announces, so it stays out of
                  * the accessibility tree and the tab order.
                  */
-                <Box aria-hidden {...styles.actions({ open: menuOpen })}>
+                <Box
+                  aria-hidden
+                  {...styles.actions({
+                    // A selected item shows its button only when it's the
+                    // only one selected.
+                    visible:
+                      menuOpen ||
+                      (value.length === 1 && value[0] === option.value),
+                  })}
+                >
                   <EllipsisMenuButton
                     appearance="subtle"
                     aria-label={messages.Menu}
