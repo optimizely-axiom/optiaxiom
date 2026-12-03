@@ -39,6 +39,7 @@
     "./CardImage": "./dist/components/CardImage.js",
     "./CardLink": "./dist/components/CardLink.js",
     "./CardPreview": "./dist/components/CardPreview.js",
+    "./CardRadio": "./dist/components/CardRadio.js",
     "./Checkbox": "./dist/components/Checkbox.js",
     "./Code": "./dist/components/Code.js",
     "./Cover": "./dist/components/Cover.js",

@@ -13,12 +13,15 @@ import {
   CardImage,
   CardLink,
   CardPreview,
+  CardRadio,
   EllipsisMenuButton,
+  Grid,
   Group,
   Link,
   Menu,
   MenuContent,
   MenuTrigger,
+  RadioGroup,
   Text,
 } from "@optiaxiom/react";
 import {
@@ -280,6 +283,59 @@ export const WithBottomAddon: Story = {
       </>
     ),
     size: "224",
+  },
+};
+
+export const WithRadio: Story = {
+  play: async ({ canvas }) => {
+    // Click where a pointer would land on the title, so the click hits whatever is on top there.
+    const { height, left, top, width } = canvas
+      .getByText("Mountains")
+      .getBoundingClientRect();
+    const target = document.elementFromPoint(
+      left + width / 2,
+      top + height / 2,
+    );
+    if (!(target instanceof HTMLElement)) {
+      throw new Error("Nothing to click on the card title");
+    }
+    await userEvent.click(target);
+    await expect(
+      canvas.getByRole("radio", { name: "Mountains" }),
+    ).toBeChecked();
+  },
+  render: function Render(args) {
+    const [value, setValue] = useState("");
+
+    return (
+      <Group alignItems="start" flexDirection="column" gap="16">
+        <RadioGroup asChild name="cover" onValueChange={setValue} value={value}>
+          <Grid gridTemplateColumns="3">
+            {[
+              { label: "Beach", value: "beach" },
+              { label: "Forest", value: "forest" },
+              { label: "Mountains", value: "mountains" },
+            ].map(({ label, value }) => (
+              <Card {...args} key={value}>
+                <CardPreview
+                  addonTopLeft={
+                    <CardAction>
+                      <CardRadio value={value} />
+                    </CardAction>
+                  }
+                >
+                  <CardImage src="https://placehold.co/600x400" />
+                </CardPreview>
+                <CardHeader>{label}</CardHeader>
+              </Card>
+            ))}
+          </Grid>
+        </RadioGroup>
+        <Button disabled={!value} onClick={() => setValue("")}>
+          Clear selection
+        </Button>
+      </Group>
+    );
   },
 };
 
