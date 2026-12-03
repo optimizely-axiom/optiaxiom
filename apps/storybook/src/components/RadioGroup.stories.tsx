@@ -4,7 +4,6 @@ import {
   Box,
   Button,
   Field,
-  Grid,
   Group,
   Radio,
   RadioGroup,
@@ -14,8 +13,6 @@ import { SurfaceProvider } from "@optiaxiom/react/unstable";
 import { useState } from "react";
 import { action } from "storybook/actions";
 import { expect } from "storybook/test";
-
-import styles from "./RadioGroup.module.css";
 
 export default {
   args: {
@@ -114,47 +111,6 @@ export const DisabledItems: Story = {
       <Radio disabled value="label-4">
         Label 4
       </Radio>
-    </RadioGroup>
-  ),
-};
-
-const props = {
-  border: "1",
-  gap: "8",
-  justifyContent: "flex-start",
-  p: "16",
-  rounded: "sm",
-} as const;
-
-export const ComplexExample1: Story = {
-  render: (args) => (
-    <RadioGroup asChild {...args} defaultValue="label-1" m="auto" w="3/4">
-      <Grid gridTemplateColumns="2">
-        <Radio
-          className={styles.item}
-          {...props}
-          description="Displays a message as a bar at top of page"
-          value="label-1"
-        >
-          Banner (copy)
-        </Radio>
-        <Radio
-          className={styles.item}
-          {...props}
-          description="Places an icon of your choice on any element of the web page"
-          value="label-2"
-        >
-          Celebrate
-        </Radio>
-        <Radio
-          className={styles.item}
-          {...props}
-          description="Displays a number of views or purchases for a defined duration"
-          value="label-3"
-        >
-          Social Proof
-        </Radio>
-      </Grid>
     </RadioGroup>
   ),
 };
