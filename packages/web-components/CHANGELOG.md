@@ -1,5 +1,11 @@
 # @optiaxiom/web-components
 
+## 3.6.4
+
+### Patch Changes
+
+- 9f3ec50: switched DataTable sort icons to thin chevrons
+
 ## 3.6.3
 
 ### Patch Changes
