@@ -15,6 +15,10 @@ export default defineConfig({
       "@optiaxiom/*",
       "@radix-ui/*",
       "@storybook/addon-vitest/internal/test-utils",
+      // Only imported by dnd-kit bundled under a node_modules path in
+      // @optiaxiom/react, which runtime discovery skips. If the startup scan
+      // misses it, the browser gets raw CommonJS without named exports.
+      "react-dom",
       "react/jsx-dev-runtime",
       // TanStack Table v9's store imports CommonJS, and the table itself
       // isn't pre-bundled (below).
