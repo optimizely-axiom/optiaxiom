@@ -1,5 +1,11 @@
 # @optiaxiom/react
 
+## 3.7.4
+
+### Patch Changes
+
+- 9f3ec50: switched DataTable sort icons to thin chevrons
+
 ## 3.7.3
 
 ### Patch Changes
