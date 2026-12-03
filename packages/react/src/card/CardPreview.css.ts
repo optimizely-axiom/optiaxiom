@@ -1,6 +1,8 @@
 import { rem } from "../utils";
 import { recipe, style } from "../vanilla-extract";
 
+import * as coverStyles from "../cover/Cover.css";
+
 export const preview = recipe({
   base: [
     {
@@ -9,8 +11,9 @@ export const preview = recipe({
       placeItems: "center",
     },
     style({
-      borderTopLeftRadius: "inherit",
-      borderTopRightRadius: "inherit",
+      // The preview sits inside the card border, so its corners follow the inner curve.
+      borderTopLeftRadius: `calc(${coverStyles.borderRadiusVar} - 1px)`,
+      borderTopRightRadius: `calc(${coverStyles.borderRadiusVar} - 1px)`,
       margin: `${rem("-16px")} ${rem("-16px")} ${rem("8px")}`,
     }),
   ],
