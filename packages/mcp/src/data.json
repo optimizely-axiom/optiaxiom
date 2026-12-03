@@ -15411,7 +15411,8 @@
         "CardHeader",
         "CardImage",
         "CardLink",
-        "CardPreview"
+        "CardPreview",
+        "CardRadio"
       ],
       "docsUrl": "https://optimizely-axiom.github.io/optiaxiom/components/card",
       "examples": [
@@ -15588,6 +15589,47 @@
           "title": "preview-usage",
           "description": "Use the `CardPreview` component to add a preview section for cards.",
           "heading": "Preview"
+        },
+        {
+          "code": [
+            {
+              "content": "import {\n  Card,\n  CardHeader,\n  CardRadio,\n  Grid,\n  RadioGroup,\n} from \"@optiaxiom/react\";\n\nconst templates = [\n  {\n    description: \"Displays a message as a bar at top of page\",\n    label: \"Banner\",\n    value: \"banner\",\n  },\n  {\n    description: \"Places an icon of your choice on any element of the page\",\n    label: \"Celebrate\",\n    value: \"celebrate\",\n  },\n  {\n    description: \"Displays a number of views or purchases for a duration\",\n    label: \"Social proof\",\n    value: \"social-proof\",\n  },\n];\n\nexport function App() {\n  return (\n    <RadioGroup asChild defaultValue=\"banner\" name=\"template\">\n      <Grid gridTemplateColumns={[\"1\", \"3\"]}>\n        {templates.map(({ description, label, value }) => (\n          <Card key={value}>\n            <CardHeader\n              addonBefore={<CardRadio value={value} />}\n              description={description}\n            >\n              {label}\n            </CardHeader>\n          </Card>\n        ))}\n      </Grid>\n    </RadioGroup>\n  );\n}\n",
+              "filename": "App.tsx"
+            }
+          ],
+          "components": [
+            "Card",
+            "CardHeader",
+            "CardRadio",
+            "Grid",
+            "RadioGroup"
+          ],
+          "title": "radio-header-usage",
+          "description": "Place `CardRadio` in the `addonBefore` slot of `CardHeader` for cards without a preview.",
+          "heading": "Radio"
+        },
+        {
+          "code": [
+            {
+              "content": "\"use client\";\n\nimport {\n  Button,\n  Card,\n  CardAction,\n  CardHeader,\n  CardImage,\n  CardPreview,\n  CardRadio,\n  Grid,\n  Group,\n  RadioGroup,\n} from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nconst covers = [\n  {\n    label: \"Country road\",\n    src: \"https://picsum.photos/seed/coast/640/427\",\n    value: \"road\",\n  },\n  {\n    label: \"Old town\",\n    src: \"https://picsum.photos/seed/forest/640/427\",\n    value: \"town\",\n  },\n  {\n    label: \"Lake pier\",\n    src: \"https://picsum.photos/seed/mountain/640/427\",\n    value: \"pier\",\n  },\n];\n\nexport function App() {\n  const [value, setValue] = useState(\"\");\n\n  return (\n    <Group alignItems=\"start\" flexDirection=\"column\" gap=\"16\" w=\"full\">\n      <RadioGroup asChild name=\"cover\" onValueChange={setValue} value={value}>\n        <Grid gridTemplateColumns={[\"1\", \"3\"]} w=\"full\">\n          {covers.map((cover) => (\n            <Card key={cover.value}>\n              <CardPreview\n                addonTopLeft={\n                  <CardAction visible={value ? \"always\" : \"if-needed\"}>\n                    <CardRadio value={cover.value} />\n                  </CardAction>\n                }\n              >\n                <CardImage alt=\"\" src={cover.src} />\n              </CardPreview>\n              <CardHeader>{cover.label}</CardHeader>\n            </Card>\n          ))}\n        </Grid>\n      </RadioGroup>\n      <Button disabled={!value} onClick={() => setValue(\"\")}>\n        Clear selection\n      </Button>\n    </Group>\n  );\n}\n",
+              "filename": "App.tsx"
+            }
+          ],
+          "components": [
+            "Button",
+            "Card",
+            "CardAction",
+            "CardHeader",
+            "CardImage",
+            "CardPreview",
+            "CardRadio",
+            "Grid",
+            "Group",
+            "RadioGroup"
+          ],
+          "title": "radio-usage",
+          "description": "Use the `CardRadio` component inside a RadioGroup to let users pick one card from a set. Clicking anywhere on the card selects it, and the selected card is outlined. The radio takes its label from `CardHeader` and its checked state from the surrounding `RadioGroup`. Wrap it in `CardAction` to hide the radio until its card is hovered or interacted with, and set `visible=\"always\"` once a card is selected to show every radio.",
+          "heading": "Radio"
         },
         {
           "code": [
@@ -21065,6 +21107,804 @@
       },
       "group": "Card",
       "since": "1.6.0",
+      "category": ["container"],
+      "docsUrl": "https://optimizely-axiom.github.io/optiaxiom/components/card"
+    },
+    "CardRadio": {
+      "description": "Use inside a `RadioGroup` to turn each card into one option of a single-select picker. Clicking anywhere on the card selects it.",
+      "entryPoint": "@optiaxiom/react/card",
+      "import": "import { CardRadio } from '@optiaxiom/react';",
+      "name": "CardRadio",
+      "props": {
+        "alignItems": {
+          "description": "Set the element's `align-items` CSS property",
+          "enum": ["stretch", "center", "end", "start", "normal"],
+          "responsive": true
+        },
+        "alignSelf": {
+          "description": "Set the element's `align-self` CSS property",
+          "enum": ["stretch", "center", "end", "start", "normal"],
+          "responsive": true
+        },
+        "animation": {
+          "description": "Animate element with CSS animations",
+          "enum": ["ping", "pulse", "spin"]
+        },
+        "asChild": {
+          "description": "Change the default rendered element for the one passed as a child, merging their props and behavior.\n\nRead the {@link https://optimizely-axiom.github.io/optiaxiom/components/#composition Composition guide} for more details.",
+          "type": "boolean"
+        },
+        "backgroundImage": {
+          "description": "Set the element's `background-image` CSS property",
+          "enum": ["gradient.opal"]
+        },
+        "bg": {
+          "description": "Set the element's background color. Only accepts predefined color tokens starting with `bg.` (e.g., `bg.default`, `bg.accent`, `bg.error`), or the special values `current` and `transparent`.",
+          "enum": [
+            "transparent",
+            "bg.accent",
+            "bg.accent.hovered",
+            "bg.accent.light",
+            "bg.accent.pressed",
+            "bg.accent.subtle",
+            "bg.avatar.neutral",
+            "bg.avatar.purple",
+            "bg.default",
+            "bg.default.hovered",
+            "bg.default.inverse",
+            "bg.default.inverse.hovered",
+            "bg.default.inverse.pressed",
+            "bg.default.pressed",
+            "bg.error",
+            "bg.error.hovered",
+            "bg.error.light",
+            "bg.error.pressed",
+            "bg.error.subtle",
+            "bg.error.subtlest",
+            "bg.information",
+            "bg.information.light",
+            "bg.information.subtle",
+            "bg.message.neutral",
+            "bg.overlay",
+            "bg.page",
+            "bg.pill.default",
+            "bg.pill.hovered",
+            "bg.secondary",
+            "bg.secondary.hovered",
+            "bg.spinner.default",
+            "bg.spinner.inverse",
+            "bg.success",
+            "bg.success.hovered",
+            "bg.success.light",
+            "bg.success.subtle",
+            "bg.tertiary",
+            "bg.tertiary.hovered",
+            "bg.warning",
+            "bg.warning.hovered",
+            "bg.warning.light",
+            "bg.warning.subtle",
+            "current"
+          ]
+        },
+        "border": {
+          "description": "Set the element's `border-width` CSS property",
+          "enum": ["2", "0", "1"]
+        },
+        "borderB": {
+          "description": "Set the element's `border-bottom-width` CSS property",
+          "enum": ["2", "0", "1"]
+        },
+        "borderColor": {
+          "description": "Set the element's border color. Only accepts predefined color tokens starting with `border.` (e.g., `border.default`, `border.accent`, `border.error`), or the special values `current` and `transparent`.",
+          "enum": [
+            "transparent",
+            "border.accent",
+            "border.control",
+            "border.control.hovered",
+            "border.default",
+            "border.disabled",
+            "border.error",
+            "border.focus",
+            "border.focus.error",
+            "border.secondary",
+            "border.success",
+            "border.tertiary",
+            "border.warning",
+            "current"
+          ]
+        },
+        "borderL": {
+          "description": "Set the element's `border-left-width` CSS property",
+          "enum": ["2", "0", "1"]
+        },
+        "borderR": {
+          "description": "Set the element's `border-right-width` CSS property",
+          "enum": ["2", "0", "1"]
+        },
+        "borderT": {
+          "description": "Set the element's `border-top-width` CSS property",
+          "enum": ["2", "0", "1"]
+        },
+        "checked": {
+          "description": "Whether the input is checked. Use with `onCheckedChange` to control it.",
+          "type": "boolean"
+        },
+        "children": { "tsType": "ReactNode" },
+        "className": { "type": "string" },
+        "color": {
+          "description": "Set the element's text color. Only accepts predefined color tokens starting with `fg.` (e.g., `fg.default`, `fg.accent`, `fg.error`), or the special values `current` and `transparent`.",
+          "enum": [
+            "transparent",
+            "fg.accent",
+            "fg.accent.hovered",
+            "fg.accent.strong",
+            "fg.avatar.neutral",
+            "fg.avatar.purple",
+            "fg.black",
+            "fg.default",
+            "fg.default.inverse",
+            "fg.disabled",
+            "fg.error",
+            "fg.error.hovered",
+            "fg.error.light",
+            "fg.error.strong",
+            "fg.information",
+            "fg.information.light",
+            "fg.information.strong",
+            "fg.link.default",
+            "fg.link.default.hovered",
+            "fg.link.inverse",
+            "fg.link.subtle",
+            "fg.link.visited",
+            "fg.secondary",
+            "fg.spinner.default",
+            "fg.spinner.inverse",
+            "fg.success",
+            "fg.success.hovered",
+            "fg.success.light",
+            "fg.success.strong",
+            "fg.tertiary",
+            "fg.warning",
+            "fg.warning.hovered",
+            "fg.warning.inverse",
+            "fg.warning.light",
+            "fg.warning.strong",
+            "fg.white",
+            "current"
+          ]
+        },
+        "cursor": {
+          "description": "Set the element's `cursor` CSS property",
+          "enum": ["text", "default", "pointer"]
+        },
+        "defaultChecked": {
+          "description": "Whether the input is checked initially, when uncontrolled.",
+          "type": "boolean"
+        },
+        "disabled": {
+          "description": "Whether the input is disabled.",
+          "type": "boolean"
+        },
+        "display": {
+          "description": "Set the element's `display` CSS property",
+          "enum": [
+            "flex",
+            "grid",
+            "none",
+            "block",
+            "inline",
+            "table",
+            "table-cell",
+            "table-row",
+            "inline-block",
+            "inline-flex"
+          ],
+          "responsive": true
+        },
+        "flex": {
+          "description": "Set the element's `flex` CSS property. `1` grows to fill available\nspace; `auto` grows and shrinks to fit content; `initial` shrinks but\ndoes not grow; `none` neither grows nor shrinks (use this instead of\n`flex-shrink: 0`).",
+          "enum": ["initial", "none", "auto", "1"],
+          "responsive": true
+        },
+        "flexDirection": {
+          "description": "Set the element's `flex-direction` CSS property",
+          "enum": ["column", "column-reverse", "row", "row-reverse"],
+          "responsive": true
+        },
+        "flexWrap": {
+          "description": "Set the element's `flex-wrap` CSS property",
+          "enum": ["nowrap", "wrap"],
+          "responsive": true
+        },
+        "fontFamily": {
+          "description": "Set the element's font family. Only accepts predefined fontFamily tokens.",
+          "enum": ["heading", "mono", "sans"]
+        },
+        "fontSize": {
+          "description": "Set the element's font size and line height (both properties are set together). Only accepts predefined fontSize tokens.",
+          "enum": [
+            "inherit",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "2xl",
+            "3xl",
+            "4xl"
+          ],
+          "responsive": true
+        },
+        "fontWeight": {
+          "description": "Set the element's `font-weight` CSS property",
+          "enum": ["inherit", "600", "900", "400", "500", "700"]
+        },
+        "gap": {
+          "description": "Set the element's `gap` CSS property",
+          "enum": [
+            "2",
+            "6",
+            "8",
+            "12",
+            "16",
+            "10",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "80",
+            "0",
+            "4",
+            "64"
+          ],
+          "responsive": true
+        },
+        "gridAutoRows": {
+          "description": "Set the element's `grid-auto-rows` CSS property. The only value `fr`\nsizes implicit rows to `minmax(0, 1fr)` (equal-height rows that can\nshrink below their content).",
+          "enum": ["fr"],
+          "responsive": true
+        },
+        "gridColumn": {
+          "description": "Set how many columns the element spans in a grid (`grid-column`). The\nvalue is the span count, e.g. `2` spans 2 columns — NOT the column it\nstarts at.",
+          "enum": ["2", "1", "3", "4"],
+          "responsive": true
+        },
+        "gridTemplateColumns": {
+          "description": "Control number of columns in a grid layout (`grid-template-columns`).\nThe value is the number of equal columns, e.g. `2` creates two equal\ncolumns (`repeat(2, minmax(0, 1fr))`) — use this instead of a raw\n`style={{ gridTemplateColumns: \"1fr 1fr\" }}`.",
+          "enum": ["2", "1", "3", "4"],
+          "responsive": true
+        },
+        "h": {
+          "description": "Set the element's height. Only accepts predefined size tokens.",
+          "enum": [
+            "auto",
+            "12",
+            "16",
+            "10",
+            "20",
+            "24",
+            "32",
+            "40",
+            "384",
+            "48",
+            "80",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "full",
+            "3xl",
+            "2xs",
+            "0",
+            "64",
+            "56",
+            "224",
+            "1/2",
+            "1/3",
+            "2/3",
+            "1/4",
+            "3/4",
+            "fit",
+            "max",
+            "min"
+          ],
+          "responsive": true
+        },
+        "justifyContent": {
+          "description": "Set the element's `justify-content` CSS property",
+          "enum": [
+            "space-around",
+            "space-between",
+            "space-evenly",
+            "stretch",
+            "center",
+            "end",
+            "flex-end",
+            "flex-start",
+            "start",
+            "normal"
+          ],
+          "responsive": true
+        },
+        "justifyItems": {
+          "description": "Set the element's `justify-items` CSS property",
+          "enum": ["stretch", "center", "end", "start", "normal"],
+          "responsive": true
+        },
+        "m": {
+          "description": "Set the element's margin on all sides. Only accepts predefined spacing tokens.",
+          "enum": [
+            "auto",
+            "2",
+            "6",
+            "8",
+            "12",
+            "16",
+            "10",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "80",
+            "0",
+            "4",
+            "64"
+          ],
+          "responsive": true
+        },
+        "maxH": {
+          "description": "Set the element's maximum height. Only accepts predefined maxSize tokens.",
+          "enum": ["xs", "sm", "md", "lg", "full"],
+          "responsive": true
+        },
+        "maxW": {
+          "description": "Set the element's maximum width. Only accepts predefined maxSize tokens.",
+          "enum": ["xs", "sm", "md", "lg", "full"],
+          "responsive": true
+        },
+        "mb": {
+          "description": "Set the element's bottom margin. Only accepts predefined spacing tokens.",
+          "enum": [
+            "auto",
+            "2",
+            "6",
+            "8",
+            "12",
+            "16",
+            "10",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "80",
+            "0",
+            "4",
+            "64"
+          ],
+          "responsive": true
+        },
+        "minH": {
+          "description": "Set the element's minimum height. `0` lets a flex item shrink below its\ncontent, e.g. so a flex column wrapping a scrolling list stays within its\nparent and the list scrolls; `auto` restores the default.",
+          "enum": ["auto", "0"],
+          "responsive": true
+        },
+        "minW": {
+          "description": "Set the element's minimum width. `0` lets a flex item shrink below its\ncontent, e.g. so a `Text` with `truncate` inside it can truncate; `auto`\nrestores the default.",
+          "enum": ["auto", "0"],
+          "responsive": true
+        },
+        "ml": {
+          "description": "Set the element's left margin. Only accepts predefined spacing tokens.",
+          "enum": [
+            "auto",
+            "2",
+            "6",
+            "8",
+            "12",
+            "16",
+            "10",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "80",
+            "0",
+            "4",
+            "64"
+          ],
+          "responsive": true
+        },
+        "mr": {
+          "description": "Set the element's right margin. Only accepts predefined spacing tokens.",
+          "enum": [
+            "auto",
+            "2",
+            "6",
+            "8",
+            "12",
+            "16",
+            "10",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "80",
+            "0",
+            "4",
+            "64"
+          ],
+          "responsive": true
+        },
+        "mt": {
+          "description": "Set the element's top margin. Only accepts predefined spacing tokens.",
+          "enum": [
+            "auto",
+            "2",
+            "6",
+            "8",
+            "12",
+            "16",
+            "10",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "80",
+            "0",
+            "4",
+            "64"
+          ],
+          "responsive": true
+        },
+        "mx": {
+          "description": "Set the element's left and right margin. Only accepts predefined spacing tokens.",
+          "enum": [
+            "auto",
+            "2",
+            "6",
+            "8",
+            "12",
+            "16",
+            "10",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "80",
+            "0",
+            "4",
+            "64"
+          ],
+          "responsive": true
+        },
+        "my": {
+          "description": "Set the element's top and bottom margin. Only accepts predefined spacing tokens.",
+          "enum": [
+            "auto",
+            "2",
+            "6",
+            "8",
+            "12",
+            "16",
+            "10",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "80",
+            "0",
+            "4",
+            "64"
+          ],
+          "responsive": true
+        },
+        "name": {
+          "description": "The name of the form control element.",
+          "type": "string"
+        },
+        "objectFit": {
+          "description": "Set the element's `object-fit` CSS property",
+          "enum": ["contain", "fill", "none", "cover"]
+        },
+        "onCheckedChange": {
+          "description": "Handler that is called when the checked state changes.",
+          "tsType": "((checked: boolean) => void)"
+        },
+        "overflow": {
+          "description": "Set the element's `overflow` CSS property\n\nInside nested flex columns, every flex item between the scroll container\nand the fixed-height ancestor also needs `minH=\"0\"`, or it grows to fit\nthe content and nothing scrolls.",
+          "enum": ["auto", "hidden", "visible"]
+        },
+        "overflowX": {
+          "description": "Set the element's `overflow-x` CSS property",
+          "enum": ["auto", "hidden", "visible"]
+        },
+        "overflowY": {
+          "description": "Set the element's `overflow-y` CSS property",
+          "enum": ["auto", "hidden", "visible"]
+        },
+        "p": {
+          "description": "Set the element's padding on all sides. Only accepts predefined spacing tokens.",
+          "enum": [
+            "2",
+            "6",
+            "8",
+            "12",
+            "16",
+            "10",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "80",
+            "0",
+            "4",
+            "64"
+          ],
+          "responsive": true
+        },
+        "pb": {
+          "description": "Set the element's bottom padding. Only accepts predefined spacing tokens.",
+          "enum": [
+            "2",
+            "6",
+            "8",
+            "12",
+            "16",
+            "10",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "80",
+            "0",
+            "4",
+            "64"
+          ],
+          "responsive": true
+        },
+        "pl": {
+          "description": "Set the element's left padding. Only accepts predefined spacing tokens.",
+          "enum": [
+            "2",
+            "6",
+            "8",
+            "12",
+            "16",
+            "10",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "80",
+            "0",
+            "4",
+            "64"
+          ],
+          "responsive": true
+        },
+        "placeItems": {
+          "description": "Set the element's `place-items` CSS property",
+          "enum": ["center"],
+          "responsive": true
+        },
+        "pointerEvents": {
+          "description": "Set the element's `pointer-events` CSS property",
+          "enum": ["none", "auto"]
+        },
+        "pr": {
+          "description": "Set the element's right padding. Only accepts predefined spacing tokens.",
+          "enum": [
+            "2",
+            "6",
+            "8",
+            "12",
+            "16",
+            "10",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "80",
+            "0",
+            "4",
+            "64"
+          ],
+          "responsive": true
+        },
+        "pt": {
+          "description": "Set the element's top padding. Only accepts predefined spacing tokens.",
+          "enum": [
+            "2",
+            "6",
+            "8",
+            "12",
+            "16",
+            "10",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "80",
+            "0",
+            "4",
+            "64"
+          ],
+          "responsive": true
+        },
+        "px": {
+          "description": "Set the element's left and right padding. Only accepts predefined spacing tokens.",
+          "enum": [
+            "2",
+            "6",
+            "8",
+            "12",
+            "16",
+            "10",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "80",
+            "0",
+            "4",
+            "64"
+          ],
+          "responsive": true
+        },
+        "py": {
+          "description": "Set the element's top and bottom padding. Only accepts predefined spacing tokens.",
+          "enum": [
+            "2",
+            "6",
+            "8",
+            "12",
+            "16",
+            "10",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "80",
+            "0",
+            "4",
+            "64"
+          ],
+          "responsive": true
+        },
+        "required": {
+          "description": "Whether selecting this input is required.",
+          "type": "boolean"
+        },
+        "rounded": {
+          "description": "Set the element's border radius. Only accepts predefined borderRadius tokens.",
+          "enum": ["inherit", "none", "xs", "sm", "md", "lg", "xl", "full"],
+          "responsive": true
+        },
+        "shadow": {
+          "description": "Set the element's box shadow. Only accepts predefined boxShadow tokens.",
+          "enum": ["none", "sm", "md", "lg", "xl"]
+        },
+        "size": {
+          "description": "Set the element's width and height. Only accepts predefined size tokens.\n\nWhen width and height are the same, use `size` instead of setting both\n`w` and `h` separately (e.g., prefer `size=\"24\"` over `w=\"24\" h=\"24\"`).",
+          "enum": [
+            "auto",
+            "12",
+            "16",
+            "10",
+            "20",
+            "24",
+            "32",
+            "40",
+            "384",
+            "48",
+            "80",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "full",
+            "3xl",
+            "2xs",
+            "0",
+            "64",
+            "56",
+            "224",
+            "1/2",
+            "1/3",
+            "2/3",
+            "1/4",
+            "3/4",
+            "fit",
+            "max",
+            "min"
+          ],
+          "responsive": true
+        },
+        "textAlign": {
+          "description": "Set the element's `text-align` CSS property",
+          "enum": ["center", "end", "start", "justify"],
+          "responsive": true
+        },
+        "textTransform": {
+          "description": "Set the element's `text-transform` CSS property",
+          "enum": ["none", "capitalize", "uppercase"]
+        },
+        "transition": {
+          "description": "Control which CSS properties should transition. Each value is a preset:\n`colors` transitions color-related properties (background, border,\ncolor, fill, stroke, text-decoration); `opacity` and `transform`\ntransition just that property; `all` transitions everything; `none`\ndisables transitions.",
+          "enum": ["opacity", "transform", "all", "none", "colors"]
+        },
+        "value": {
+          "description": "The value of the form control element.",
+          "anyOf": [
+            { "type": ["string", "number"] },
+            { "items": { "type": "string" }, "type": "array" }
+          ]
+        },
+        "w": {
+          "description": "Set the element's width. Only accepts predefined size tokens.",
+          "enum": [
+            "auto",
+            "12",
+            "16",
+            "10",
+            "20",
+            "24",
+            "32",
+            "40",
+            "384",
+            "48",
+            "80",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "full",
+            "3xl",
+            "2xs",
+            "0",
+            "64",
+            "56",
+            "224",
+            "1/2",
+            "1/3",
+            "2/3",
+            "1/4",
+            "3/4",
+            "fit",
+            "max",
+            "min"
+          ],
+          "responsive": true
+        },
+        "whiteSpace": {
+          "description": "Set the element's `white-space` CSS property",
+          "enum": ["nowrap"]
+        },
+        "z": {
+          "description": "Set the element's stacking order. Only accepts predefined zIndex tokens (e.g., popover, toast, tooltip) or numeric values (0, 10, 20, 30, auto).",
+          "enum": ["auto", "tooltip", "10", "20", "popover", "toast", "0", "30"]
+        }
+      },
+      "since": "3.8.0",
+      "group": "Card",
       "category": ["container"],
       "docsUrl": "https://optimizely-axiom.github.io/optiaxiom/components/card"
     },
