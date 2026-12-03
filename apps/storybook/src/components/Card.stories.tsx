@@ -339,6 +339,46 @@ export const WithRadio: Story = {
   },
 };
 
+export const WithRadioInHeader: Story = {
+  args: {
+    maxW: "full",
+  },
+  render: (args) => (
+    <RadioGroup asChild m="auto" name="template" w="3/4">
+      <Grid gridTemplateColumns="2">
+        {[
+          {
+            description: "Displays a message as a bar at top of page",
+            label: "Banner (copy)",
+            value: "banner",
+          },
+          {
+            description:
+              "Places an icon of your choice on any element of the web page",
+            label: "Celebrate",
+            value: "celebrate",
+          },
+          {
+            description:
+              "Displays a number of views or purchases for a defined duration",
+            label: "Social Proof",
+            value: "social-proof",
+          },
+        ].map(({ description, label, value }) => (
+          <Card {...args} key={value}>
+            <CardHeader
+              addonBefore={<CardRadio value={value} />}
+              description={description}
+            >
+              {label}
+            </CardHeader>
+          </Card>
+        ))}
+      </Grid>
+    </RadioGroup>
+  ),
+};
+
 export const Horizontal: Story = {
   args: {
     h: "80",
