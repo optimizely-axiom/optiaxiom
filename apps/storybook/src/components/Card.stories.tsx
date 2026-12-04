@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { IconGrip } from "@optiaxiom/icons";
+import { IconGrip, IconMusic, IconStar } from "@optiaxiom/icons";
 import {
   Badge,
   Box,
@@ -244,6 +244,42 @@ export const WithCheckboxAndActions: Story = {
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole("button"));
     await expect(await screen.findByRole("dialog")).toBeInTheDocument();
+  },
+};
+
+export const WithBottomAddon: Story = {
+  args: {
+    children: (
+      <>
+        <CardPreview
+          addonBottomLeft={<Badge intent="warning">Duplicate</Badge>}
+          addonTopLeft={
+            <CardAction>
+              <CardCheckbox />
+            </CardAction>
+          }
+          addonTopRight={
+            <CardAction>
+              <Button aria-label="Add to favorites" icon={<IconStar />} />
+            </CardAction>
+          }
+          bg="bg.page"
+          flex="1"
+        >
+          <Box
+            bg="bg.default"
+            color="fg.success"
+            p="16"
+            rounded="md"
+            shadow="sm"
+          >
+            <IconMusic size="32" />
+          </Box>
+        </CardPreview>
+        <CardHeader>Checkbox and star button</CardHeader>
+      </>
+    ),
+    size: "224",
   },
 };
 

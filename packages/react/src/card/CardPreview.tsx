@@ -44,9 +44,11 @@ export const CardPreview = forwardRef<HTMLDivElement, CardPreviewProps>(
   ) => {
     return (
       <Box ref={ref} {...styles.preview({}, className)} {...props}>
-        {children}
-
-        {(addonTopLeft || addonTopRight) && (
+        <Box {...styles.content()}>{children}</Box>
+        {(addonTopLeft ||
+          addonTopRight ||
+          addonBottomLeft ||
+          addonBottomRight) && (
           <Box {...styles.overlay()}>
             <Box
               alignItems="center"

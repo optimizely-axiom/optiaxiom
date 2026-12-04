@@ -12,7 +12,20 @@ export const preview = recipe({
       borderTopLeftRadius: "inherit",
       borderTopRightRadius: "inherit",
       margin: `${rem("-16px")} ${rem("-16px")} ${rem("8px")}`,
-      position: "relative",
+    }),
+  ],
+});
+
+export const content = recipe({
+  base: [
+    {
+      placeItems: "center",
+    },
+    style({
+      borderRadius: "inherit",
+      display: "grid",
+      gridArea: "1 / 1",
+      placeSelf: "stretch",
     }),
   ],
 });
@@ -24,10 +37,13 @@ export const overlay = recipe({
       flexWrap: "wrap",
     },
     style({
-      inset: "0",
+      // Not positioned, so a `Cover` inside an addon spans the whole card.
+      // Sized as empty, so addons never grow the preview.
+      contain: "size",
+      gridArea: "1 / 1",
       padding: rem("16px"),
       placeContent: "space-between",
-      position: "absolute",
+      placeSelf: "stretch",
     }),
   ],
 });
