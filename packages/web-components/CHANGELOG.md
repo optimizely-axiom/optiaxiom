@@ -1,5 +1,11 @@
 # @optiaxiom/web-components
 
+## 3.6.5
+
+### Patch Changes
+
+- c5380b9: fixed `CardPreview` bottom-only addons and addon `Cover` spanning the card
+
 ## 3.6.4
 
 ### Patch Changes
