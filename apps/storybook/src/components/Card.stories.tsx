@@ -13,12 +13,15 @@ import {
   CardImage,
   CardLink,
   CardPreview,
+  CardRadio,
   EllipsisMenuButton,
+  Grid,
   Group,
   Link,
   Menu,
   MenuContent,
   MenuTrigger,
+  RadioGroup,
   Text,
 } from "@optiaxiom/react";
 import {
@@ -281,6 +284,99 @@ export const WithBottomAddon: Story = {
     ),
     size: "224",
   },
+};
+
+export const WithRadio: Story = {
+  play: async ({ canvas }) => {
+    // Click where a pointer would land on the title, so the click hits whatever is on top there.
+    const { height, left, top, width } = canvas
+      .getByText("Mountains")
+      .getBoundingClientRect();
+    const target = document.elementFromPoint(
+      left + width / 2,
+      top + height / 2,
+    );
+    if (!(target instanceof HTMLElement)) {
+      throw new Error("Nothing to click on the card title");
+    }
+    await userEvent.click(target);
+    await expect(
+      canvas.getByRole("radio", { name: "Mountains" }),
+    ).toBeChecked();
+  },
+  render: function Render(args) {
+    const [value, setValue] = useState("");
+
+    return (
+      <Group alignItems="start" flexDirection="column" gap="16">
+        <RadioGroup asChild name="cover" onValueChange={setValue} value={value}>
+          <Grid gridTemplateColumns="3">
+            {[
+              { label: "Beach", value: "beach" },
+              { label: "Forest", value: "forest" },
+              { label: "Mountains", value: "mountains" },
+            ].map(({ label, value }) => (
+              <Card {...args} key={value}>
+                <CardPreview
+                  addonTopLeft={
+                    <CardAction>
+                      <CardRadio value={value} />
+                    </CardAction>
+                  }
+                >
+                  <CardImage src="https://placehold.co/600x400" />
+                </CardPreview>
+                <CardHeader>{label}</CardHeader>
+              </Card>
+            ))}
+          </Grid>
+        </RadioGroup>
+        <Button disabled={!value} onClick={() => setValue("")}>
+          Clear selection
+        </Button>
+      </Group>
+    );
+  },
+};
+
+export const WithRadioInHeader: Story = {
+  args: {
+    maxW: "full",
+  },
+  render: (args) => (
+    <RadioGroup asChild m="auto" name="template" w="3/4">
+      <Grid gridTemplateColumns="2">
+        {[
+          {
+            description: "Displays a message as a bar at top of page",
+            label: "Banner (copy)",
+            value: "banner",
+          },
+          {
+            description:
+              "Places an icon of your choice on any element of the web page",
+            label: "Celebrate",
+            value: "celebrate",
+          },
+          {
+            description:
+              "Displays a number of views or purchases for a defined duration",
+            label: "Social Proof",
+            value: "social-proof",
+          },
+        ].map(({ description, label, value }) => (
+          <Card {...args} key={value}>
+            <CardHeader
+              addonBefore={<CardRadio value={value} />}
+              description={description}
+            >
+              {label}
+            </CardHeader>
+          </Card>
+        ))}
+      </Grid>
+    </RadioGroup>
+  ),
 };
 
 export const Horizontal: Story = {

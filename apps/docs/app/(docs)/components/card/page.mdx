@@ -126,6 +126,18 @@ Include the `CardAction` component if you'd like the checkbox to be hidden until
 
 <Demo component="card/overlay-action-usage" meta="{17,19,40,42,45,47}" />
 
+### Radio
+
+Use the `CardRadio` component inside a [RadioGroup](../radio-group/) to let users pick one card from a set. Clicking anywhere on the card selects it, and the selected card is outlined. The radio takes its label from `CardHeader` and its checked state from the surrounding `RadioGroup`. Wrap it in `CardAction` to hide the radio until its card is hovered or interacted with, and set `visible="always"` once a card is selected to show every radio.
+
+<Demo component="card/radio-usage" meta="/CardAction/ /CardRadio/ /visible/" />
+
+Place `CardRadio` in the `addonBefore` slot of `CardHeader` for cards without a preview.
+
+<Demo component="card/radio-header-usage" meta="/CardRadio/" />
+
+Since the whole card selects the radio, avoid placing links, buttons or menus inside a card with `CardRadio`. If the card has no `CardHeader`, give `CardRadio` an `aria-label`.
+
 ### Sortable
 
 We can combine cards with the [Sortable](../sortable/) component to build a sortable list of cards.
@@ -166,7 +178,15 @@ We can combine cards with the [Sortable](../sortable/) component to build a sort
 
 <PropsTable component="CardPreview" />
 
+### CardRadio
+
+<PropsTable component="CardRadio" />
+
 ## Changelog
+
+### 3.8.0
+
+- Added `CardRadio` component for single-select card pickers inside a [RadioGroup](../radio-group/).
 
 ### 1.6.0
 

@@ -6,3 +6,4 @@ export * from "./CardHeader";
 export * from "./CardImage";
 export * from "./CardLink";
 export * from "./CardPreview";
+export * from "./CardRadio";
