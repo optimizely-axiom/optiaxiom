@@ -1,5 +1,11 @@
 # @optiaxiom/react
 
+## 3.7.5
+
+### Patch Changes
+
+- c5380b9: fixed `CardPreview` bottom-only addons and addon `Cover` spanning the card
+
 ## 3.7.4
 
 ### Patch Changes
