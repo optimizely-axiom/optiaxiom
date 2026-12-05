@@ -1,10 +1,12 @@
 import { IconUser } from "@optiaxiom/icons/IconUser";
 import { IconUserGroup } from "@optiaxiom/icons/IconUserGroup";
+import { IconXmark } from "@optiaxiom/icons/IconXmark";
 import * as RadixAvatar from "@radix-ui/react-avatar";
 import { forwardRef } from "react";
 
 import { Box, type BoxProps } from "../box";
 import { IconOpal } from "../icons/IconOpal";
+import { useMessages } from "../locale";
 import { useAvatarContext } from "./AvatarContext";
 
 import * as styles from "./Avatar.css";
@@ -21,6 +23,10 @@ export type AvatarProps = BoxProps<
      */
     name?: string;
     /**
+     * Show a status dot in the corner of the avatar.
+     */
+    presence?: NonNullable<styles.PresenceVariants>["status"];
+    /**
      * Render the image inside the avatar.
      */
     src?: string;
@@ -35,6 +41,15 @@ function getInitialsFromName(name: string) {
     ? `${firstName.charAt(0)}${lastName.charAt(0)}`
     : firstName.charAt(0);
 }
+
+const mapPresenceToLabel = {
+  away: "Away",
+  busy: "Busy",
+  deactivated: "Deactivated",
+  offline: "Offline",
+  online: "Online",
+  paused: "Paused",
+} as const;
 
 const mapFallbackToIcon = {
   opal: null,
@@ -57,6 +72,7 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
       colorScheme = "neutral",
       fallback = "user",
       name,
+      presence,
       size: sizeProp,
       src,
       ...props
@@ -64,6 +80,7 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
     ref,
   ) => {
     const context = useAvatarContext("@optiaxiom/react/Avatar");
+    const messages = useMessages();
     const size = sizeProp || context?.size || "md";
 
     if (fallback === "opal") {
@@ -104,6 +121,22 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
               )}
             </RadixAvatar.Fallback>
           </Box>
+          {presence && (
+            <Box
+              aria-label={messages[mapPresenceToLabel[presence]]}
+              asChild
+              role="img"
+              {...styles.presence({ size, status: presence })}
+            >
+              <span>
+                {(presence === "deactivated" || presence === "paused") && (
+                  <Box asChild {...styles.cross()}>
+                    <IconXmark />
+                  </Box>
+                )}
+              </span>
+            </Box>
+          )}
         </RadixAvatar.Root>
       </Box>
     );

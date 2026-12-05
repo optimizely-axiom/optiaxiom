@@ -20,6 +20,12 @@ Use the `size` prop to modify the size of the avatar.
 
 <Demo component="avatar/size-usage" />
 
+### Presence
+
+Use the `presence` prop to show a status dot in the corner of the avatar. Screen readers announce the dot as an image labeled with the status.
+
+<Demo component="avatar/presence-usage" />
+
 ### Fallback
 
 In case `src` is not provided, or the browser fails to load the image, `Avatar` component will show a fallback instead.
@@ -67,6 +73,10 @@ Use the `<AvatarGroup />` component to stack avatars together.
 <PropsTable component="AvatarGroup" />
 
 ## Changelog
+
+### 3.8.0
+
+- Added `presence` prop
 
 ### 3.0.0
 

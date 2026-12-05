@@ -20,4 +20,9 @@ describe("Avatar component", () => {
       await screen.findByText("TH");
     });
   });
+
+  it("should announce the presence status", async () => {
+    render(<Avatar name="Mary Celine" presence="away" />);
+    await screen.findByRole("img", { name: "Away" });
+  });
 });

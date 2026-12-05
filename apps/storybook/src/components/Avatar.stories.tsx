@@ -3,6 +3,14 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Avatar, Group, Tooltip } from "@optiaxiom/react";
 
 const fallbacks = ["user", "team"] as const;
+const presences = [
+  "online",
+  "away",
+  "busy",
+  "offline",
+  "paused",
+  "deactivated",
+] as const;
 const sizes = ["2xs", "xs", "sm", "md", "lg", "xl", "3xl"] as const;
 
 export default {
@@ -84,6 +92,24 @@ export const Colors: Story = {
       <Avatar {...args} colorScheme="purple">
         KP
       </Avatar>
+    </Group>
+  ),
+};
+
+export const Presence: Story = {
+  args: {
+    name: "John Snow",
+    src: "https://i.pravatar.cc/150?img=24",
+  },
+  render: (args) => (
+    <Group flexDirection="column" gap="16">
+      {presences.map((presence) => (
+        <Group gap="16" key={presence}>
+          {sizes.map((size) => (
+            <Avatar key={size} presence={presence} size={size} {...args} />
+          ))}
+        </Group>
+      ))}
     </Group>
   ),
 };
