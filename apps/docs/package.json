@@ -8,7 +8,7 @@
     "postbuild": "node build-search-index.mjs"
   },
   "devDependencies": {
-    "@cfworker/json-schema": "^4.1.7",
+    "@cfworker/json-schema": "^4.1.8",
     "@faker-js/faker": "^10.6.0",
     "@monaco-editor/react": "^4.7.0",
     "@optiaxiom/icons": "workspace:^",

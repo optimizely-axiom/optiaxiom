@@ -34,7 +34,7 @@
     "dev": "rm -rf dist && wait-on ../../packages/react/dist/index.d.ts ../../packages/react/dist/unstable.d.ts ../../packages/react/dist/css-runtime.d.ts ../../packages/shared/data/docs.json && rolldown -wc"
   },
   "dependencies": {
-    "@cfworker/json-schema": "^4.1.7",
+    "@cfworker/json-schema": "^4.1.8",
     "@modelcontextprotocol/ext-apps": "^1.7.5",
     "@module-federation/enhanced": "^0.19.1",
     "@optiaxiom/icons": "workspace:^",
