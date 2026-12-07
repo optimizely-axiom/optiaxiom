@@ -301,8 +301,8 @@ importers:
   apps/docs:
     devDependencies:
       '@cfworker/json-schema':
-        specifier: ^4.1.7
-        version: 4.1.7
+        specifier: ^4.1.8
+        version: 4.1.8
       '@faker-js/faker':
         specifier: ^10.6.0
         version: 10.6.0
@@ -385,8 +385,8 @@ importers:
         specifier: ^18.3.1
         version: 18.3.1(react@18.3.1)
       react-hook-form:
-        specifier: ^7.92.0
-        version: 7.92.0(@types/react@18.3.32)(react@18.3.1)
+        specifier: ^7.93.0
+        version: 7.93.0(@types/react@18.3.32)(react@18.3.1)
       react-select:
         specifier: ^5.10.2
         version: 5.10.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@11.0.0)
@@ -466,8 +466,8 @@ importers:
         specifier: ^4.1.12
         version: 4.1.12(playwright@1.65.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.4.2)(terser@5.39.2)(yaml@2.9.1))(vitest@4.1.12)
       chromatic:
-        specifier: ^18.15.6
-        version: 18.15.6
+        specifier: ^18.17.0
+        version: 18.17.0
       esbuild:
         specifier: ^0.28.2
         version: 0.28.2
@@ -549,7 +549,7 @@ importers:
     dependencies:
       '@modelcontextprotocol/sdk':
         specifier: ^1.32.2
-        version: 1.32.2(@cfworker/json-schema@4.1.7)(supports-color@11.0.0)(zod@4.6.7)
+        version: 1.32.2(@cfworker/json-schema@4.1.8)(supports-color@11.0.0)(zod@4.6.7)
       fuzzysearch:
         specifier: ^1.0.3
         version: 1.0.3
@@ -573,11 +573,11 @@ importers:
   packages/proteus:
     dependencies:
       '@cfworker/json-schema':
-        specifier: ^4.1.7
-        version: 4.1.7
+        specifier: ^4.1.8
+        version: 4.1.8
       '@modelcontextprotocol/ext-apps':
         specifier: ^1.7.5
-        version: 1.7.5(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.7)(supports-color@11.0.0)(zod@4.6.7))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(zod@4.6.7)
+        version: 1.7.5(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(supports-color@11.0.0)(zod@4.6.7))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(zod@4.6.7)
       '@module-federation/enhanced':
         specifier: ^2.7.0
         version: 2.7.0(@rspack/core@2.0.1(@module-federation/runtime-tools@2.7.0)(@swc/helpers@0.5.17))(@typescript/typescript6@6.0.2)(webpack@5.93.0(esbuild@0.17.6))
@@ -640,14 +640,14 @@ importers:
         specifier: ^8.5.34
         version: 8.5.34
       ses:
-        specifier: ^2.3.0
-        version: 2.3.0
+        specifier: ^2.3.1
+        version: 2.3.1
 
   packages/react:
     dependencies:
       '@cfworker/json-schema':
-        specifier: ^4.1.7
-        version: 4.1.7
+        specifier: ^4.1.8
+        version: 4.1.8
       '@optiaxiom/globals':
         specifier: workspace:^
         version: link:../globals
@@ -745,11 +745,11 @@ importers:
         specifier: 1.2.12
         version: 1.2.12(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@tanstack/react-virtual':
-        specifier: ^3.14.31
-        version: 3.14.31(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        specifier: ^3.14.32
+        version: 3.14.32(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@tanstack/virtual-core':
-        specifier: ^3.19.16
-        version: 3.19.16
+        specifier: ^3.19.17
+        version: 3.19.17
       '@tiptap/extension-link':
         specifier: ^2.10.3
         version: 2.27.2(@tiptap/core@2.27.2(@tiptap/pm@2.27.2))(@tiptap/pm@2.27.2)
@@ -842,11 +842,11 @@ importers:
         specifier: ^1.7.0
         version: 1.7.0
       '@ui-sdk/core':
-        specifier: ^0.1.0-beta.23
-        version: 0.1.0-beta.23(patch_hash=238e88c169a80535c14ed4e2831933d3b4966c88015dcdb64445651a255078a7)
+        specifier: ^0.1.0-beta.24
+        version: 0.1.0-beta.24(patch_hash=238e88c169a80535c14ed4e2831933d3b4966c88015dcdb64445651a255078a7)
       '@ui-sdk/react':
-        specifier: ^0.1.0-beta.23
-        version: 0.1.0-beta.23(patch_hash=c15c7e5c2b2a3c3e83833f35f7133f18993204f69d7fb1933564fae5a0dcdf57)(@types/react@18.3.32)(@ui-sdk/core@0.1.0-beta.23(patch_hash=238e88c169a80535c14ed4e2831933d3b4966c88015dcdb64445651a255078a7))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        specifier: ^0.1.0-beta.24
+        version: 0.1.0-beta.24(patch_hash=c15c7e5c2b2a3c3e83833f35f7133f18993204f69d7fb1933564fae5a0dcdf57)(@types/react@18.3.32)(@ui-sdk/core@0.1.0-beta.24(patch_hash=238e88c169a80535c14ed4e2831933d3b4966c88015dcdb64445651a255078a7))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@vanilla-extract/css':
         specifier: ^1.21.3
         version: 1.21.3(babel-plugin-macros@3.1.0)
@@ -1061,8 +1061,8 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@cfworker/json-schema@4.1.7':
-    resolution: {integrity: sha512-X/SpuO5UlfOsqkKSBKSlBUjp7oO22MspkhhqeaoU8aKOF6m8SR5Lue0kX/jujURN4xEvHa0ntWA2V3/DmXqN6w==}
+  '@cfworker/json-schema@4.1.8':
+    resolution: {integrity: sha512-VwbbNDbsYFimYnp9xSdm37HwWj8EAomlWWdPB37wzxUF6CREMB5jXvJB2+/EwLiOVmbyotefzWekLWCwVhMM8Q==}
 
   '@changesets/apply-release-plan@8.2.0':
     resolution: {integrity: sha512-ZtItaDXkswepcTn4U8smOs66iRvsIzqhTLAe3YmMA7rgmqr2DYsIFk83PZP8mbjGRtDQS8FQLskYwle17VLA7A==}
@@ -4140,8 +4140,8 @@ packages:
     peerDependencies:
       react: '>=18'
 
-  '@tanstack/react-virtual@3.14.31':
-    resolution: {integrity: sha512-PUCZlf1Lmg8wFrmosu/Nk82OMQTTjzjffqRN33cgzDuAno9wxGf9SaULhHE7VWePsmqaYmQ6V6dNnpX7QPx+Pg==}
+  '@tanstack/react-virtual@3.14.32':
+    resolution: {integrity: sha512-ptjGbGvyEm8zhdO8gdqLIz7QsS6cbWy5TRd6mhmir+U64Ka8NHa1qb6s6DSe97y/2eaU7WOxTA64DiooomXDbw==}
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -4157,8 +4157,8 @@ packages:
     resolution: {integrity: sha512-zQvlxSNi2qGM3L4jh85Z6hqMfdIR5qOfD9KHOU32nuKFJGN0RlJ7UvV1lsPb1fPVhpFYI0VP3jJGxLdLDpTKjQ==}
     engines: {node: '>=20'}
 
-  '@tanstack/virtual-core@3.19.16':
-    resolution: {integrity: sha512-bdHBFIYGLvR/yb7slnoR+PdbgxBnLG2emsjxpOrXBbY9scz6hNyCYJqA2oXEF/xOYcy8iyxO413qMgBbwkBjmQ==}
+  '@tanstack/virtual-core@3.19.17':
+    resolution: {integrity: sha512-oPqgWxdEaEVPdksi76yQ0IuLWA/mPv/ThES3pbTVicrnHOhDAYJMWOrigfPwgTZO0LrebMM/TEW8/VqZWpNCrw==}
 
   '@testing-library/dom@10.4.2':
     resolution: {integrity: sha512-yzr2S9HyAIdhz2/6qHgbs665Q7PKVcDF05vsOlHPxG1mo36gKVesdYVeDLnXgfjJ03CrKRk08knc6+E/9m8v2Q==}
@@ -4859,14 +4859,14 @@ packages:
     peerDependencies:
       typescript: '*'
 
-  '@ui-sdk/core@0.1.0-beta.23':
-    resolution: {integrity: sha512-lf+hlu/5gijnjXsPL/VtTPTSzzoL18lSt4WJ9jfUg7xdU3QN4WH/AjXs/z6Vdp6+Ctg2gqpliAqidlJkYg8omg==}
+  '@ui-sdk/core@0.1.0-beta.24':
+    resolution: {integrity: sha512-TuWtM1As1YzkciHUqEgdNho7KbhPYa23LDHAHZTc+Yo+epnKhEYP9EHJxHJaBc0DNqzkAueF+cnNnWSebCIKTQ==}
 
-  '@ui-sdk/react@0.1.0-beta.23':
-    resolution: {integrity: sha512-3ahRPFjaN5TgVV/lucbZ8mZ8G/vqmaEVPFS2EGAY0u5SsvvhW9BMTr5Mx5iiRcOvF5e/qd1WNmnj7wQs2o1ekQ==}
+  '@ui-sdk/react@0.1.0-beta.24':
+    resolution: {integrity: sha512-6vYEgrOlZV+pj9JD4+f2WSAgLlq1ILoX6COdzfB0dawks/mnlcOUWGRVlWJd2mFVYkf5YMfMA841D6rrrCPHcA==}
     peerDependencies:
       '@types/react': '>=19.2.10'
-      '@ui-sdk/core': ^0.1.0-beta.23
+      '@ui-sdk/core': ^0.1.0-beta.24
       react: '>=19'
       react-dom: '>=19'
     peerDependenciesMeta:
@@ -5380,8 +5380,8 @@ packages:
   chevrotain@11.0.3:
     resolution: {integrity: sha512-ci2iJH6LeIkvP9eJW6gpueU8cnZhv85ELY8w8WiFtNjMHA5ad6pQLaJo9mEly/9qUyCpvqX8/POVUTf18/HFdw==}
 
-  chromatic@18.15.6:
-    resolution: {integrity: sha512-NK4AmtaT9G/LTtE3AKOZkYKQ2et655SruNStz+ZwMTbEhXm9D80G82Q5kbVFH+K9hicpYgkX0YK+ebjos40jhw==}
+  chromatic@18.17.0:
+    resolution: {integrity: sha512-rmEHLyyloOhHXqBRb7Jg2rum8RUtLyR+9lcTek6o2q4y/pwU3ORlwaPUVXHVAwmCCUfvgc+IhrRm5NNMkn1swQ==}
     engines: {node: '>=22.0.0'}
     hasBin: true
     peerDependencies:
@@ -7947,8 +7947,8 @@ packages:
     peerDependencies:
       react: ^18.3.1
 
-  react-hook-form@7.92.0:
-    resolution: {integrity: sha512-O5ILyY5fYHN7N13Pfxpe55KboyNFsJdM03BHpshQkClJd8raugiAUGY7VjifITrfhVxyx81ko25azXCoayhf1w==}
+  react-hook-form@7.93.0:
+    resolution: {integrity: sha512-2SOCGeOwo6l9e9ztFj43WaqfxHYmum0hPtESqbfLxMJVdcDtHk6SU0Jp5ErBDNYilCO6hRJeMu79cqZuMQAhsA==}
     engines: {node: '>=18.0.0'}
     peerDependencies:
       '@types/react': '*'
@@ -8321,8 +8321,8 @@ packages:
   server-only@0.0.1:
     resolution: {integrity: sha512-qepMx2JxAa5jjfzxG79yPPq+8BuFToHd1hm7kI+Z4zAq1ftQiP7HcxMhDDItrbtwVeLg/cY2JnKnrcFkmiswNA==}
 
-  ses@2.3.0:
-    resolution: {integrity: sha512-qd3iWzDqGKllI2FmExKsWLrJwt+6COWb8jUdzaCn8Cq5OTeoXdQ62Gn/xLy0GWLORC3du6yBAVe/V0B0dLVKew==}
+  ses@2.3.1:
+    resolution: {integrity: sha512-nUAMbnq4fKq8F8eqtZSZ7VZZ6Hl36Y+N0pCb/XCEPGCVM6a0DDqBcvFJcSuC7pDdHZt7AvgDP8tCPTsvuGqmRw==}
 
   setprototypeof@1.2.0:
     resolution: {integrity: sha512-E5LDX7Wrp85Kil5bhZv46j8jOeboKq5JMmYM3gVGdGH8xFpPWXUMsNrlODCrkoxMEeNi/XZIwuRvY4XNwYMJpw==}
@@ -9344,7 +9344,7 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@cfworker/json-schema@4.1.7': {}
+  '@cfworker/json-schema@4.1.8': {}
 
   '@changesets/apply-release-plan@8.2.0':
     dependencies:
@@ -9958,7 +9958,7 @@ snapshots:
       '@floating-ui/react': 0.26.28(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@react-aria/focus': 3.20.3(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@react-aria/interactions': 3.25.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@tanstack/react-virtual': 3.14.31(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@tanstack/react-virtual': 3.14.32(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
       use-sync-external-store: 1.7.0(react@18.3.1)
@@ -10218,16 +10218,16 @@ snapshots:
     dependencies:
       langium: 3.3.1
 
-  '@modelcontextprotocol/ext-apps@1.7.5(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.7)(supports-color@11.0.0)(zod@4.6.7))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(zod@4.6.7)':
+  '@modelcontextprotocol/ext-apps@1.7.5(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(supports-color@11.0.0)(zod@4.6.7))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(zod@4.6.7)':
     dependencies:
-      '@modelcontextprotocol/sdk': 1.32.2(@cfworker/json-schema@4.1.7)(supports-color@11.0.0)(zod@4.6.7)
+      '@modelcontextprotocol/sdk': 1.32.2(@cfworker/json-schema@4.1.8)(supports-color@11.0.0)(zod@4.6.7)
       '@standard-schema/spec': 1.1.0
       zod: 4.6.7
     optionalDependencies:
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
 
-  '@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.7)(supports-color@11.0.0)(zod@4.6.7)':
+  '@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(supports-color@11.0.0)(zod@4.6.7)':
     dependencies:
       '@hono/node-server': 1.19.9(hono@4.12.2)
       ajv: 8.17.1
@@ -10247,7 +10247,7 @@ snapshots:
       zod: 4.6.7
       zod-to-json-schema: 3.25.2(zod@4.6.7)
     optionalDependencies:
-      '@cfworker/json-schema': 4.1.7
+      '@cfworker/json-schema': 4.1.8
     transitivePeerDependencies:
       - supports-color
 
@@ -11898,9 +11898,9 @@ snapshots:
     transitivePeerDependencies:
       - react-dom
 
-  '@tanstack/react-virtual@3.14.31(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@tanstack/react-virtual@3.14.32(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@tanstack/virtual-core': 3.19.16
+      '@tanstack/virtual-core': 3.19.17
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
 
@@ -11912,7 +11912,7 @@ snapshots:
     dependencies:
       '@tanstack/store': 0.11.2
 
-  '@tanstack/virtual-core@3.19.16': {}
+  '@tanstack/virtual-core@3.19.17': {}
 
   '@testing-library/dom@10.4.2':
     dependencies:
@@ -12618,11 +12618,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@ui-sdk/core@0.1.0-beta.23(patch_hash=238e88c169a80535c14ed4e2831933d3b4966c88015dcdb64445651a255078a7)': {}
+  '@ui-sdk/core@0.1.0-beta.24(patch_hash=238e88c169a80535c14ed4e2831933d3b4966c88015dcdb64445651a255078a7)': {}
 
-  '@ui-sdk/react@0.1.0-beta.23(patch_hash=c15c7e5c2b2a3c3e83833f35f7133f18993204f69d7fb1933564fae5a0dcdf57)(@types/react@18.3.32)(@ui-sdk/core@0.1.0-beta.23(patch_hash=238e88c169a80535c14ed4e2831933d3b4966c88015dcdb64445651a255078a7))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@ui-sdk/react@0.1.0-beta.24(patch_hash=c15c7e5c2b2a3c3e83833f35f7133f18993204f69d7fb1933564fae5a0dcdf57)(@types/react@18.3.32)(@ui-sdk/core@0.1.0-beta.24(patch_hash=238e88c169a80535c14ed4e2831933d3b4966c88015dcdb64445651a255078a7))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@ui-sdk/core': 0.1.0-beta.23(patch_hash=238e88c169a80535c14ed4e2831933d3b4966c88015dcdb64445651a255078a7)
+      '@ui-sdk/core': 0.1.0-beta.24(patch_hash=238e88c169a80535c14ed4e2831933d3b4966c88015dcdb64445651a255078a7)
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
     optionalDependencies:
@@ -13283,7 +13283,7 @@ snapshots:
       '@chevrotain/utils': 11.0.3
       lodash-es: 4.17.21
 
-  chromatic@18.15.6:
+  chromatic@18.17.0:
     dependencies:
       semver: 7.8.6
 
@@ -16425,7 +16425,7 @@ snapshots:
       react: 18.3.1
       scheduler: 0.23.2
 
-  react-hook-form@7.92.0(@types/react@18.3.32)(react@18.3.1):
+  react-hook-form@7.93.0(@types/react@18.3.32)(react@18.3.1):
     dependencies:
       react: 18.3.1
     optionalDependencies:
@@ -16986,7 +16986,7 @@ snapshots:
 
   server-only@0.0.1: {}
 
-  ses@2.3.0:
+  ses@2.3.1:
     dependencies:
       '@endo/cache-map': 1.1.0
       '@endo/env-options': 1.1.11
