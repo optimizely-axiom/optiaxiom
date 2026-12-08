@@ -1364,7 +1364,7 @@
           "responsive": true
         },
         "loading": {
-          "description": "Show a loading spinner and mark the button `aria-busy`. The button stays\nfocusable and clickable: don't also set `disabled`, which drops keyboard\nfocus mid-action, and ignore repeat clicks in `onClick` if the action\nshouldn't run twice. Nothing is announced when loading starts or ends,\nso tell screen reader users the outcome yourself, e.g. with a toast.",
+          "description": "Show a loading spinner, mark the button `aria-busy` and ignore clicks\nuntil loading ends. The button stays focusable: don't also set\n`disabled`, which drops keyboard focus mid-action. Nothing is announced\nwhen loading starts or ends, so tell screen reader users the outcome\nyourself, e.g. with a toast.",
           "type": "boolean"
         },
         "m": {
@@ -2911,7 +2911,7 @@
           "responsive": true
         },
         "loading": {
-          "description": "Show a loading spinner and mark the button `aria-busy`. The button stays\nfocusable and clickable: don't also set `disabled`, which drops keyboard\nfocus mid-action, and ignore repeat clicks in `onClick` if the action\nshouldn't run twice. Nothing is announced when loading starts or ends,\nso tell screen reader users the outcome yourself, e.g. with a toast.",
+          "description": "Show a loading spinner, mark the button `aria-busy` and ignore clicks\nuntil loading ends. The button stays focusable: don't also set\n`disabled`, which drops keyboard focus mid-action. Nothing is announced\nwhen loading starts or ends, so tell screen reader users the outcome\nyourself, e.g. with a toast.",
           "type": "boolean"
         },
         "m": {
@@ -5987,7 +5987,7 @@
           "responsive": true
         },
         "loading": {
-          "description": "Show a loading spinner and mark the button `aria-busy`. The button stays\nfocusable and clickable: don't also set `disabled`, which drops keyboard\nfocus mid-action, and ignore repeat clicks in `onClick` if the action\nshouldn't run twice. Nothing is announced when loading starts or ends,\nso tell screen reader users the outcome yourself, e.g. with a toast.",
+          "description": "Show a loading spinner, mark the button `aria-busy` and ignore clicks\nuntil loading ends. The button stays focusable: don't also set\n`disabled`, which drops keyboard focus mid-action. Nothing is announced\nwhen loading starts or ends, so tell screen reader users the outcome\nyourself, e.g. with a toast.",
           "type": "boolean"
         },
         "m": {
@@ -6766,7 +6766,7 @@
           "responsive": true
         },
         "loading": {
-          "description": "Show a loading spinner and mark the button `aria-busy`. The button stays\nfocusable and clickable: don't also set `disabled`, which drops keyboard\nfocus mid-action, and ignore repeat clicks in `onClick` if the action\nshouldn't run twice. Nothing is announced when loading starts or ends,\nso tell screen reader users the outcome yourself, e.g. with a toast.",
+          "description": "Show a loading spinner, mark the button `aria-busy` and ignore clicks\nuntil loading ends. The button stays focusable: don't also set\n`disabled`, which drops keyboard focus mid-action. Nothing is announced\nwhen loading starts or ends, so tell screen reader users the outcome\nyourself, e.g. with a toast.",
           "type": "boolean"
         },
         "m": {
@@ -12464,7 +12464,7 @@
           "responsive": true
         },
         "loading": {
-          "description": "Show a loading spinner and mark the button `aria-busy`. The button stays\nfocusable and clickable: don't also set `disabled`, which drops keyboard\nfocus mid-action, and ignore repeat clicks in `onClick` if the action\nshouldn't run twice. Nothing is announced when loading starts or ends,\nso tell screen reader users the outcome yourself, e.g. with a toast.",
+          "description": "Show a loading spinner, mark the button `aria-busy` and ignore clicks\nuntil loading ends. The button stays focusable: don't also set\n`disabled`, which drops keyboard focus mid-action. Nothing is announced\nwhen loading starts or ends, so tell screen reader users the outcome\nyourself, e.g. with a toast.",
           "type": "boolean"
         },
         "m": {
@@ -13002,7 +13002,7 @@
           ],
           "components": ["Button", "Group", "Switch", "Tooltip"],
           "title": "loading-usage",
-          "description": "Set the `loading` prop to `true` to show a loading spinner and mark the button `aria-busy`.\n\nDon't also set `disabled`: a disabled button loses keyboard focus mid-action. The button stays clickable while loading, so ignore repeat clicks in your `onClick` handler if the action shouldn't run twice.",
+          "description": "Set the `loading` prop to `true` to show a loading spinner and mark the button `aria-busy`. The button ignores clicks while loading, so the action can't run twice and a submit button won't resubmit its form.\n\nDon't also set `disabled`: a disabled button loses keyboard focus mid-action.",
           "heading": "Loading state"
         },
         {
@@ -13029,7 +13029,7 @@
           "heading": "Usage"
         }
       ],
-      "accessibility": "### Labels\n\n- Give an icon only button an `aria-label`, since it has no visible text. Button logs a console error when the label is missing.\n- A disabled button leaves the tab order, so keyboard and screen reader users can't reach a tooltip on it. Explain why it's disabled in visible text nearby.\n\n### Loading\n\n`loading` marks the button `aria-busy` and keeps it focusable and clickable. Ignore repeat clicks in your handler when the action shouldn't run twice."
+      "accessibility": "### Labels\n\n- Give an icon only button an `aria-label`, since it has no visible text. Button logs a console error when the label is missing.\n- A disabled button leaves the tab order, so keyboard and screen reader users can't reach a tooltip on it. Explain why it's disabled in visible text nearby.\n\n### Loading\n\n`loading` marks the button `aria-busy` and keeps it focusable, but ignores clicks until loading ends."
     },
     "ButtonGroup": {
       "description": "ButtonGroup component from Axiom Design System",
@@ -31775,7 +31775,7 @@
           "responsive": true
         },
         "loading": {
-          "description": "Show a loading spinner and mark the button `aria-busy`. The button stays\nfocusable and clickable: don't also set `disabled`, which drops keyboard\nfocus mid-action, and ignore repeat clicks in `onClick` if the action\nshouldn't run twice. Nothing is announced when loading starts or ends,\nso tell screen reader users the outcome yourself, e.g. with a toast.",
+          "description": "Show a loading spinner, mark the button `aria-busy` and ignore clicks\nuntil loading ends. The button stays focusable: don't also set\n`disabled`, which drops keyboard focus mid-action. Nothing is announced\nwhen loading starts or ends, so tell screen reader users the outcome\nyourself, e.g. with a toast.",
           "type": "boolean"
         },
         "m": {
@@ -36671,7 +36671,7 @@
           "responsive": true
         },
         "loading": {
-          "description": "Show a loading spinner and mark the button `aria-busy`. The button stays\nfocusable and clickable: don't also set `disabled`, which drops keyboard\nfocus mid-action, and ignore repeat clicks in `onClick` if the action\nshouldn't run twice. Nothing is announced when loading starts or ends,\nso tell screen reader users the outcome yourself, e.g. with a toast.",
+          "description": "Show a loading spinner, mark the button `aria-busy` and ignore clicks\nuntil loading ends. The button stays focusable: don't also set\n`disabled`, which drops keyboard focus mid-action. Nothing is announced\nwhen loading starts or ends, so tell screen reader users the outcome\nyourself, e.g. with a toast.",
           "type": "boolean"
         },
         "m": {
@@ -40526,7 +40526,7 @@
           "responsive": true
         },
         "loading": {
-          "description": "Show a loading spinner and mark the button `aria-busy`. The button stays\nfocusable and clickable: don't also set `disabled`, which drops keyboard\nfocus mid-action, and ignore repeat clicks in `onClick` if the action\nshouldn't run twice. Nothing is announced when loading starts or ends,\nso tell screen reader users the outcome yourself, e.g. with a toast.",
+          "description": "Show a loading spinner, mark the button `aria-busy` and ignore clicks\nuntil loading ends. The button stays focusable: don't also set\n`disabled`, which drops keyboard focus mid-action. Nothing is announced\nwhen loading starts or ends, so tell screen reader users the outcome\nyourself, e.g. with a toast.",
           "type": "boolean"
         },
         "m": {
@@ -50285,7 +50285,7 @@
           "responsive": true
         },
         "loading": {
-          "description": "Show a loading spinner and mark the button `aria-busy`. The button stays\nfocusable and clickable: don't also set `disabled`, which drops keyboard\nfocus mid-action, and ignore repeat clicks in `onClick` if the action\nshouldn't run twice. Nothing is announced when loading starts or ends,\nso tell screen reader users the outcome yourself, e.g. with a toast.",
+          "description": "Show a loading spinner, mark the button `aria-busy` and ignore clicks\nuntil loading ends. The button stays focusable: don't also set\n`disabled`, which drops keyboard focus mid-action. Nothing is announced\nwhen loading starts or ends, so tell screen reader users the outcome\nyourself, e.g. with a toast.",
           "type": "boolean"
         },
         "m": {
@@ -51064,7 +51064,7 @@
           "responsive": true
         },
         "loading": {
-          "description": "Show a loading spinner and mark the button `aria-busy`. The button stays\nfocusable and clickable: don't also set `disabled`, which drops keyboard\nfocus mid-action, and ignore repeat clicks in `onClick` if the action\nshouldn't run twice. Nothing is announced when loading starts or ends,\nso tell screen reader users the outcome yourself, e.g. with a toast.",
+          "description": "Show a loading spinner, mark the button `aria-busy` and ignore clicks\nuntil loading ends. The button stays focusable: don't also set\n`disabled`, which drops keyboard focus mid-action. Nothing is announced\nwhen loading starts or ends, so tell screen reader users the outcome\nyourself, e.g. with a toast.",
           "type": "boolean"
         },
         "m": {
@@ -55919,7 +55919,7 @@
           "responsive": true
         },
         "loading": {
-          "description": "Show a loading spinner and mark the button `aria-busy`. The button stays\nfocusable and clickable: don't also set `disabled`, which drops keyboard\nfocus mid-action, and ignore repeat clicks in `onClick` if the action\nshouldn't run twice. Nothing is announced when loading starts or ends,\nso tell screen reader users the outcome yourself, e.g. with a toast.",
+          "description": "Show a loading spinner, mark the button `aria-busy` and ignore clicks\nuntil loading ends. The button stays focusable: don't also set\n`disabled`, which drops keyboard focus mid-action. Nothing is announced\nwhen loading starts or ends, so tell screen reader users the outcome\nyourself, e.g. with a toast.",
           "type": "boolean"
         },
         "m": {
@@ -66019,7 +66019,7 @@
           "type": "string"
         },
         "loading": {
-          "description": "Show a loading spinner and mark the button `aria-busy`. The button stays\nfocusable and clickable: don't also set `disabled`, which drops keyboard\nfocus mid-action, and ignore repeat clicks in `onClick` if the action\nshouldn't run twice. Nothing is announced when loading starts or ends,\nso tell screen reader users the outcome yourself, e.g. with a toast.",
+          "description": "Show a loading spinner, mark the button `aria-busy` and ignore clicks\nuntil loading ends. The button stays focusable: don't also set\n`disabled`, which drops keyboard focus mid-action. Nothing is announced\nwhen loading starts or ends, so tell screen reader users the outcome\nyourself, e.g. with a toast.",
           "type": "boolean"
         },
         "m": {
@@ -70581,7 +70581,7 @@
           "responsive": true
         },
         "loading": {
-          "description": "Show a loading spinner and mark the button `aria-busy`. The button stays\nfocusable and clickable: don't also set `disabled`, which drops keyboard\nfocus mid-action, and ignore repeat clicks in `onClick` if the action\nshouldn't run twice. Nothing is announced when loading starts or ends,\nso tell screen reader users the outcome yourself, e.g. with a toast.",
+          "description": "Show a loading spinner, mark the button `aria-busy` and ignore clicks\nuntil loading ends. The button stays focusable: don't also set\n`disabled`, which drops keyboard focus mid-action. Nothing is announced\nwhen loading starts or ends, so tell screen reader users the outcome\nyourself, e.g. with a toast.",
           "type": "boolean"
         },
         "m": {
@@ -87281,7 +87281,7 @@
           "responsive": true
         },
         "loading": {
-          "description": "Show a loading spinner and mark the button `aria-busy`. The button stays\nfocusable and clickable: don't also set `disabled`, which drops keyboard\nfocus mid-action, and ignore repeat clicks in `onClick` if the action\nshouldn't run twice. Nothing is announced when loading starts or ends,\nso tell screen reader users the outcome yourself, e.g. with a toast.",
+          "description": "Show a loading spinner, mark the button `aria-busy` and ignore clicks\nuntil loading ends. The button stays focusable: don't also set\n`disabled`, which drops keyboard focus mid-action. Nothing is announced\nwhen loading starts or ends, so tell screen reader users the outcome\nyourself, e.g. with a toast.",
           "type": "boolean"
         },
         "m": {
@@ -93988,7 +93988,7 @@
           "responsive": true
         },
         "loading": {
-          "description": "Show a loading spinner and mark the button `aria-busy`. The button stays\nfocusable and clickable: don't also set `disabled`, which drops keyboard\nfocus mid-action, and ignore repeat clicks in `onClick` if the action\nshouldn't run twice. Nothing is announced when loading starts or ends,\nso tell screen reader users the outcome yourself, e.g. with a toast.",
+          "description": "Show a loading spinner, mark the button `aria-busy` and ignore clicks\nuntil loading ends. The button stays focusable: don't also set\n`disabled`, which drops keyboard focus mid-action. Nothing is announced\nwhen loading starts or ends, so tell screen reader users the outcome\nyourself, e.g. with a toast.",
           "type": "boolean"
         },
         "m": {
@@ -95800,7 +95800,7 @@
           "responsive": true
         },
         "loading": {
-          "description": "Show a loading spinner and mark the button `aria-busy`. The button stays\nfocusable and clickable: don't also set `disabled`, which drops keyboard\nfocus mid-action, and ignore repeat clicks in `onClick` if the action\nshouldn't run twice. Nothing is announced when loading starts or ends,\nso tell screen reader users the outcome yourself, e.g. with a toast.",
+          "description": "Show a loading spinner, mark the button `aria-busy` and ignore clicks\nuntil loading ends. The button stays focusable: don't also set\n`disabled`, which drops keyboard focus mid-action. Nothing is announced\nwhen loading starts or ends, so tell screen reader users the outcome\nyourself, e.g. with a toast.",
           "type": "boolean"
         },
         "m": {
@@ -104932,7 +104932,7 @@
           "responsive": true
         },
         "loading": {
-          "description": "Show a loading spinner and mark the button `aria-busy`. The button stays\nfocusable and clickable: don't also set `disabled`, which drops keyboard\nfocus mid-action, and ignore repeat clicks in `onClick` if the action\nshouldn't run twice. Nothing is announced when loading starts or ends,\nso tell screen reader users the outcome yourself, e.g. with a toast.",
+          "description": "Show a loading spinner, mark the button `aria-busy` and ignore clicks\nuntil loading ends. The button stays focusable: don't also set\n`disabled`, which drops keyboard focus mid-action. Nothing is announced\nwhen loading starts or ends, so tell screen reader users the outcome\nyourself, e.g. with a toast.",
           "type": "boolean"
         },
         "m": {
@@ -107256,7 +107256,7 @@
           "responsive": true
         },
         "loading": {
-          "description": "Show a loading spinner and mark the button `aria-busy`. The button stays\nfocusable and clickable: don't also set `disabled`, which drops keyboard\nfocus mid-action, and ignore repeat clicks in `onClick` if the action\nshouldn't run twice. Nothing is announced when loading starts or ends,\nso tell screen reader users the outcome yourself, e.g. with a toast.",
+          "description": "Show a loading spinner, mark the button `aria-busy` and ignore clicks\nuntil loading ends. The button stays focusable: don't also set\n`disabled`, which drops keyboard focus mid-action. Nothing is announced\nwhen loading starts or ends, so tell screen reader users the outcome\nyourself, e.g. with a toast.",
           "type": "boolean"
         },
         "m": {
@@ -120897,7 +120897,7 @@
           "responsive": true
         },
         "loading": {
-          "description": "Show a loading spinner and mark the button `aria-busy`. The button stays\nfocusable and clickable: don't also set `disabled`, which drops keyboard\nfocus mid-action, and ignore repeat clicks in `onClick` if the action\nshouldn't run twice. Nothing is announced when loading starts or ends,\nso tell screen reader users the outcome yourself, e.g. with a toast.",
+          "description": "Show a loading spinner, mark the button `aria-busy` and ignore clicks\nuntil loading ends. The button stays focusable: don't also set\n`disabled`, which drops keyboard focus mid-action. Nothing is announced\nwhen loading starts or ends, so tell screen reader users the outcome\nyourself, e.g. with a toast.",
           "type": "boolean"
         },
         "m": {
@@ -131635,7 +131635,7 @@
     "Button": {
       "components": ["Button"],
       "name": "Button",
-      "source": "import { type ComponentPropsWithoutRef } from \"react\";\nimport { describe, expect, it, vi } from \"vitest\";\n\nimport { render, screen } from \"../../vitest.rtl\";\nimport { Button } from \"./Button\";\n\ndescribe(\"Button component\", () => {\n  function setup(overrides: ComponentPropsWithoutRef<typeof Button> = {}) {\n    const props = {\n      children: \"Click Me\",\n      ...overrides,\n    };\n    return render(<Button {...props} />);\n  }\n\n  it(\"should render button\", async () => {\n    setup();\n    expect(\n      screen.getByRole(\"button\", { name: \"Click Me\" }),\n    ).toBeInTheDocument();\n  });\n\n  it(\"should call onClick handler when clicked\", async () => {\n    const handleClick = vi.fn();\n    const { user } = setup({ onClick: handleClick });\n    const buttonElement = screen.getByRole(\"button\", { name: \"Click Me\" });\n    await user.click(buttonElement);\n    expect(handleClick).toHaveBeenCalledTimes(1);\n  });\n\n  it(\"should not call onClick handler when disabled\", async () => {\n    const handleClick = vi.fn();\n    const { user } = setup({ disabled: true, onClick: handleClick });\n    const buttonElement = screen.getByRole(\"button\", { name: \"Click Me\" });\n    await user.click(buttonElement);\n    expect(handleClick).not.toHaveBeenCalled();\n  });\n\n  it(\"should apply correct aria attributes for accessibility\", async () => {\n    const ariaLabel = \"Custom Label\";\n    setup({ \"aria-label\": ariaLabel });\n    const buttonElement = screen.getByLabelText(ariaLabel);\n    expect(buttonElement).toBeInTheDocument();\n  });\n\n  it(\"should render different children text\", async () => {\n    const customText = \"Submit\";\n    setup({ children: customText });\n    expect(\n      screen.getByRole(\"button\", { name: customText }),\n    ).toBeInTheDocument();\n  });\n\n  it(\"should still call onClick while loading\", async () => {\n    const handleClick = vi.fn();\n    const { user } = setup({ loading: true, onClick: handleClick });\n\n    await user.click(screen.getByRole(\"button\"));\n\n    expect(handleClick).toHaveBeenCalled();\n  });\n\n  it(\"should mark the button busy while loading\", () => {\n    setup({ loading: true });\n\n    expect(screen.getByRole(\"button\")).toHaveAttribute(\"aria-busy\", \"true\");\n  });\n\n  it(\"should support aria-label\", async () => {\n    setup({ \"aria-label\": \"Aria Label\", children: null });\n\n    expect(screen.getByRole(\"button\", { name: \"Aria Label\" })).toBeVisible();\n  });\n});\n"
+      "source": "import { type ComponentPropsWithoutRef } from \"react\";\nimport { describe, expect, it, vi } from \"vitest\";\n\nimport { render, screen } from \"../../vitest.rtl\";\nimport { Button } from \"./Button\";\n\ndescribe(\"Button component\", () => {\n  function setup(overrides: ComponentPropsWithoutRef<typeof Button> = {}) {\n    const props = {\n      children: \"Click Me\",\n      ...overrides,\n    };\n    return render(<Button {...props} />);\n  }\n\n  it(\"should render button\", async () => {\n    setup();\n    expect(\n      screen.getByRole(\"button\", { name: \"Click Me\" }),\n    ).toBeInTheDocument();\n  });\n\n  it(\"should call onClick handler when clicked\", async () => {\n    const handleClick = vi.fn();\n    const { user } = setup({ onClick: handleClick });\n    const buttonElement = screen.getByRole(\"button\", { name: \"Click Me\" });\n    await user.click(buttonElement);\n    expect(handleClick).toHaveBeenCalledTimes(1);\n  });\n\n  it(\"should not call onClick handler when disabled\", async () => {\n    const handleClick = vi.fn();\n    const { user } = setup({ disabled: true, onClick: handleClick });\n    const buttonElement = screen.getByRole(\"button\", { name: \"Click Me\" });\n    await user.click(buttonElement);\n    expect(handleClick).not.toHaveBeenCalled();\n  });\n\n  it(\"should apply correct aria attributes for accessibility\", async () => {\n    const ariaLabel = \"Custom Label\";\n    setup({ \"aria-label\": ariaLabel });\n    const buttonElement = screen.getByLabelText(ariaLabel);\n    expect(buttonElement).toBeInTheDocument();\n  });\n\n  it(\"should render different children text\", async () => {\n    const customText = \"Submit\";\n    setup({ children: customText });\n    expect(\n      screen.getByRole(\"button\", { name: customText }),\n    ).toBeInTheDocument();\n  });\n\n  it(\"should ignore clicks while loading\", async () => {\n    const handleClick = vi.fn();\n    const { user } = setup({ loading: true, onClick: handleClick });\n\n    await user.click(screen.getByRole(\"button\"));\n\n    expect(handleClick).not.toHaveBeenCalled();\n  });\n\n  it(\"should not submit its form while loading\", async () => {\n    const handleSubmit = vi.fn((event) => event.preventDefault());\n    const { user } = render(\n      <form onSubmit={handleSubmit}>\n        <input aria-label=\"Name\" />\n        <Button loading type=\"submit\">\n          Save\n        </Button>\n      </form>,\n    );\n\n    await user.click(screen.getByRole(\"button\", { name: \"Save\" }));\n    await user.type(screen.getByRole(\"textbox\", { name: \"Name\" }), \"{Enter}\");\n\n    expect(handleSubmit).not.toHaveBeenCalled();\n  });\n\n  it(\"should mark the button busy while loading\", () => {\n    setup({ loading: true });\n\n    expect(screen.getByRole(\"button\")).toHaveAttribute(\"aria-busy\", \"true\");\n  });\n\n  it(\"should support aria-label\", async () => {\n    setup({ \"aria-label\": \"Aria Label\", children: null });\n\n    expect(screen.getByRole(\"button\", { name: \"Aria Label\" })).toBeVisible();\n  });\n});\n"
     },
     "DataTable": {
       "components": ["DataTable"],

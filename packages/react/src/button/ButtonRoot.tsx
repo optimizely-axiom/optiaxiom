@@ -57,11 +57,11 @@ export type ButtonRootProps<
        */
       disabled?: boolean;
       /**
-       * Show a loading spinner and mark the button `aria-busy`. The button stays
-       * focusable and clickable: don't also set `disabled`, which drops keyboard
-       * focus mid-action, and ignore repeat clicks in `onClick` if the action
-       * shouldn't run twice. Nothing is announced when loading starts or ends,
-       * so tell screen reader users the outcome yourself, e.g. with a toast.
+       * Show a loading spinner, mark the button `aria-busy` and ignore clicks
+       * until loading ends. The button stays focusable: don't also set
+       * `disabled`, which drops keyboard focus mid-action. Nothing is announced
+       * when loading starts or ends, so tell screen reader users the outcome
+       * yourself, e.g. with a toast.
        */
       loading?: boolean;
       /**
@@ -88,6 +88,7 @@ export const ButtonRoot = forwardRef<HTMLButtonElement, ButtonRootProps>(
       className,
       disabled,
       loading,
+      onClickCapture,
       size = "md",
       square,
       ...props
@@ -131,6 +132,17 @@ export const ButtonRoot = forwardRef<HTMLButtonElement, ButtonRootProps>(
         <Comp
           aria-busy={loading || undefined}
           disabled={disabled}
+          onClickCapture={(event) => {
+            if (loading) {
+              // Capture phase so the guard runs before any onClick, including an
+              // `asChild` element's own and its ancestors'. preventDefault also
+              // blocks the form submit or link navigation the click would trigger.
+              event.preventDefault();
+              event.stopPropagation();
+              return;
+            }
+            onClickCapture?.(event);
+          }}
           ref={ref}
           {...restProps}
         >

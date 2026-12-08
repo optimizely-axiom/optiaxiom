@@ -51,13 +51,30 @@ describe("Button component", () => {
     ).toBeInTheDocument();
   });
 
-  it("should still call onClick while loading", async () => {
+  it("should ignore clicks while loading", async () => {
     const handleClick = vi.fn();
     const { user } = setup({ loading: true, onClick: handleClick });
 
     await user.click(screen.getByRole("button"));
 
-    expect(handleClick).toHaveBeenCalled();
+    expect(handleClick).not.toHaveBeenCalled();
+  });
+
+  it("should not submit its form while loading", async () => {
+    const handleSubmit = vi.fn((event) => event.preventDefault());
+    const { user } = render(
+      <form onSubmit={handleSubmit}>
+        <input aria-label="Name" />
+        <Button loading type="submit">
+          Save
+        </Button>
+      </form>,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Save" }));
+    await user.type(screen.getByRole("textbox", { name: "Name" }), "{Enter}");
+
+    expect(handleSubmit).not.toHaveBeenCalled();
   });
 
   it("should mark the button busy while loading", () => {

@@ -58,7 +58,6 @@ export function SuggestionAlert({ ...props }: SuggestionAlertProps) {
       <Group gap="4">
         <Button
           appearance="primary-opal"
-          disabled={isExecuting}
           loading={isExecuting}
           onClick={async () => {
             if (suggestion.type === "message" && suggestion.tool) {

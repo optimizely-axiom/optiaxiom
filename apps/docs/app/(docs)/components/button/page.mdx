@@ -74,9 +74,9 @@ Alternatively you can use our `Link` component which supports the `disabled` pro
 
 ### Loading state
 
-Set the `loading` prop to `true` to show a loading spinner and mark the button `aria-busy`.
+Set the `loading` prop to `true` to show a loading spinner and mark the button `aria-busy`. The button ignores clicks while loading, so the action can't run twice and a submit button won't resubmit its form.
 
-Don't also set `disabled`: a disabled button loses keyboard focus mid-action. The button stays clickable while loading, so ignore repeat clicks in your `onClick` handler if the action shouldn't run twice.
+Don't also set `disabled`: a disabled button loses keyboard focus mid-action.
 
 <Demo component="button/loading-usage" />
 
@@ -109,7 +109,7 @@ We can create a simple file upload button by rendering the button as a `label` a
 
 ### Loading
 
-`loading` marks the button `aria-busy` and keeps it focusable and clickable. Ignore repeat clicks in your handler when the action shouldn't run twice.
+`loading` marks the button `aria-busy` and keeps it focusable, but ignores clicks until loading ends.
 
 ## Changelog
 
