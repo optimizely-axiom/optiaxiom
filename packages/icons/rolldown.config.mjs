@@ -5,7 +5,6 @@ import { defineConfig } from "rolldown";
 import { dts } from "rolldown-plugin-dts";
 
 const env = process.env.NODE_ENV ?? "development";
-const watch = process.env.ROLLDOWN_WATCH === "true";
 const pkg = JSON.parse(readFileSync("./package.json"));
 const external = new RegExp(
   "^(?:" +
@@ -217,7 +216,7 @@ export default defineConfig([
       },
       dts({
         dtsOnly: true,
-        generator: watch ? "tsc" : "tsgo",
+        generator: "tsgo",
         sourcemap: false,
         tsconfig: "tsconfig.build.json",
       }),

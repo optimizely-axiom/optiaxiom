@@ -1,22 +1,14 @@
 diff --git a/dist/index.mjs b/dist/index.mjs
-index f086bb27666807ff5ebe12cc8b7d43dc516d9e5d..cd667e895ecc598a03fd0676df3c8c3c870dbbef 100644
+index bcf5c96bf1994c7ae034ce92945e93690ade6521..d285e22b972e573f791dd88daa388252e184184e 100644
 --- a/dist/index.mjs
 +++ b/dist/index.mjs
-@@ -83,7 +83,7 @@ function tryLoadTsgoApi(moduleUrl, compiler = "tsgo") {
- * @deprecated Remove together with the CLI backend in the next minor.
- */
- function isLegacyTsgo(moduleUrl) {
--	return moduleUrl != null && moduleUrl === getDefaultTsgoModuleUrl() && !!getPackageInfo("typescript")?.version.startsWith("7.0.") && !tryLoadTsgoApi(moduleUrl);
-+	return moduleUrl != null && moduleUrl === getDefaultTsgoModuleUrl() && !!(getPackageInfo("@typescript/native") ?? getPackageInfo("typescript"))?.version.startsWith("7.0.") && !tryLoadTsgoApi(moduleUrl);
+@@ -67,6 +67,9 @@ function resolveSubpath(compiler, modulePath, subpath) {
  }
- function loadTsgoApi(moduleUrl, logger, compiler = "tsgo") {
- 	moduleUrl ??= getDefaultTsgoModuleUrl(compiler);
-@@ -297,7 +297,7 @@ const spawnAsync = (...args) => new Promise((resolve, reject) => {
- let tsgoPathCache;
- function resolveTsgoPath(logger) {
- 	if (tsgoPathCache) return tsgoPathCache;
--	const pkgJsonPath = tryResolve("typescript/package.json");
-+	const pkgJsonPath = tryResolve("@typescript/native/package.json") ?? tryResolve("typescript/package.json");
- 	if (!pkgJsonPath) throw new Error("TypeScript Go is not installed. Please install the `typescript@7.0` package to use the `tsgo` generator.");
- 	const { version } = require(pkgJsonPath);
- 	logger.info(`Emit types with ${styleText("underline", `typescript@${version}`)}`);
+ function getDefaultTsgoModuleUrl(compiler = "tsgo") {
+ 	const packageName = PACKAGE_NAMES[compiler];
++	if (compiler === "tsgo") try {
++		return import.meta.resolve("@typescript/native");
++	} catch {}
+ 	try {
+ 		return import.meta.resolve(packageName);
+ 	} catch {}
