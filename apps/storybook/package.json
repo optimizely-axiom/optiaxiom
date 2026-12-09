@@ -29,7 +29,6 @@
     "oxc-parser": "^0.162.0",
     "raw-loader": "^4.0.2",
     "react": "^18.3.1",
-    "react-docgen": "^8.0.4",
     "react-dom": "^18.3.1",
     "storybook": "^11.0.3",
     "storybook-addon-test-codegen": "^4.0.0",

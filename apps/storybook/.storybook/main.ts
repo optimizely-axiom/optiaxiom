@@ -1,6 +1,6 @@
 import type { StorybookConfig } from "@storybook/react-vite";
 
-import { reactDocgenPlugin } from "./react-docgen-plugin.ts";
+import { fileURLToPath } from "node:url";
 
 const config: StorybookConfig = {
   addons: [
@@ -13,11 +13,14 @@ const config: StorybookConfig = {
   core: {
     disableTelemetry: true,
   },
-  features: {
-    // Props come from react-docgen-plugin.ts. With the docgen server on,
-    // Controls loses its inferred controls and args-only argTypes.
-    docgenServer: false,
-  },
+  experimental_docgenProvider: async (providers = []) => [
+    ...providers,
+    {
+      moduleSpecifier: fileURLToPath(
+        import.meta.resolve("./docgen-provider.ts"),
+      ),
+    },
+  ],
   framework: {
     name: "@storybook/react-vite",
     options: {},
@@ -26,6 +29,8 @@ const config: StorybookConfig = {
   stories: ["../src/**/*.stories.tsx"],
   storySorts: [{ method: "alphabetical" }],
   typescript: {
+    // Without it, Storybook falls back to react-docgen, which is not
+    // installed, when TypeScript is unusable for the docgen server.
     reactDocgen: false,
   },
   viteFinal: async (config) => {
@@ -34,7 +39,6 @@ const config: StorybookConfig = {
     }
 
     config.logLevel = "error";
-    config.plugins?.push(reactDocgenPlugin());
     // Storybook adds its own optimizeDeps from a Vite plugin after viteFinal,
     // so `include` may not exist yet here.
     config.optimizeDeps = {
