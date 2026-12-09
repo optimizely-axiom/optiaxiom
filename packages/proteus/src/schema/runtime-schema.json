@@ -3,22 +3,22 @@
   "definitions": {
     "SprinkleProp_alignItems": {
       "anyOf": [
-        { "const": "stretch" },
         { "const": "center" },
         { "const": "end" },
-        { "const": "start" },
         { "const": "normal" },
+        { "const": "start" },
+        { "const": "stretch" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's `align-items` CSS property"
     },
     "SprinkleProp_alignSelf": {
       "anyOf": [
-        { "const": "stretch" },
         { "const": "center" },
         { "const": "end" },
-        { "const": "start" },
         { "const": "normal" },
+        { "const": "start" },
+        { "const": "stretch" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's `align-self` CSS property"
@@ -41,7 +41,6 @@
     },
     "SprinkleProp_bg": {
       "anyOf": [
-        { "const": "transparent" },
         { "const": "bg.accent" },
         { "const": "bg.accent.hovered" },
         { "const": "bg.accent.light" },
@@ -84,31 +83,31 @@
         { "const": "bg.warning.light" },
         { "const": "bg.warning.subtle" },
         { "const": "current" },
+        { "const": "transparent" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's background color. Only accepts predefined color tokens starting with `bg.` (e.g., `bg.default`, `bg.accent`, `bg.error`), or the special values `current` and `transparent`."
     },
     "SprinkleProp_border": {
       "anyOf": [
-        { "const": "2" },
         { "const": "0" },
         { "const": "1" },
+        { "const": "2" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's `border-width` CSS property"
     },
     "SprinkleProp_borderB": {
       "anyOf": [
-        { "const": "2" },
         { "const": "0" },
         { "const": "1" },
+        { "const": "2" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's `border-bottom-width` CSS property"
     },
     "SprinkleProp_borderColor": {
       "anyOf": [
-        { "const": "transparent" },
         { "const": "border.accent" },
         { "const": "border.control" },
         { "const": "border.control.hovered" },
@@ -122,40 +121,41 @@
         { "const": "border.tertiary" },
         { "const": "border.warning" },
         { "const": "current" },
+        { "const": "transparent" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's border color. Only accepts predefined color tokens starting with `border.` (e.g., `border.default`, `border.accent`, `border.error`), or the special values `current` and `transparent`."
     },
     "SprinkleProp_borderL": {
       "anyOf": [
-        { "const": "2" },
         { "const": "0" },
         { "const": "1" },
+        { "const": "2" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's `border-left-width` CSS property"
     },
     "SprinkleProp_borderR": {
       "anyOf": [
-        { "const": "2" },
         { "const": "0" },
         { "const": "1" },
+        { "const": "2" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's `border-right-width` CSS property"
     },
     "SprinkleProp_borderT": {
       "anyOf": [
-        { "const": "2" },
         { "const": "0" },
         { "const": "1" },
+        { "const": "2" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's `border-top-width` CSS property"
     },
     "SprinkleProp_color": {
       "anyOf": [
-        { "const": "transparent" },
+        { "const": "current" },
         { "const": "fg.accent" },
         { "const": "fg.accent.hovered" },
         { "const": "fg.accent.strong" },
@@ -191,42 +191,42 @@
         { "const": "fg.warning.light" },
         { "const": "fg.warning.strong" },
         { "const": "fg.white" },
-        { "const": "current" },
+        { "const": "transparent" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's text color. Only accepts predefined color tokens starting with `fg.` (e.g., `fg.default`, `fg.accent`, `fg.error`), or the special values `current` and `transparent`."
     },
     "SprinkleProp_cursor": {
       "anyOf": [
-        { "const": "text" },
         { "const": "default" },
         { "const": "pointer" },
+        { "const": "text" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's `cursor` CSS property"
     },
     "SprinkleProp_display": {
       "anyOf": [
+        { "const": "block" },
         { "const": "flex" },
         { "const": "grid" },
-        { "const": "none" },
-        { "const": "block" },
         { "const": "inline" },
+        { "const": "inline-block" },
+        { "const": "inline-flex" },
+        { "const": "none" },
         { "const": "table" },
         { "const": "table-cell" },
         { "const": "table-row" },
-        { "const": "inline-block" },
-        { "const": "inline-flex" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's `display` CSS property"
     },
     "SprinkleProp_flex": {
       "anyOf": [
+        { "const": "1" },
+        { "const": "auto" },
         { "const": "initial" },
         { "const": "none" },
-        { "const": "auto" },
-        { "const": "1" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's `flex` CSS property. `1` grows to fill available\nspace; `auto` grows and shrinks to fit content; `initial` shrinks but\ndoes not grow; `none` neither grows nor shrinks (use this instead of\n`flex-shrink: 0`)."
@@ -260,7 +260,6 @@
     },
     "SprinkleProp_fontSize": {
       "anyOf": [
-        { "const": "inherit" },
         { "const": "xs" },
         { "const": "sm" },
         { "const": "md" },
@@ -269,39 +268,40 @@
         { "const": "2xl" },
         { "const": "3xl" },
         { "const": "4xl" },
+        { "const": "inherit" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's font size and line height (both properties are set together). Only accepts predefined fontSize tokens."
     },
     "SprinkleProp_fontWeight": {
       "anyOf": [
-        { "const": "inherit" },
-        { "const": "600" },
-        { "const": "900" },
         { "const": "400" },
         { "const": "500" },
+        { "const": "600" },
         { "const": "700" },
+        { "const": "900" },
+        { "const": "inherit" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's `font-weight` CSS property"
     },
     "SprinkleProp_gap": {
       "anyOf": [
+        { "const": "0" },
         { "const": "2" },
+        { "const": "4" },
         { "const": "6" },
         { "const": "8" },
+        { "const": "10" },
         { "const": "12" },
         { "const": "16" },
-        { "const": "10" },
         { "const": "20" },
         { "const": "24" },
         { "const": "32" },
         { "const": "40" },
         { "const": "48" },
-        { "const": "80" },
-        { "const": "0" },
-        { "const": "4" },
         { "const": "64" },
+        { "const": "80" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's `gap` CSS property"
@@ -315,8 +315,8 @@
     },
     "SprinkleProp_gridColumn": {
       "anyOf": [
-        { "const": "2" },
         { "const": "1" },
+        { "const": "2" },
         { "const": "3" },
         { "const": "4" },
         { "$ref": "#/definitions/ProteusExpression" }
@@ -325,8 +325,8 @@
     },
     "SprinkleProp_gridTemplateColumns": {
       "anyOf": [
-        { "const": "2" },
         { "const": "1" },
+        { "const": "2" },
         { "const": "3" },
         { "const": "4" },
         { "$ref": "#/definitions/ProteusExpression" }
@@ -335,34 +335,34 @@
     },
     "SprinkleProp_h": {
       "anyOf": [
-        { "const": "auto" },
+        { "const": "0" },
+        { "const": "1/4" },
+        { "const": "1/3" },
+        { "const": "1/2" },
+        { "const": "2/3" },
+        { "const": "3/4" },
+        { "const": "10" },
         { "const": "12" },
         { "const": "16" },
-        { "const": "10" },
         { "const": "20" },
         { "const": "24" },
         { "const": "32" },
         { "const": "40" },
-        { "const": "384" },
         { "const": "48" },
+        { "const": "56" },
+        { "const": "64" },
         { "const": "80" },
+        { "const": "224" },
+        { "const": "384" },
+        { "const": "2xs" },
         { "const": "xs" },
         { "const": "sm" },
         { "const": "md" },
         { "const": "lg" },
         { "const": "xl" },
-        { "const": "full" },
         { "const": "3xl" },
-        { "const": "2xs" },
-        { "const": "0" },
-        { "const": "64" },
-        { "const": "56" },
-        { "const": "224" },
-        { "const": "1/2" },
-        { "const": "1/3" },
-        { "const": "2/3" },
-        { "const": "1/4" },
-        { "const": "3/4" },
+        { "const": "full" },
+        { "const": "auto" },
         { "const": "fit" },
         { "const": "max" },
         { "const": "min" },
@@ -372,49 +372,49 @@
     },
     "SprinkleProp_justifyContent": {
       "anyOf": [
-        { "const": "space-around" },
-        { "const": "space-between" },
-        { "const": "space-evenly" },
-        { "const": "stretch" },
         { "const": "center" },
         { "const": "end" },
         { "const": "flex-end" },
         { "const": "flex-start" },
-        { "const": "start" },
         { "const": "normal" },
+        { "const": "space-around" },
+        { "const": "space-between" },
+        { "const": "space-evenly" },
+        { "const": "start" },
+        { "const": "stretch" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's `justify-content` CSS property"
     },
     "SprinkleProp_justifyItems": {
       "anyOf": [
-        { "const": "stretch" },
         { "const": "center" },
         { "const": "end" },
-        { "const": "start" },
         { "const": "normal" },
+        { "const": "start" },
+        { "const": "stretch" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's `justify-items` CSS property"
     },
     "SprinkleProp_m": {
       "anyOf": [
-        { "const": "auto" },
+        { "const": "0" },
         { "const": "2" },
+        { "const": "4" },
         { "const": "6" },
         { "const": "8" },
+        { "const": "10" },
         { "const": "12" },
         { "const": "16" },
-        { "const": "10" },
         { "const": "20" },
         { "const": "24" },
         { "const": "32" },
         { "const": "40" },
         { "const": "48" },
-        { "const": "80" },
-        { "const": "0" },
-        { "const": "4" },
         { "const": "64" },
+        { "const": "80" },
+        { "const": "auto" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's margin on all sides. Only accepts predefined spacing tokens."
@@ -443,148 +443,148 @@
     },
     "SprinkleProp_mb": {
       "anyOf": [
-        { "const": "auto" },
+        { "const": "0" },
         { "const": "2" },
+        { "const": "4" },
         { "const": "6" },
         { "const": "8" },
+        { "const": "10" },
         { "const": "12" },
         { "const": "16" },
-        { "const": "10" },
         { "const": "20" },
         { "const": "24" },
         { "const": "32" },
         { "const": "40" },
         { "const": "48" },
-        { "const": "80" },
-        { "const": "0" },
-        { "const": "4" },
         { "const": "64" },
+        { "const": "80" },
+        { "const": "auto" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's bottom margin. Only accepts predefined spacing tokens."
     },
     "SprinkleProp_minH": {
       "anyOf": [
-        { "const": "auto" },
         { "const": "0" },
+        { "const": "auto" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's minimum height. `0` lets a flex item shrink below its\ncontent, e.g. so a flex column wrapping a scrolling list stays within its\nparent and the list scrolls; `auto` restores the default."
     },
     "SprinkleProp_minW": {
       "anyOf": [
-        { "const": "auto" },
         { "const": "0" },
+        { "const": "auto" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's minimum width. `0` lets a flex item shrink below its\ncontent, e.g. so a `Text` with `truncate` inside it can truncate; `auto`\nrestores the default."
     },
     "SprinkleProp_ml": {
       "anyOf": [
-        { "const": "auto" },
+        { "const": "0" },
         { "const": "2" },
+        { "const": "4" },
         { "const": "6" },
         { "const": "8" },
+        { "const": "10" },
         { "const": "12" },
         { "const": "16" },
-        { "const": "10" },
         { "const": "20" },
         { "const": "24" },
         { "const": "32" },
         { "const": "40" },
         { "const": "48" },
-        { "const": "80" },
-        { "const": "0" },
-        { "const": "4" },
         { "const": "64" },
+        { "const": "80" },
+        { "const": "auto" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's left margin. Only accepts predefined spacing tokens."
     },
     "SprinkleProp_mr": {
       "anyOf": [
-        { "const": "auto" },
+        { "const": "0" },
         { "const": "2" },
+        { "const": "4" },
         { "const": "6" },
         { "const": "8" },
+        { "const": "10" },
         { "const": "12" },
         { "const": "16" },
-        { "const": "10" },
         { "const": "20" },
         { "const": "24" },
         { "const": "32" },
         { "const": "40" },
         { "const": "48" },
-        { "const": "80" },
-        { "const": "0" },
-        { "const": "4" },
         { "const": "64" },
+        { "const": "80" },
+        { "const": "auto" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's right margin. Only accepts predefined spacing tokens."
     },
     "SprinkleProp_mt": {
       "anyOf": [
-        { "const": "auto" },
+        { "const": "0" },
         { "const": "2" },
+        { "const": "4" },
         { "const": "6" },
         { "const": "8" },
+        { "const": "10" },
         { "const": "12" },
         { "const": "16" },
-        { "const": "10" },
         { "const": "20" },
         { "const": "24" },
         { "const": "32" },
         { "const": "40" },
         { "const": "48" },
-        { "const": "80" },
-        { "const": "0" },
-        { "const": "4" },
         { "const": "64" },
+        { "const": "80" },
+        { "const": "auto" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's top margin. Only accepts predefined spacing tokens."
     },
     "SprinkleProp_mx": {
       "anyOf": [
-        { "const": "auto" },
+        { "const": "0" },
         { "const": "2" },
+        { "const": "4" },
         { "const": "6" },
         { "const": "8" },
+        { "const": "10" },
         { "const": "12" },
         { "const": "16" },
-        { "const": "10" },
         { "const": "20" },
         { "const": "24" },
         { "const": "32" },
         { "const": "40" },
         { "const": "48" },
-        { "const": "80" },
-        { "const": "0" },
-        { "const": "4" },
         { "const": "64" },
+        { "const": "80" },
+        { "const": "auto" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's left and right margin. Only accepts predefined spacing tokens."
     },
     "SprinkleProp_my": {
       "anyOf": [
-        { "const": "auto" },
+        { "const": "0" },
         { "const": "2" },
+        { "const": "4" },
         { "const": "6" },
         { "const": "8" },
+        { "const": "10" },
         { "const": "12" },
         { "const": "16" },
-        { "const": "10" },
         { "const": "20" },
         { "const": "24" },
         { "const": "32" },
         { "const": "40" },
         { "const": "48" },
-        { "const": "80" },
-        { "const": "0" },
-        { "const": "4" },
         { "const": "64" },
+        { "const": "80" },
+        { "const": "auto" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's top and bottom margin. Only accepts predefined spacing tokens."
@@ -592,9 +592,9 @@
     "SprinkleProp_objectFit": {
       "anyOf": [
         { "const": "contain" },
+        { "const": "cover" },
         { "const": "fill" },
         { "const": "none" },
-        { "const": "cover" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's `object-fit` CSS property"
@@ -628,63 +628,63 @@
     },
     "SprinkleProp_p": {
       "anyOf": [
+        { "const": "0" },
         { "const": "2" },
+        { "const": "4" },
         { "const": "6" },
         { "const": "8" },
+        { "const": "10" },
         { "const": "12" },
         { "const": "16" },
-        { "const": "10" },
         { "const": "20" },
         { "const": "24" },
         { "const": "32" },
         { "const": "40" },
         { "const": "48" },
-        { "const": "80" },
-        { "const": "0" },
-        { "const": "4" },
         { "const": "64" },
+        { "const": "80" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's padding on all sides. Only accepts predefined spacing tokens."
     },
     "SprinkleProp_pb": {
       "anyOf": [
+        { "const": "0" },
         { "const": "2" },
+        { "const": "4" },
         { "const": "6" },
         { "const": "8" },
+        { "const": "10" },
         { "const": "12" },
         { "const": "16" },
-        { "const": "10" },
         { "const": "20" },
         { "const": "24" },
         { "const": "32" },
         { "const": "40" },
         { "const": "48" },
-        { "const": "80" },
-        { "const": "0" },
-        { "const": "4" },
         { "const": "64" },
+        { "const": "80" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's bottom padding. Only accepts predefined spacing tokens."
     },
     "SprinkleProp_pl": {
       "anyOf": [
+        { "const": "0" },
         { "const": "2" },
+        { "const": "4" },
         { "const": "6" },
         { "const": "8" },
+        { "const": "10" },
         { "const": "12" },
         { "const": "16" },
-        { "const": "10" },
         { "const": "20" },
         { "const": "24" },
         { "const": "32" },
         { "const": "40" },
         { "const": "48" },
-        { "const": "80" },
-        { "const": "0" },
-        { "const": "4" },
         { "const": "64" },
+        { "const": "80" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's left padding. Only accepts predefined spacing tokens."
@@ -698,151 +698,151 @@
     },
     "SprinkleProp_pointerEvents": {
       "anyOf": [
-        { "const": "none" },
         { "const": "auto" },
+        { "const": "none" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's `pointer-events` CSS property"
     },
     "SprinkleProp_pr": {
       "anyOf": [
+        { "const": "0" },
         { "const": "2" },
+        { "const": "4" },
         { "const": "6" },
         { "const": "8" },
+        { "const": "10" },
         { "const": "12" },
         { "const": "16" },
-        { "const": "10" },
         { "const": "20" },
         { "const": "24" },
         { "const": "32" },
         { "const": "40" },
         { "const": "48" },
-        { "const": "80" },
-        { "const": "0" },
-        { "const": "4" },
         { "const": "64" },
+        { "const": "80" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's right padding. Only accepts predefined spacing tokens."
     },
     "SprinkleProp_pt": {
       "anyOf": [
+        { "const": "0" },
         { "const": "2" },
+        { "const": "4" },
         { "const": "6" },
         { "const": "8" },
+        { "const": "10" },
         { "const": "12" },
         { "const": "16" },
-        { "const": "10" },
         { "const": "20" },
         { "const": "24" },
         { "const": "32" },
         { "const": "40" },
         { "const": "48" },
-        { "const": "80" },
-        { "const": "0" },
-        { "const": "4" },
         { "const": "64" },
+        { "const": "80" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's top padding. Only accepts predefined spacing tokens."
     },
     "SprinkleProp_px": {
       "anyOf": [
+        { "const": "0" },
         { "const": "2" },
+        { "const": "4" },
         { "const": "6" },
         { "const": "8" },
+        { "const": "10" },
         { "const": "12" },
         { "const": "16" },
-        { "const": "10" },
         { "const": "20" },
         { "const": "24" },
         { "const": "32" },
         { "const": "40" },
         { "const": "48" },
-        { "const": "80" },
-        { "const": "0" },
-        { "const": "4" },
         { "const": "64" },
+        { "const": "80" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's left and right padding. Only accepts predefined spacing tokens."
     },
     "SprinkleProp_py": {
       "anyOf": [
+        { "const": "0" },
         { "const": "2" },
+        { "const": "4" },
         { "const": "6" },
         { "const": "8" },
+        { "const": "10" },
         { "const": "12" },
         { "const": "16" },
-        { "const": "10" },
         { "const": "20" },
         { "const": "24" },
         { "const": "32" },
         { "const": "40" },
         { "const": "48" },
-        { "const": "80" },
-        { "const": "0" },
-        { "const": "4" },
         { "const": "64" },
+        { "const": "80" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's top and bottom padding. Only accepts predefined spacing tokens."
     },
     "SprinkleProp_rounded": {
       "anyOf": [
-        { "const": "inherit" },
-        { "const": "none" },
         { "const": "xs" },
         { "const": "sm" },
         { "const": "md" },
         { "const": "lg" },
         { "const": "xl" },
         { "const": "full" },
+        { "const": "inherit" },
+        { "const": "none" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's border radius. Only accepts predefined borderRadius tokens."
     },
     "SprinkleProp_shadow": {
       "anyOf": [
-        { "const": "none" },
         { "const": "sm" },
         { "const": "md" },
         { "const": "lg" },
         { "const": "xl" },
+        { "const": "none" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's box shadow. Only accepts predefined boxShadow tokens."
     },
     "SprinkleProp_size": {
       "anyOf": [
-        { "const": "auto" },
+        { "const": "0" },
+        { "const": "1/4" },
+        { "const": "1/3" },
+        { "const": "1/2" },
+        { "const": "2/3" },
+        { "const": "3/4" },
+        { "const": "10" },
         { "const": "12" },
         { "const": "16" },
-        { "const": "10" },
         { "const": "20" },
         { "const": "24" },
         { "const": "32" },
         { "const": "40" },
-        { "const": "384" },
         { "const": "48" },
+        { "const": "56" },
+        { "const": "64" },
         { "const": "80" },
+        { "const": "224" },
+        { "const": "384" },
+        { "const": "2xs" },
         { "const": "xs" },
         { "const": "sm" },
         { "const": "md" },
         { "const": "lg" },
         { "const": "xl" },
-        { "const": "full" },
         { "const": "3xl" },
-        { "const": "2xs" },
-        { "const": "0" },
-        { "const": "64" },
-        { "const": "56" },
-        { "const": "224" },
-        { "const": "1/2" },
-        { "const": "1/3" },
-        { "const": "2/3" },
-        { "const": "1/4" },
-        { "const": "3/4" },
+        { "const": "full" },
+        { "const": "auto" },
         { "const": "fit" },
         { "const": "max" },
         { "const": "min" },
@@ -854,16 +854,16 @@
       "anyOf": [
         { "const": "center" },
         { "const": "end" },
-        { "const": "start" },
         { "const": "justify" },
+        { "const": "start" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's `text-align` CSS property"
     },
     "SprinkleProp_textTransform": {
       "anyOf": [
-        { "const": "none" },
         { "const": "capitalize" },
+        { "const": "none" },
         { "const": "uppercase" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
@@ -871,45 +871,45 @@
     },
     "SprinkleProp_transition": {
       "anyOf": [
+        { "const": "all" },
+        { "const": "colors" },
+        { "const": "none" },
         { "const": "opacity" },
         { "const": "transform" },
-        { "const": "all" },
-        { "const": "none" },
-        { "const": "colors" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Control which CSS properties should transition. Each value is a preset:\n`colors` transitions color-related properties (background, border,\ncolor, fill, stroke, text-decoration); `opacity` and `transform`\ntransition just that property; `all` transitions everything; `none`\ndisables transitions."
     },
     "SprinkleProp_w": {
       "anyOf": [
-        { "const": "auto" },
+        { "const": "0" },
+        { "const": "1/4" },
+        { "const": "1/3" },
+        { "const": "1/2" },
+        { "const": "2/3" },
+        { "const": "3/4" },
+        { "const": "10" },
         { "const": "12" },
         { "const": "16" },
-        { "const": "10" },
         { "const": "20" },
         { "const": "24" },
         { "const": "32" },
         { "const": "40" },
-        { "const": "384" },
         { "const": "48" },
+        { "const": "56" },
+        { "const": "64" },
         { "const": "80" },
+        { "const": "224" },
+        { "const": "384" },
+        { "const": "2xs" },
         { "const": "xs" },
         { "const": "sm" },
         { "const": "md" },
         { "const": "lg" },
         { "const": "xl" },
-        { "const": "full" },
         { "const": "3xl" },
-        { "const": "2xs" },
-        { "const": "0" },
-        { "const": "64" },
-        { "const": "56" },
-        { "const": "224" },
-        { "const": "1/2" },
-        { "const": "1/3" },
-        { "const": "2/3" },
-        { "const": "1/4" },
-        { "const": "3/4" },
+        { "const": "full" },
+        { "const": "auto" },
         { "const": "fit" },
         { "const": "max" },
         { "const": "min" },
@@ -926,14 +926,14 @@
     },
     "SprinkleProp_z": {
       "anyOf": [
-        { "const": "auto" },
-        { "const": "tooltip" },
+        { "const": "0" },
         { "const": "10" },
         { "const": "20" },
+        { "const": "30" },
+        { "const": "auto" },
         { "const": "popover" },
         { "const": "toast" },
-        { "const": "0" },
-        { "const": "30" },
+        { "const": "tooltip" },
         { "$ref": "#/definitions/ProteusExpression" }
       ],
       "description": "Set the element's stacking order. Only accepts predefined zIndex tokens (e.g., popover, toast, tooltip) or numeric values (0, 10, 20, 30, auto)."
@@ -1757,14 +1757,14 @@
         "animation": { "$ref": "#/definitions/SprinkleProp_animation" },
         "appearance": {
           "anyOf": [
-            { "const": "default" },
             { "const": "danger" },
-            { "const": "primary" },
-            { "const": "subtle" },
             { "const": "danger-outline" },
+            { "const": "default" },
             { "const": "default-opal" },
             { "const": "inverse" },
+            { "const": "primary" },
             { "const": "primary-opal" },
+            { "const": "subtle" },
             { "$ref": "#/definitions/ProteusExpression" }
           ],
           "description": "Control the appearance by selecting between the different button types."
@@ -1906,12 +1906,12 @@
         "h": { "$ref": "#/definitions/SprinkleProp_h" },
         "intent": {
           "anyOf": [
-            { "const": "information" },
-            { "const": "success" },
-            { "const": "warning" },
             { "const": "danger" },
+            { "const": "information" },
             { "const": "neutral" },
             { "const": "opal" },
+            { "const": "success" },
+            { "const": "warning" },
             { "$ref": "#/definitions/ProteusExpression" }
           ],
           "description": "Control the appearance by selecting between the different alert types."
@@ -1977,8 +1977,8 @@
         "color": { "$ref": "#/definitions/SprinkleProp_color" },
         "colorScheme": {
           "anyOf": [
-            { "const": "purple" },
             { "const": "neutral" },
+            { "const": "purple" },
             { "$ref": "#/definitions/ProteusExpression" }
           ],
           "description": "Control the avatar fallback background and text colors.\n@deprecated since 3.0.0 - avatars use the neutral color scheme."
@@ -2046,13 +2046,13 @@
         "shadow": { "$ref": "#/definitions/SprinkleProp_shadow" },
         "size": {
           "anyOf": [
+            { "const": "2xs" },
             { "const": "xs" },
             { "const": "sm" },
             { "const": "md" },
             { "const": "lg" },
             { "const": "xl" },
             { "const": "3xl" },
-            { "const": "2xs" },
             { "$ref": "#/definitions/ProteusExpression" }
           ],
           "description": "Control the size of the avatar."
@@ -2139,13 +2139,13 @@
         "shadow": { "$ref": "#/definitions/SprinkleProp_shadow" },
         "size": {
           "anyOf": [
+            { "const": "2xs" },
             { "const": "xs" },
             { "const": "sm" },
             { "const": "md" },
             { "const": "lg" },
             { "const": "xl" },
             { "const": "3xl" },
-            { "const": "2xs" },
             { "$ref": "#/definitions/ProteusExpression" }
           ],
           "description": "Control the size of the avatars."
@@ -2198,12 +2198,12 @@
         "h": { "$ref": "#/definitions/SprinkleProp_h" },
         "intent": {
           "anyOf": [
-            { "const": "information" },
-            { "const": "success" },
-            { "const": "warning" },
             { "const": "danger" },
+            { "const": "information" },
             { "const": "neutral" },
             { "const": "primary" },
+            { "const": "success" },
+            { "const": "warning" },
             { "$ref": "#/definitions/ProteusExpression" }
           ],
           "description": "Control the appearance by selecting between the different badge types."
@@ -2282,14 +2282,14 @@
         "animation": { "$ref": "#/definitions/SprinkleProp_animation" },
         "appearance": {
           "anyOf": [
-            { "const": "default" },
             { "const": "danger" },
-            { "const": "primary" },
-            { "const": "subtle" },
             { "const": "danger-outline" },
+            { "const": "default" },
             { "const": "default-opal" },
             { "const": "inverse" },
+            { "const": "primary" },
             { "const": "primary-opal" },
+            { "const": "subtle" },
             { "$ref": "#/definitions/ProteusExpression" }
           ],
           "description": "Control the appearance by selecting between the different button types."
@@ -2533,8 +2533,8 @@
         "justifyItems": { "$ref": "#/definitions/SprinkleProp_justifyItems" },
         "lineClamp": {
           "anyOf": [
-            { "const": "2" },
             { "const": "1" },
+            { "const": "2" },
             { "const": "3" },
             { "const": "4" },
             { "$ref": "#/definitions/ProteusExpression" }
@@ -3556,11 +3556,11 @@
         "$type": { "const": "Group" },
         "alignItems": {
           "anyOf": [
-            { "const": "stretch" },
             { "const": "center" },
             { "const": "end" },
-            { "const": "start" },
             { "const": "normal" },
+            { "const": "start" },
+            { "const": "stretch" },
             { "$ref": "#/definitions/ProteusExpression" }
           ],
           "description": "Set the element's `align-items` CSS property. Defaults to `center` when\n`flexDirection='row'`, and `stretch` when `flexDirection='column'`."
@@ -3686,8 +3686,8 @@
         "justifyItems": { "$ref": "#/definitions/SprinkleProp_justifyItems" },
         "level": {
           "anyOf": [
-            { "const": "2" },
             { "const": "1" },
+            { "const": "2" },
             { "const": "3" },
             { "const": "4" },
             { "$ref": "#/definitions/ProteusExpression" }
@@ -3973,8 +3973,8 @@
         "animation": { "$ref": "#/definitions/SprinkleProp_animation" },
         "appearance": {
           "anyOf": [
-            { "const": "number" },
             { "const": "default" },
+            { "const": "number" },
             { "$ref": "#/definitions/ProteusExpression" }
           ],
           "description": "Control the appearance of the input."
@@ -4014,14 +4014,14 @@
         "h": { "$ref": "#/definitions/SprinkleProp_h" },
         "inputMode": {
           "anyOf": [
+            { "const": "decimal" },
+            { "const": "email" },
             { "const": "none" },
-            { "const": "text" },
+            { "const": "numeric" },
             { "const": "search" },
             { "const": "tel" },
+            { "const": "text" },
             { "const": "url" },
-            { "const": "email" },
-            { "const": "numeric" },
-            { "const": "decimal" },
             { "$ref": "#/definitions/ProteusExpression" }
           ],
           "description": "The kind of virtual keyboard to show on touch devices."
@@ -4089,28 +4089,28 @@
         "transition": { "$ref": "#/definitions/SprinkleProp_transition" },
         "type": {
           "anyOf": [
-            { "const": "number" },
-            { "const": "color" },
             { "const": "button" },
             { "const": "checkbox" },
-            { "const": "radio" },
-            { "const": "hidden" },
-            { "const": "text" },
-            { "const": "reset" },
-            { "const": "range" },
-            { "const": "search" },
-            { "const": "time" },
-            { "const": "image" },
-            { "const": "tel" },
-            { "const": "url" },
-            { "const": "email" },
+            { "const": "color" },
             { "const": "date" },
-            { "const": "submit" },
-            { "const": "month" },
             { "const": "datetime-local" },
-            { "const": "week" },
+            { "const": "email" },
             { "const": "file" },
+            { "const": "hidden" },
+            { "const": "image" },
+            { "const": "month" },
+            { "const": "number" },
             { "const": "password" },
+            { "const": "radio" },
+            { "const": "range" },
+            { "const": "reset" },
+            { "const": "search" },
+            { "const": "submit" },
+            { "const": "tel" },
+            { "const": "text" },
+            { "const": "time" },
+            { "const": "url" },
+            { "const": "week" },
             { "type": "string" },
             { "$ref": "#/definitions/ProteusExpression" }
           ],
@@ -5089,8 +5089,8 @@
         "justifyItems": { "$ref": "#/definitions/SprinkleProp_justifyItems" },
         "lineClamp": {
           "anyOf": [
-            { "const": "2" },
             { "const": "1" },
+            { "const": "2" },
             { "const": "3" },
             { "const": "4" },
             { "$ref": "#/definitions/ProteusExpression" }
@@ -5242,8 +5242,8 @@
         },
         "resize": {
           "anyOf": [
-            { "const": "none" },
             { "const": "auto" },
+            { "const": "none" },
             { "const": "vertical" },
             { "$ref": "#/definitions/ProteusExpression" }
           ],

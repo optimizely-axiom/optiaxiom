@@ -558,10 +558,63 @@ function toField({ defaultValue, description, required, type }, expansions) {
     ...(defaultValue && { defaultValue }),
     ...(description && { description }),
     ...(required && { required }),
-    type: type.raw
-      ? { ...type, raw: expandTypeReferences(type.raw, expansions) }
-      : type,
+    type: {
+      ...type,
+      ...(type.raw && { raw: expandTypeReferences(type.raw, expansions) }),
+      ...(type.value && { value: sortUnionValues(type.value) }),
+    },
   };
+}
+
+const sizes = [
+  "3xs",
+  "2xs",
+  "xs",
+  "sm",
+  "md",
+  "lg",
+  "xl",
+  "2xl",
+  "3xl",
+  "4xl",
+  "5xl",
+  "full",
+];
+
+/**
+ * TypeScript 7 prints union members in string order (`"lg" | "md" | "sm"`).
+ * Docs list literals as a scale: numbers by value, then sizes from small to
+ * large, then other words alphabetically. Members that are not literals keep
+ * their place after them: `Scale` drops the last two of a responsive prop.
+ *
+ * @param {Array<{ value: string }>} values
+ */
+function sortUnionValues(values) {
+  /** @param {string} value */
+  const rank = (value) => {
+    const literal = value.replace(/^"(.*)"$/, "$1");
+    const [numerator, denominator = "1"] = literal.split("/");
+    const number = Number(numerator) / Number(denominator);
+    if (literal !== "" && !Number.isNaN(number)) {
+      return [0, number];
+    }
+    const size = sizes.indexOf(literal);
+    return size === -1 ? [2, literal] : [1, size];
+  };
+  const isLiteral = (/** @type {{ value: string }} */ { value }) =>
+    /^"/.test(value) || !Number.isNaN(Number(value));
+  return [
+    ...values.filter(isLiteral).sort((a, b) => {
+      const [groupA, keyA] = rank(a.value);
+      const [groupB, keyB] = rank(b.value);
+      return groupA !== groupB
+        ? Number(groupA) - Number(groupB)
+        : typeof keyA === "number"
+          ? keyA - Number(keyB)
+          : String(keyA).localeCompare(String(keyB));
+    }),
+    ...values.filter((member) => !isLiteral(member)),
+  ];
 }
 
 // Generate and write to file
