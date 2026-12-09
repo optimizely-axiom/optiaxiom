@@ -1,10 +1,10 @@
+import { parse } from "@optiaxiom/shared";
 import fg from "fast-glob";
 import fs from "fs";
 import { fromMarkdown } from "mdast-util-from-markdown";
 import { mdxFromMarkdown } from "mdast-util-mdx";
 import { mdxjs } from "micromark-extension-mdxjs";
 import createNextra from "nextra";
-import docgen from "react-docgen-typescript";
 import { visit } from "unist-util-visit";
 
 import { nextraOptions } from "./nextra.config.mjs";
@@ -93,14 +93,15 @@ ${demoEntries}
 }
 
 function writeDemoProps() {
-  const parser = docgen.withCustomConfig("./tsconfig.json", {
-    savePropValueAsString: true,
-    shouldExtractValuesFromUnion: true,
-    shouldRemoveUndefinedFromOptional: true,
-  });
   fs.writeFileSync(
     "./data/demos.json",
-    JSON.stringify(parser.parse(fg.globSync("./demos/**/App.tsx"))),
+    JSON.stringify(
+      parse(
+        fg.globSync("./demos/**/App.tsx"),
+        { tsconfig: "./tsconfig.json" },
+        { shouldRemoveUndefinedFromOptional: true },
+      ),
+    ),
   );
 }
 

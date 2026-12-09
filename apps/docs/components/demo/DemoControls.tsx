@@ -1,5 +1,5 @@
+import type { PropItem, Props } from "@optiaxiom/shared";
 import type { ComponentPropsWithRef, Dispatch, SetStateAction } from "react";
-import type { PropItem, Props } from "react-docgen-typescript";
 
 import {
   Field,

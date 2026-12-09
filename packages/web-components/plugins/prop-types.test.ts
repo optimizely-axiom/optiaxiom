@@ -1,19 +1,17 @@
+import { parse } from "@optiaxiom/shared";
 import { fileURLToPath } from "node:url";
-import docgen from "react-docgen-typescript";
-import ts from "typescript";
 import { expect, it } from "vitest";
 
 import { compilerOptions, getPropTypes, parserOptions } from "./prop-types.mjs";
 
 it("generates prop types for optional props", () => {
-  const [doc] = docgen
-    .withCompilerOptions(compilerOptions, parserOptions)
-    .parse([fileURLToPath(new URL("fixtures/Fixture.d.ts", import.meta.url))]);
+  const [doc] = parse(
+    [fileURLToPath(new URL("fixtures/Fixture.d.ts", import.meta.url))],
+    { compilerOptions },
+    parserOptions,
+  );
 
-  expect(
-    getPropTypes(doc),
-    `react-docgen-typescript on TypeScript ${ts.version}`,
-  ).toEqual({
+  expect(getPropTypes(doc)).toEqual({
     columns: "number",
     disabled: "boolean",
     gap: "object",

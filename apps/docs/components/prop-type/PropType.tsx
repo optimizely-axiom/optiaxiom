@@ -1,4 +1,4 @@
-import type { PropItem, PropItemType } from "react-docgen-typescript";
+import type { PropItem, PropItemType } from "@optiaxiom/shared";
 
 import { Box, Text, Tooltip } from "@optiaxiom/react";
 import Link from "next/link";

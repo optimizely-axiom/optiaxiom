@@ -6,7 +6,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 /**
- * @typedef {import('react-docgen-typescript').PropItem} PropItem
+ * @typedef {import('./docgen.mjs').PropItem} PropItem
  */
 
 /**

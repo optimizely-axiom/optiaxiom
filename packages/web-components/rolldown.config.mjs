@@ -1,3 +1,4 @@
+import { parse } from "@optiaxiom/shared";
 import { createFilter } from "@rollup/pluginutils";
 import fg from "fast-glob";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -5,7 +6,6 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import postcss from "postcss";
 import postcssrc from "postcss-load-config";
-import docgen from "react-docgen-typescript";
 import { defineConfig } from "rolldown";
 import { dts } from "rolldown-plugin-dts";
 
@@ -31,32 +31,34 @@ const input = Object.fromEntries(
   ]),
 );
 
-/** @param {import("react-docgen-typescript").PropItem} prop */
+/** @param {import("@optiaxiom/shared").PropItem} prop */
 const typeDeclarationPropFilter = (prop) =>
   prop.parent
     ? prop.parent.fileName.includes("@types/react")
       ? prop.name === "ref"
       : true
     : true;
-/** @param {import("react-docgen-typescript").PropItem} prop */
+/** @param {import("@optiaxiom/shared").PropItem} prop */
 const webComponentPropFilter = (prop) =>
   !(prop.name === "children" && prop.description.length === 0) &&
   parserOptions.propFilter(prop);
 
 /**
- * Extracting react's declarations takes about 10s, so both plugins share one
- * parse that keeps every prop either needs, and each narrows it with its own
- * filter.
+ * Extracting react's declarations is the slowest step of the build, so both
+ * plugins share one parse that keeps every prop either needs, and each
+ * narrows it with its own filter.
  */
-const reactDocs = docgen
-  .withCompilerOptions(compilerOptions, {
+const reactDocs = parse(
+  fg.globSync("../react/dist/**/*.d.ts"),
+  { compilerOptions },
+  {
     ...parserOptions,
     propFilter: (prop) =>
       typeDeclarationPropFilter(prop) || parserOptions.propFilter(prop),
     skipChildrenPropWithoutDoc: false,
-  })
-  .parse(fg.globSync("../react/dist/**/*.d.ts"));
-/** @param {(prop: import("react-docgen-typescript").PropItem) => boolean} filter */
+  },
+);
+/** @param {(prop: import("@optiaxiom/shared").PropItem) => boolean} filter */
 const filterReactDocs = (filter) =>
   reactDocs.map((doc) => ({
     ...doc,
