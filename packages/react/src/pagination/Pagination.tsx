@@ -29,9 +29,10 @@ export type PaginationProps = BoxProps<
      */
     disabled?: boolean;
     /**
-     * Handler that is called when the active page is changed.
+     * Handler that is called with the new page number, counted from 1, when
+     * the active page is changed.
      */
-    onPageChange?: (offset: number) => void;
+    onPageChange?: (page: number) => void;
     /**
      * The active page in controlled mode.
      */

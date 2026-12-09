@@ -80926,8 +80926,8 @@
           "enum": ["contain", "cover", "fill", "none"]
         },
         "onPageChange": {
-          "description": "Handler that is called when the active page is changed.",
-          "tsType": "((offset: number) => void)"
+          "description": "Handler that is called with the new page number, counted from 1, when\nthe active page is changed.",
+          "tsType": "((page: number) => void)"
         },
         "overflow": {
           "description": "Set the element's `overflow` CSS property\n\nInside nested flex columns, every flex item between the scroll container\nand the fixed-height ancestor also needs `minH=\"0\"`, or it grows to fit\nthe content and nothing scrolls.",
