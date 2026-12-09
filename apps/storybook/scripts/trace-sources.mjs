@@ -45,6 +45,23 @@ for (const { name } of [...stats.modules]) {
   }
 }
 
+// @optiaxiom/icons builds each icon from an SVG into a virtual module with no
+// map, named after the SVG's absolute path. The module reads the filled SVG
+// too. CI checks that the committed SVGs match icons.json and custom/.
+for (const { name } of [...stats.modules]) {
+  const [, svg] = /\/_material-symbol_(\/.+\.svg)\.js$/.exec(name) ?? [];
+  if (!svg) {
+    continue;
+  }
+
+  for (const path of new Set([
+    svg,
+    svg.replace(/(-fill)?\.svg$/, "-fill.svg"),
+  ])) {
+    addDependency(path, name);
+  }
+}
+
 // vanilla-extract evaluates each .css.ts file at build time, so the modules it
 // imports leave no trace in dist. esbuild lists them, as it does for
 // vanilla-extract itself.
