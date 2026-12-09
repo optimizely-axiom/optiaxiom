@@ -1,4 +1,4 @@
-import type { PropItem } from "react-docgen-typescript";
+import type { PropItem } from "./docgen.mjs";
 
 export type ComponentDoc = {
   description?: string;

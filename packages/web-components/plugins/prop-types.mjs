@@ -1,16 +1,16 @@
 /**
  * `strictNullChecks` adds `undefined` to every optional prop's type, which
- * `getPropType` can't map, so those props drop out. TypeScript 6 turns it on
+ * `getPropType` can't map, so those props drop out. TypeScript turns it on
  * by default.
  *
- * @type {import('typescript').CompilerOptions}
+ * @type {Record<string, unknown>}
  */
 export const compilerOptions = {
   esModuleInterop: true,
   strictNullChecks: false,
 };
 
-/** @type {import('react-docgen-typescript').ParserOptions} */
+/** @type {import('@optiaxiom/shared').ParserOptions} */
 export const parserOptions = {
   propFilter: (prop) =>
     prop.parent
@@ -18,8 +18,6 @@ export const parserOptions = {
         ? ["defaultChecked", "defaultValue"].includes(prop.name)
         : true
       : true,
-  savePropValueAsString: true,
-  shouldExtractValuesFromUnion: true,
 };
 
 /**
@@ -39,7 +37,7 @@ const formStateProps = {
 };
 
 /**
- * @param {import('react-docgen-typescript').ComponentDoc | undefined} doc
+ * @param {import('@optiaxiom/shared').ComponentDoc | undefined} doc
  * @returns {Record<string, "boolean" | "function" | "number" | "object" | "string">}
  */
 export const getPropTypes = (doc) =>
@@ -54,7 +52,7 @@ export const getPropTypes = (doc) =>
   );
 
 /**
- * @param {import('react-docgen-typescript').PropItemType} type
+ * @param {import('@optiaxiom/shared').PropItemType} type
  */
 const getPropType = (type) => {
   if (type.name === "number") {

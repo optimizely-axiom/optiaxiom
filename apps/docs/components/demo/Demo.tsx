@@ -1,5 +1,5 @@
+import type { Props } from "@optiaxiom/shared";
 import type { ReactNode } from "react";
-import type { Props } from "react-docgen-typescript";
 
 import { Box } from "@optiaxiom/react";
 import { promises as fs } from "fs";

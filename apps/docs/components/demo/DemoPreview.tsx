@@ -2,7 +2,7 @@
 
 /// <reference types="react/canary" />
 
-import type { Props } from "react-docgen-typescript";
+import type { Props } from "@optiaxiom/shared";
 
 import { Box, Group, Separator } from "@optiaxiom/react";
 import {

@@ -378,9 +378,6 @@ importers:
       react:
         specifier: ^18.3.1
         version: 18.3.1
-      react-docgen-typescript:
-        specifier: 2.2.2
-        version: 2.2.2(patch_hash=9f29f13ed1200787937c00d09629181fa03ff282ed42effecdf82ed5472f5d68)(@typescript/typescript6@6.0.2)
       react-dom:
         specifier: ^18.3.1
         version: 18.3.1(react@18.3.1)
@@ -914,6 +911,9 @@ importers:
       '@optiaxiom/react':
         specifier: workspace:^
         version: link:../react
+      '@optiaxiom/shared':
+        specifier: workspace:^
+        version: link:../shared
       '@radix-ui/react-context':
         specifier: 1.1.4
         version: 1.1.4(@types/react@18.3.32)(react@18.3.1)
@@ -947,9 +947,6 @@ importers:
       preact:
         specifier: ^10.29.8
         version: 10.29.8
-      react-docgen-typescript:
-        specifier: 2.2.2
-        version: 2.2.2(patch_hash=9f29f13ed1200787937c00d09629181fa03ff282ed42effecdf82ed5472f5d68)(@typescript/typescript6@6.0.2)
 
 packages:
 

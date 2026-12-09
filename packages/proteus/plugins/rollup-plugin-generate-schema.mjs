@@ -1772,7 +1772,7 @@ function getPropTypeOverrides(additionalProperties = false) {
 
 /**
  * Convert TypeScript type info to JSON Schema type definition
- * @param {Prop} prop - The prop from react-docgen-typescript
+ * @param {Prop} prop - The prop from the docgen parser
  * @returns {JSONSchema7Definition} JSON Schema property definition
  */
 function parsePropTypeToJsonSchema({ description, name, type }) {

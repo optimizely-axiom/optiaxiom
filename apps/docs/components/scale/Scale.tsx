@@ -1,8 +1,7 @@
 import type { ComponentPropsWithoutRef } from "react";
-import type { PropItem } from "react-docgen-typescript";
 
 import { type BoxProps, sprinkles, Text } from "@optiaxiom/react";
-import { getDocs } from "@optiaxiom/shared";
+import { getDocs, type PropItem } from "@optiaxiom/shared";
 
 import { Table, Td, Th, Thead, Tr } from "../table";
 import { ScaleValue } from "./ScaleValue";
