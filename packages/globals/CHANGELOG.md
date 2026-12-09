@@ -1,5 +1,11 @@
 # @optiaxiom/globals
 
+## 3.1.2
+
+### Patch Changes
+
+- da1f971: updated dependencies to their latest compatible versions
+
 ## 3.1.1
 
 ### Patch Changes
