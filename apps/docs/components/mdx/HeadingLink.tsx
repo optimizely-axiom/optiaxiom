@@ -34,7 +34,7 @@ export function HeadingLink({
             alignItems="center"
             className={styles.anchor}
             data-pagefind-ignore
-            display={["none", "flex"]}
+            display={["none", "inline-flex"]}
             flexDirection="row"
           >
             <wbr />
