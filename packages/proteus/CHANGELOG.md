@@ -1,5 +1,23 @@
 # @optiaxiom/proteus
 
+## 3.13.0
+
+### Minor Changes
+
+- 2c14a85: Added `closeModal` action and `onCloseModal` handler for modal documents.
+
+### Patch Changes
+
+- 7c13a2c: updated dependencies to their latest compatible versions
+- da1f971: updated dependencies to their latest compatible versions
+- Updated dependencies [246fc29]
+- Updated dependencies [944aba9]
+- Updated dependencies [c2ae779]
+- Updated dependencies [c5380b9]
+- Updated dependencies [707c241]
+- Updated dependencies [7c13a2c]
+  - @optiaxiom/react@3.8.0
+
 ## 3.12.3
 
 ### Patch Changes

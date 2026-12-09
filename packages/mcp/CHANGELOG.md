@@ -1,5 +1,11 @@
 # @optiaxiom/mcp
 
+## 3.6.3
+
+### Patch Changes
+
+- 246fc29: added `presence` prop to `Avatar` for a status dot
+
 ## 3.6.2
 
 ### Patch Changes
