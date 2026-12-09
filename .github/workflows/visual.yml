@@ -35,10 +35,16 @@ jobs:
           exitZeroOnChanges: true
           # Build inputs that no dist source map names, so
           # scripts/trace-sources.mjs cannot trace them. A change to any of
-          # them snapshots every story.
+          # them snapshots every story. Only the packages Storybook bundles;
+          # the proteus schema generator is left out because its output, the
+          # committed src/schema/*.json, is traced.
           externals: |
-            packages/*/rolldown.config.mjs
-            packages/*/plugins/**
+            packages/globals/rolldown.config.mjs
+            packages/icons/rolldown.config.mjs
+            packages/proteus/rolldown.config.mjs
+            packages/react/rolldown.config.mjs
+            packages/proteus/plugins/rollup-plugin-openai-shim.mjs
+            packages/proteus/plugins/rollup-plugin-ses-script.mjs
             packages/icons/custom/**
             packages/icons/icons.json
             packages/icons/scripts/**
