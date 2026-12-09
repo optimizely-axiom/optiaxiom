@@ -26,9 +26,9 @@
     "@types/node": "^26.6.11",
     "@types/yargs": "^17.0.35",
     "@typescript-eslint/utils": "^8.75.0",
+    "@typescript/native": "npm:typescript@^7.1.1-rc",
     "fast-glob": "^3.3.3",
     "globals": "^17.15.0",
-    "react-docgen-typescript": "2.2.2",
     "typescript-eslint": "^8.75.0"
   }
 }

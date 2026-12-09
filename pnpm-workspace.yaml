@@ -21,5 +21,4 @@ patchedDependencies:
   "@vanilla-extract/rollup-plugin": patches/@vanilla-extract__rollup-plugin.patch
   "@vanilla-extract/sprinkles": patches/@vanilla-extract__sprinkles.patch
   nextra-theme-docs: patches/nextra-theme-docs.patch
-  react-docgen-typescript: patches/react-docgen-typescript.patch
   rolldown-plugin-dts: patches/rolldown-plugin-dts.patch

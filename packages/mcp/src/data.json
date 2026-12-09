@@ -3848,7 +3848,7 @@
         },
         "onInteractOutside": {
           "description": "Event handler called when an interaction happens outside the `DismissableLayer`.\nSpecifically, when a `pointerdown` event happens outside or focus moves outside of it.\nCan be prevented.",
-          "tsType": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)"
+          "tsType": "((event: FocusOutsideEvent | PointerDownOutsideEvent) => void)"
         },
         "onOpenAutoFocus": {
           "description": "Event handler called when auto-focusing on open.\nCan be prevented.",
@@ -14116,7 +14116,7 @@
         },
         "holiday": {
           "description": "Apply the `holiday` modifier to the matching days.",
-          "tsType": "Matcher | Matcher[]"
+          "tsType": "Matcher[] | Matcher"
         },
         "justifyContent": {
           "description": "Set the element's `justify-content` CSS property",
@@ -14625,7 +14625,7 @@
         },
         "weekend": {
           "description": "Apply the `weekend` modifier to the matching days.",
-          "tsType": "Matcher | Matcher[]"
+          "tsType": "Matcher[] | Matcher"
         },
         "whiteSpace": {
           "description": "Set the element's `white-space` CSS property",
@@ -26703,7 +26703,7 @@
           "anyOf": [
             { "type": "boolean" },
             {
-              "additionalProperties": { "enum": [false, "sub-rows"] },
+              "additionalProperties": { "enum": ["sub-rows", false] },
               "type": "object"
             }
           ]
@@ -30642,7 +30642,7 @@
         },
         "holiday": {
           "description": "Apply the `holiday` modifier to the matching days.",
-          "tsType": "Matcher | Matcher[]"
+          "tsType": "Matcher[] | Matcher"
         },
         "htmlSize": {
           "description": "Control the native input `size` attribute.",
@@ -31120,7 +31120,7 @@
         },
         "weekend": {
           "description": "Apply the `weekend` modifier to the matching days.",
-          "tsType": "Matcher | Matcher[]"
+          "tsType": "Matcher[] | Matcher"
         },
         "whiteSpace": {
           "description": "Set the element's `white-space` CSS property",
@@ -31588,7 +31588,7 @@
         },
         "children": { "tsType": "ReactNode" },
         "className": { "type": "string" },
-        "collisionBoundary": { "tsType": "Boundary | Boundary[]" },
+        "collisionBoundary": { "tsType": "Boundary[] | Boundary" },
         "color": {
           "description": "Set the element's text color. Only accepts predefined color tokens starting with `fg.` (e.g., `fg.default`, `fg.accent`, `fg.error`), or the special values `current` and `transparent`.",
           "enum": [
@@ -31764,7 +31764,7 @@
         },
         "holiday": {
           "description": "Apply the `holiday` modifier to the matching days.",
-          "tsType": "Matcher | Matcher[]"
+          "tsType": "Matcher[] | Matcher"
         },
         "justifyContent": {
           "description": "Set the element's `justify-content` CSS property",
@@ -31984,7 +31984,7 @@
         },
         "onInteractOutside": {
           "description": "Event handler called when an interaction happens outside the `DismissableLayer`.\nSpecifically, when a `pointerdown` event happens outside or focus moves outside of it.\nCan be prevented.",
-          "tsType": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)"
+          "tsType": "((event: FocusOutsideEvent | PointerDownOutsideEvent) => void)"
         },
         "onOpenAutoFocus": {
           "description": "Event handler called when auto-focusing on open.\nCan be prevented.",
@@ -32266,7 +32266,7 @@
         },
         "weekend": {
           "description": "Apply the `weekend` modifier to the matching days.",
-          "tsType": "Matcher | Matcher[]"
+          "tsType": "Matcher[] | Matcher"
         },
         "whiteSpace": {
           "description": "Set the element's `white-space` CSS property",
@@ -38464,7 +38464,7 @@
         },
         "onInteractOutside": {
           "description": "Event handler called when an interaction happens outside the `DismissableLayer`.\nSpecifically, when a `pointerdown` event happens outside or focus moves outside of it.\nCan be prevented.",
-          "tsType": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)"
+          "tsType": "((event: FocusOutsideEvent | PointerDownOutsideEvent) => void)"
         },
         "onOpenAutoFocus": {
           "description": "Event handler called when auto-focusing on open.\nCan be prevented.",
@@ -45834,7 +45834,7 @@
         "onEscapeKeyDown": { "tsType": "((event: KeyboardEvent) => void)" },
         "onFocusOutside": { "tsType": "((event: FocusOutsideEvent) => void)" },
         "onInteractOutside": {
-          "tsType": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)"
+          "tsType": "((event: FocusOutsideEvent | PointerDownOutsideEvent) => void)"
         },
         "onPointerDownOutside": {
           "tsType": "((event: PointerDownOutsideEvent) => void)"
@@ -49724,7 +49724,7 @@
         "onEscapeKeyDown": { "tsType": "((event: KeyboardEvent) => void)" },
         "onFocusOutside": { "tsType": "((event: FocusOutsideEvent) => void)" },
         "onInteractOutside": {
-          "tsType": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)"
+          "tsType": "((event: FocusOutsideEvent | PointerDownOutsideEvent) => void)"
         },
         "onPointerDownOutside": {
           "tsType": "((event: PointerDownOutsideEvent) => void)"
@@ -56152,7 +56152,7 @@
         },
         "onRemove": {
           "description": "Callback function called when a file is removed",
-          "tsType": "((item: { file: File; status: \"error\" | \"complete\" | \"uploading\"; }) => void)"
+          "tsType": "((item: { file: File; status: \"complete\" | \"error\" | \"uploading\"; }) => void)"
         },
         "overflow": {
           "description": "Set the element's `overflow` CSS property\n\nInside nested flex columns, every flex item between the scroll container\nand the fixed-height ancestor also needs `minH=\"0\"`, or it grows to fit\nthe content and nothing scrolls.",
@@ -61201,7 +61201,7 @@
         },
         "query": {
           "description": "The query terms to highlight in the text.",
-          "tsType": "string | RegExp | string[] | RegExp[]"
+          "tsType": "string | string[] | RegExp[] | RegExp"
         },
         "rounded": {
           "description": "Set the element's border radius. Only accepts predefined borderRadius tokens.",
@@ -61884,7 +61884,7 @@
         },
         "onInteractOutside": {
           "description": "Event handler called when an interaction happens outside the `HoverCard`.\nSpecifically, when a `pointerdown` event happens outside or focus moves outside of it.\nCan be prevented.",
-          "tsType": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)"
+          "tsType": "((event: FocusOutsideEvent | PointerDownOutsideEvent) => void)"
         },
         "onPointerDownOutside": {
           "description": "Event handler called when the a `pointerdown` event happens outside of the `HoverCard`.\nCan be prevented.",
@@ -66135,7 +66135,7 @@
           "anyOf": [
             { "enum": ["alt", "ctrl", "meta", "mod", "shift"] },
             {
-              "items": { "enum": ["shift", "meta", "alt", "ctrl", "mod"] },
+              "items": { "enum": ["alt", "ctrl", "meta", "mod", "shift"] },
               "type": "array"
             }
           ]
@@ -69748,15 +69748,15 @@
             "properties": {
               "addon": {
                 "description": "Images, icons, or avatars to be displayed before the item label.",
-                "tsType": "ReactNode | ((context: { inputValue: string | undefined; }) => ReactNode)"
+                "tsType": "((context: { inputValue: string | undefined; }) => ReactNode) | ReactNode"
               },
               "description": {
                 "description": "Add secondary text after the label.",
-                "tsType": "ReactNode | ((context: { inputValue: string | undefined; }) => ReactNode)"
+                "tsType": "((context: { inputValue: string | undefined; }) => ReactNode) | ReactNode"
               },
               "detail": {
                 "description": "Secondary text displayed next to the label.",
-                "tsType": "ReactNode | ((context: { inputValue: string | undefined; }) => ReactNode)"
+                "tsType": "((context: { inputValue: string | undefined; }) => ReactNode) | ReactNode"
               },
               "disabledReason": {
                 "description": "Mark the item as disabled and show the reason in a tooltip. The item can\nstill be reached by keyboard, but not selected.",
@@ -70455,7 +70455,7 @@
         },
         "children": { "tsType": "ReactNode" },
         "className": { "type": "string" },
-        "collisionBoundary": { "tsType": "Boundary | Boundary[]" },
+        "collisionBoundary": { "tsType": "Boundary[] | Boundary" },
         "color": {
           "description": "Set the element's text color. Only accepts predefined color tokens starting with `fg.` (e.g., `fg.default`, `fg.accent`, `fg.error`), or the special values `current` and `transparent`.",
           "enum": [
@@ -70839,7 +70839,7 @@
         },
         "onInteractOutside": {
           "description": "Event handler called when an interaction happens outside the `DismissableLayer`.\nSpecifically, when a `pointerdown` event happens outside or focus moves outside of it.\nCan be prevented.",
-          "tsType": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)"
+          "tsType": "((event: FocusOutsideEvent | PointerDownOutsideEvent) => void)"
         },
         "onOpenAutoFocus": {
           "description": "Event handler called when auto-focusing on open.\nCan be prevented.",
@@ -84108,15 +84108,15 @@
             "properties": {
               "addon": {
                 "description": "Images, icons, or avatars to be displayed before the item label.",
-                "tsType": "ReactNode | ((context: { inputValue: string | undefined; }) => ReactNode)"
+                "tsType": "((context: { inputValue: string | undefined; }) => ReactNode) | ReactNode"
               },
               "description": {
                 "description": "Add secondary text after the label.",
-                "tsType": "ReactNode | ((context: { inputValue: string | undefined; }) => ReactNode)"
+                "tsType": "((context: { inputValue: string | undefined; }) => ReactNode) | ReactNode"
               },
               "detail": {
                 "description": "Secondary text displayed next to the label.",
-                "tsType": "ReactNode | ((context: { inputValue: string | undefined; }) => ReactNode)"
+                "tsType": "((context: { inputValue: string | undefined; }) => ReactNode) | ReactNode"
               },
               "disabledReason": {
                 "description": "Mark the item as disabled and show the reason in a tooltip. The item can\nstill be reached by keyboard, but not selected.",
@@ -84447,15 +84447,15 @@
             "properties": {
               "addon": {
                 "description": "Images, icons, or avatars to be displayed before the item label.",
-                "tsType": "ReactNode | ((context: { inputValue: string | undefined; }) => ReactNode)"
+                "tsType": "((context: { inputValue: string | undefined; }) => ReactNode) | ReactNode"
               },
               "description": {
                 "description": "Add secondary text after the label.",
-                "tsType": "ReactNode | ((context: { inputValue: string | undefined; }) => ReactNode)"
+                "tsType": "((context: { inputValue: string | undefined; }) => ReactNode) | ReactNode"
               },
               "detail": {
                 "description": "Secondary text displayed next to the label.",
-                "tsType": "ReactNode | ((context: { inputValue: string | undefined; }) => ReactNode)"
+                "tsType": "((context: { inputValue: string | undefined; }) => ReactNode) | ReactNode"
               },
               "disabledReason": {
                 "description": "Mark the item as disabled and show the reason in a tooltip. The item can\nstill be reached by keyboard, but not selected.",
@@ -84735,7 +84735,7 @@
         },
         "children": { "tsType": "ReactNode" },
         "className": { "type": "string" },
-        "collisionBoundary": { "tsType": "Boundary | Boundary[]" },
+        "collisionBoundary": { "tsType": "Boundary[] | Boundary" },
         "color": {
           "description": "Set the element's text color. Only accepts predefined color tokens starting with `fg.` (e.g., `fg.default`, `fg.accent`, `fg.error`), or the special values `current` and `transparent`.",
           "enum": [
@@ -85119,7 +85119,7 @@
         },
         "onInteractOutside": {
           "description": "Event handler called when an interaction happens outside the `DismissableLayer`.\nSpecifically, when a `pointerdown` event happens outside or focus moves outside of it.\nCan be prevented.",
-          "tsType": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)"
+          "tsType": "((event: FocusOutsideEvent | PointerDownOutsideEvent) => void)"
         },
         "onOpenAutoFocus": {
           "description": "Event handler called when auto-focusing on open.\nCan be prevented.",
@@ -87118,7 +87118,7 @@
         },
         "children": { "tsType": "ReactNode" },
         "className": { "type": "string" },
-        "collisionBoundary": { "tsType": "Boundary | Boundary[]" },
+        "collisionBoundary": { "tsType": "Boundary[] | Boundary" },
         "color": {
           "description": "Set the element's text color. Only accepts predefined color tokens starting with `fg.` (e.g., `fg.default`, `fg.accent`, `fg.error`), or the special values `current` and `transparent`.",
           "enum": [
@@ -87502,7 +87502,7 @@
         },
         "onInteractOutside": {
           "description": "Event handler called when an interaction happens outside the `DismissableLayer`.\nSpecifically, when a `pointerdown` event happens outside or focus moves outside of it.\nCan be prevented.",
-          "tsType": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)"
+          "tsType": "((event: FocusOutsideEvent | PointerDownOutsideEvent) => void)"
         },
         "onOpenAutoFocus": {
           "description": "Event handler called when auto-focusing on open.\nCan be prevented.",
@@ -93828,7 +93828,7 @@
           "enum": ["default", "pointer", "text"]
         },
         "defaultValue": {
-          "description": "The value of the item that is pressed when initially rendered. Use\n`defaultValue` if you do not need to control the state of a toggle group.\nThe value of the items that are pressed when initially rendered. Use\n`defaultValue` if you do not need to control the state of a toggle group.",
+          "description": "The value of the items that are pressed when initially rendered. Use\n`defaultValue` if you do not need to control the state of a toggle group.\nThe value of the item that is pressed when initially rendered. Use\n`defaultValue` if you do not need to control the state of a toggle group.",
           "anyOf": [
             { "type": "string" },
             { "items": { "type": "string" }, "type": "array" }
@@ -94167,7 +94167,7 @@
           "enum": ["contain", "cover", "fill", "none"]
         },
         "onValueChange": {
-          "description": "The callback that fires when the value of the toggle group changes.\nThe callback that fires when the state of the toggle group changes.",
+          "description": "The callback that fires when the state of the toggle group changes.\nThe callback that fires when the value of the toggle group changes.",
           "tsType": "((value: string) => void) | ((value: string[]) => void)"
         },
         "orientation": { "enum": ["horizontal", "vertical"] },
@@ -94408,7 +94408,7 @@
           "enum": ["multiple", "single"]
         },
         "value": {
-          "description": "The controlled stateful value of the item that is pressed.\nThe controlled stateful value of the items that are pressed.",
+          "description": "The controlled stateful value of the items that are pressed.\nThe controlled stateful value of the item that is pressed.",
           "anyOf": [
             { "type": "string" },
             { "items": { "type": "string" }, "type": "array" }
@@ -95661,7 +95661,7 @@
           "enum": ["0", "1", "2"]
         },
         "children": {
-          "tsType": "ReactNode | ((item: { addon?: ReactNode; \"aria-label\"?: string; description?: ReactNode; detail?: ReactNode; disabledReason?: string | (() => string); group?: { hidden?: boolean; label: string; priority?: number; separator?: boolean }; label: string; value: string }) => ReactNode)"
+          "tsType": "((item: { addon?: ReactNode; \"aria-label\"?: string; description?: ReactNode; detail?: ReactNode; disabledReason?: string | (() => string); group?: { hidden?: boolean; label: string; priority?: number; separator?: boolean }; label: string; value: string }) => ReactNode) | ReactNode"
         },
         "className": { "type": "string" },
         "color": {
@@ -101436,7 +101436,7 @@
           "enum": ["0", "1", "2"]
         },
         "children": {
-          "tsType": "ReactNode | ((isDropTarget: boolean) => ReactNode)"
+          "tsType": "((isDropTarget: boolean) => ReactNode) | ReactNode"
         },
         "className": { "type": "string" },
         "color": {
@@ -104520,15 +104520,15 @@
             "properties": {
               "addon": {
                 "description": "Images, icons, or avatars to be displayed before the item label.",
-                "tsType": "ReactNode | ((context: { inputValue: string | undefined; }) => ReactNode)"
+                "tsType": "((context: { inputValue: string | undefined; }) => ReactNode) | ReactNode"
               },
               "description": {
                 "description": "Add secondary text after the label.",
-                "tsType": "ReactNode | ((context: { inputValue: string | undefined; }) => ReactNode)"
+                "tsType": "((context: { inputValue: string | undefined; }) => ReactNode) | ReactNode"
               },
               "detail": {
                 "description": "Secondary text displayed next to the label.",
-                "tsType": "ReactNode | ((context: { inputValue: string | undefined; }) => ReactNode)"
+                "tsType": "((context: { inputValue: string | undefined; }) => ReactNode) | ReactNode"
               },
               "disabledReason": {
                 "description": "Mark the item as disabled and show the reason in a tooltip. The item can\nstill be reached by keyboard, but not selected.",
@@ -104806,7 +104806,7 @@
         },
         "children": { "tsType": "ReactNode" },
         "className": { "type": "string" },
-        "collisionBoundary": { "tsType": "Boundary | Boundary[]" },
+        "collisionBoundary": { "tsType": "Boundary[] | Boundary" },
         "color": {
           "description": "Set the element's text color. Only accepts predefined color tokens starting with `fg.` (e.g., `fg.default`, `fg.accent`, `fg.error`), or the special values `current` and `transparent`.",
           "enum": [
@@ -105190,7 +105190,7 @@
         },
         "onInteractOutside": {
           "description": "Event handler called when an interaction happens outside the `DismissableLayer`.\nSpecifically, when a `pointerdown` event happens outside or focus moves outside of it.\nCan be prevented.",
-          "tsType": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)"
+          "tsType": "((event: FocusOutsideEvent | PointerDownOutsideEvent) => void)"
         },
         "onOpenAutoFocus": {
           "description": "Event handler called when auto-focusing on open.\nCan be prevented.",
@@ -120715,7 +120715,7 @@
         },
         "container": {
           "description": "An optional container where the portaled content should be appended.",
-          "tsType": "Element | DocumentFragment | null"
+          "tsType": "DocumentFragment | Element | null"
         },
         "cursor": {
           "description": "Set the element's `cursor` CSS property",
@@ -123762,7 +123762,7 @@
             "properties": {
               "actions": {
                 "description": "The actions in the item's context menu, opened from its \"…\" button,\nShift+F10, the Menu key, a right-click or a long press. Takes the same\noptions as `Menu`.\nPass a function to get `rename`, which starts editing the item's label.\nDisabled items don't open their actions.",
-                "tsType": "{ visible?: boolean | ((context: { inputValue: string; }) => boolean | undefined) | undefined; label: string | ((context: { inputValue: string | undefined; }) => string); switch?: boolean; key?: string; group?: { hidden?: boolean; label: string; priority?: number; separator?: boolean }; execute?: ((context: { dismiss: boolean; inputValue: string; }) => void) | undefined; intent?: \"danger\" | \"neutral\"; addon?: ReactNode | ((context: { inputValue: string; }) => ReactNode); selected?: boolean | (() => boolean); description?: ReactNode | ((context: { inputValue: string; }) => ReactNode); external?: boolean; href?: string; detail?: ReactNode | ((context: { inputValue: string; }) => ReactNode); disabledReason?: string | (() => string); keywords?: string; multi?: boolean; skipFilterScoring?: boolean; subOptions?: CommandOption[] | ((context: { inputValue: string; }) => CommandOption[]) | undefined; subOptionsInputVisible?: boolean }[] | ((context: { rename: () => void; }) => { visible?: boolean | ((context: { inputValue: string; }) => boolean | undefined) | undefined; label: string | ((context: { inputValue: string | undefined; }) => string); switch?: boolean; key?: string; group?: { hidden?: boolean; label: string; priority?: number; separator?: boolean }; execute?: ((context: { dismiss: boolean; inputValue: string; }) => void) | undefined; intent?: \"danger\" | \"neutral\"; addon?: ReactNode | ((context: { inputValue: string; }) => ReactNode); selected?: boolean | (() => boolean); description?: ReactNode | ((context: { inputValue: string; }) => ReactNode); external?: boolean; href?: string; detail?: ReactNode | ((context: { inputValue: string; }) => ReactNode); disabledReason?: string | (() => string); keywords?: string; multi?: boolean; skipFilterScoring?: boolean; subOptions?: CommandOption[] | ((context: { inputValue: string; }) => CommandOption[]) | undefined; subOptionsInputVisible?: boolean }[])"
+                "tsType": "{ addon?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; description?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; detail?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; disabledReason?: string | (() => string); execute?: ((context: { dismiss: boolean; inputValue: string; }) => void) | undefined; external?: boolean; group?: { hidden?: boolean; label: string; priority?: number; separator?: boolean }; href?: string; intent?: \"danger\" | \"neutral\"; key?: string; keywords?: string; label: string | ((context: { inputValue: string | undefined; }) => string); multi?: boolean; selected?: boolean | (() => boolean); skipFilterScoring?: boolean; subOptions?: CommandOption[] | ((context: { inputValue: string; }) => CommandOption[]) | undefined; subOptionsInputVisible?: boolean; switch?: boolean; visible?: boolean | ((context: { inputValue: string; }) => boolean | undefined) | undefined }[] | ((context: { rename: () => void; }) => { addon?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; description?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; detail?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; disabledReason?: string | (() => string); execute?: ((context: { dismiss: boolean; inputValue: string; }) => void) | undefined; external?: boolean; group?: { hidden?: boolean; label: string; priority?: number; separator?: boolean }; href?: string; intent?: \"danger\" | \"neutral\"; key?: string; keywords?: string; label: string | ((context: { inputValue: string | undefined; }) => string); multi?: boolean; selected?: boolean | (() => boolean); skipFilterScoring?: boolean; subOptions?: CommandOption[] | ((context: { inputValue: string; }) => CommandOption[]) | undefined; subOptionsInputVisible?: boolean; switch?: boolean; visible?: boolean | ((context: { inputValue: string; }) => boolean | undefined) | undefined }[])"
               },
               "addonAfter": {
                 "description": "Status items such as counts or indicators to show at the end of the row,\nbefore the actions button. A `HoverCard` placed here opens beside the\nwhole row.",
