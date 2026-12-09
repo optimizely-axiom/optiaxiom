@@ -1,5 +1,21 @@
 # @optiaxiom/react
 
+## 3.8.0
+
+### Minor Changes
+
+- 246fc29: added `presence` prop to `Avatar` for a status dot
+- 707c241: added `CardRadio` for single-select card pickers inside `RadioGroup`
+
+### Patch Changes
+
+- 944aba9: ignore clicks on `Button` while `loading`
+- c2ae779: fix `CardPreview` corners showing a sliver of card background
+- c5380b9: fixed `CardPreview` bottom-only addons and addon `Cover` spanning the card
+- 7c13a2c: updated dependencies to their latest compatible versions
+- Updated dependencies [da1f971]
+  - @optiaxiom/globals@3.1.2
+
 ## 3.7.4
 
 ### Patch Changes
