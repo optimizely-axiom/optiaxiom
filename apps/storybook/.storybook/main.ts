@@ -13,12 +13,18 @@ const config: StorybookConfig = {
   core: {
     disableTelemetry: true,
   },
+  features: {
+    // Props come from react-docgen-plugin.ts. With the docgen server on,
+    // Controls loses its inferred controls and args-only argTypes.
+    docgenServer: false,
+  },
   framework: {
     name: "@storybook/react-vite",
     options: {},
   },
   staticDirs: ["../public"],
   stories: ["../src/**/*.stories.tsx"],
+  storySorts: [{ method: "alphabetical" }],
   typescript: {
     reactDocgen: false,
   },
@@ -29,18 +35,21 @@ const config: StorybookConfig = {
 
     config.logLevel = "error";
     config.plugins?.push(reactDocgenPlugin());
-    config.optimizeDeps?.include?.push(
-      "chromatic/isChromatic",
-      "react/jsx-dev-runtime",
-      // Pulls in CommonJS use-sync-external-store, which needs pre-bundling.
-      "@tanstack/react-table > @tanstack/react-store",
-    );
-    // proteus uses v8 and react uses v9; pre-bundling keeps one copy for both.
+    // Storybook adds its own optimizeDeps from a Vite plugin after viteFinal,
+    // so `include` may not exist yet here.
     config.optimizeDeps = {
       ...config.optimizeDeps,
+      // proteus uses v8 and react uses v9; pre-bundling keeps one copy for both.
       exclude: [
         ...(config.optimizeDeps?.exclude ?? []),
         "@tanstack/react-table",
+      ],
+      include: [
+        ...(config.optimizeDeps?.include ?? []),
+        "chromatic/isChromatic",
+        "react/jsx-dev-runtime",
+        // Pulls in CommonJS use-sync-external-store, which needs pre-bundling.
+        "@tanstack/react-table > @tanstack/react-store",
       ],
     };
     return config;

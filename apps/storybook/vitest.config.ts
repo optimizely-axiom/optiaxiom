@@ -40,6 +40,5 @@ export default defineConfig({
     },
     isolate: false,
     maxWorkers: 4,
-    setupFiles: ["./.storybook/vitest.setup.ts"],
   },
 });

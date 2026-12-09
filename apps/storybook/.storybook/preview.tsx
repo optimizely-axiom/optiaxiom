@@ -40,11 +40,6 @@ export default {
     },
     controls: { sort: "requiredFirst" },
     layout: "centered",
-    options: {
-      storySort: {
-        method: "alphabetical",
-      },
-    },
     useAxiomProvider: true,
     viewport: {
       options: {
