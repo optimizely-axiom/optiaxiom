@@ -16,6 +16,7 @@ import { expect, fn, userEvent, waitFor } from "storybook/test";
 
 export default {
   args: {
+    onCloseModal: action("onCloseModal"),
     onDownload: action("onDownload"),
     onInteraction: action("onInteraction"),
     onMessage: action("onMessage"),
@@ -398,6 +399,37 @@ export const WithRequestModal: Story = {
       ],
       title: "Experiment Summary",
     },
+  },
+};
+
+export const WithCloseModal: Story = {
+  args: {
+    element: {
+      $type: "Document",
+      actions: [
+        {
+          $type: "Action",
+          appearance: "primary",
+          children: "Done",
+          onClick: { action: "closeModal" },
+        },
+      ],
+      appName: "Experiments",
+      body: [
+        {
+          $type: "Text",
+          children:
+            "Rendered inside the modal opened by `requestModal`. Clicking Done asks the host to close it via `onCloseModal`.",
+          p: "16",
+        },
+      ],
+      title: "Experiment Results",
+    },
+    onCloseModal: fn(),
+  },
+  play: async ({ args, canvas }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Done" }));
+    await waitFor(() => expect(args.onCloseModal).toHaveBeenCalledOnce());
   },
 };
 

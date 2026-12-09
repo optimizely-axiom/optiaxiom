@@ -995,6 +995,20 @@ function generateSpec(additionalProperties = false) {
             {
               ...(additionalProperties ? {} : { additionalProperties: false }),
               description:
+                "Client-side component action - asks the host to close the modal opened by `requestModal` that renders this document. Hosts without a modal ignore it.",
+              properties: {
+                action: {
+                  const: "closeModal",
+                  description: "The action type",
+                  type: "string",
+                },
+              },
+              required: ["action"],
+              type: "object",
+            },
+            {
+              ...(additionalProperties ? {} : { additionalProperties: false }),
+              description:
                 "Client-side component action - opens a canvas-style modal on the host that renders a named UI resource of the same tool provider. The host derives the fetch URL from the current card's resource URL; `params` is the render data context passed to the resource template (not forwarded to the provider).",
               properties: {
                 action: {

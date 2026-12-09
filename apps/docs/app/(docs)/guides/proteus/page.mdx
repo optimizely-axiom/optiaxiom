@@ -191,6 +191,17 @@ Opens a modal on the host that renders a named UI resource of the same tool prov
 
 The host wires this via the `onRequestModal({ resource, params })` prop on `ProteusDocumentRenderer` — the library is agnostic about how the modal itself is rendered. Federated remotes can also fire the event by calling `onEvent({ action: "requestModal", ... })` directly.
 
+A document rendered in that modal can close it with `{ action: "closeModal" }`, for example from a picker's confirm button. The host wires this via `onCloseModal()`; hosts without a modal leave it unset and the action does nothing. Federated remotes fire it with `onEvent({ action: "closeModal" })`, typically right after the interaction that sends their result.
+
+```json
+{
+  "$type": "Action",
+  "appearance": "primary",
+  "children": "Done",
+  "onClick": { "action": "closeModal" }
+}
+```
+
 ## Scripting
 
 ### Scripts

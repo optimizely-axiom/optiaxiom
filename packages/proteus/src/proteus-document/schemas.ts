@@ -103,6 +103,7 @@ export type ProteusElement =
   | (TimeProps & { $type: "Time" });
 
 export type ProteusEventHandler =
+  | { action: "closeModal" }
   | {
       action: "download";
       url: (ProteusValueProps & { $type: "Value" }) | string | string[];

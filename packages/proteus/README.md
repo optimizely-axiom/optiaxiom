@@ -84,7 +84,7 @@ variant touches three places:
 3. The `ProteusEventHandler` definition in the schema generator, then rebuild.
 
 Host callbacks are props on the shell (`onInteraction`, `onMessage`, `onDownload`, `onEditFile`,
-`onOpenLink`, `onPreview`, `onRequestModal`, `onTrack`, `onUpload`). Client-side actions (`setValue`, `pushValue`,
+`onOpenLink`, `onPreview`, `onRequestModal`, `onCloseModal`, `onTrack`, `onUpload`). Client-side actions (`setValue`, `pushValue`,
 `removeValue`, `download`, `openLink`) are handled in-package; only `interaction` returns a value to
 the caller.
 
