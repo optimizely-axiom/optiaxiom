@@ -45,9 +45,6 @@ jobs:
             packages/react/rolldown.config.mjs
             packages/proteus/plugins/rollup-plugin-openai-shim.mjs
             packages/proteus/plugins/rollup-plugin-ses-script.mjs
-            packages/icons/custom/**
-            packages/icons/icons.json
-            packages/icons/scripts/**
             packages/icons/src/MaterialIcon.css
             packages/proteus/src/proteus-bridge/openai-shim.ts
             packages/react/.browserslistrc
