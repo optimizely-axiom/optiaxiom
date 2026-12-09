@@ -29,6 +29,9 @@ const config: StorybookConfig = {
   stories: ["../src/**/*.stories.tsx"],
   storySorts: [{ method: "alphabetical" }],
   typescript: {
+    // `typescript` aliases 6.0, whose compiler API the docgen server runs
+    // through a slower backend.
+    docgenSpecifier: "@typescript/native",
     // Without it, Storybook falls back to react-docgen, which is not
     // installed, when TypeScript is unusable for the docgen server.
     reactDocgen: false,
