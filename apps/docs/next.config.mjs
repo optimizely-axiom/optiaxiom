@@ -5,6 +5,7 @@ import { fromMarkdown } from "mdast-util-from-markdown";
 import { mdxFromMarkdown } from "mdast-util-mdx";
 import { mdxjs } from "micromark-extension-mdxjs";
 import createNextra from "nextra";
+import path from "path";
 import { visit } from "unist-util-visit";
 
 import { nextraOptions } from "./nextra.config.mjs";
@@ -93,14 +94,19 @@ ${demoEntries}
 }
 
 function writeDemoProps() {
+  const docs = parse(
+    fg.globSync("./demos/**/App.tsx", { absolute: true }),
+    { tsconfig: "./tsconfig.json" },
+    { shouldRemoveUndefinedFromOptional: true },
+  );
   fs.writeFileSync(
     "./data/demos.json",
     JSON.stringify(
-      parse(
-        fg.globSync("./demos/**/App.tsx"),
-        { tsconfig: "./tsconfig.json" },
-        { shouldRemoveUndefinedFromOptional: true },
-      ),
+      // Demo pages find their demo by its path from the app.
+      docs.map((doc) => ({
+        ...doc,
+        filePath: path.relative(process.cwd(), doc.filePath),
+      })),
     ),
   );
 }

@@ -1,16 +1,23 @@
+import { SymbolFlags, TypeFlags } from "@typescript/native/sync";
 import fg from "fast-glob";
 import fs from "fs";
 import path from "path";
-import docgen from "react-docgen-typescript";
-import ts from "typescript";
 import { fileURLToPath } from "url";
+
+import { createProgram, Parser } from "../src/docgen.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 /**
+ * @typedef {import("../src/docgen.mjs").ComponentDoc} ComponentDoc
+ * @typedef {import("../src/docgen.mjs").PropItem} PropItem
  * @typedef {import("../src/getDocs.mjs").Field} Field
  * @typedef {import("../src/getDocs.mjs").Shape} Shape
+ * @typedef {import("@typescript/native/sync").Checker} Checker
+ * @typedef {import("@typescript/native/sync").Program} Program
+ * @typedef {import("@typescript/native/sync").Symbol} Symbol
+ * @typedef {import("@typescript/native/sync").Type} Type
  */
 
 /**
@@ -24,7 +31,7 @@ const __dirname = path.dirname(__filename);
  * Fields it omits (internal ones like `CommandOption.parentOption`) stay out
  * of the docs.
  *
- * @param {docgen.ComponentDoc[]} docs
+ * @param {ComponentDoc[]} docs
  */
 function buildDocTypes(docs) {
   /** @type {Record<string, string>} */
@@ -64,38 +71,36 @@ function buildDocTypes(docs) {
  * the same as props. Returns `(filePath, componentName, propName) => shape |
  * undefined`.
  *
- * @param {ts.Program} program
- * @param {docgen.Parser} parser
+ * @param {{ checker: Checker; program: Program }} context
+ * @param {Parser} parser
  * @param {string} srcPath
  * @param {ReturnType<typeof buildDocTypes>} docTypes
  */
-function createShapeResolver(program, parser, srcPath, docTypes) {
-  const checker = program.getTypeChecker();
-
+function createShapeResolver({ checker, program }, parser, srcPath, docTypes) {
   // TypeScript file names always use `/`.
   const ownPrefix = `${srcPath.split(path.sep).join("/")}/`;
-  /** @param {ts.Symbol} symbol */
+  /** @param {Symbol} symbol */
   const isOwn = (symbol) =>
-    !!symbol.declarations?.length &&
+    symbol.declarations.length > 0 &&
     symbol.declarations.every((decl) =>
-      decl.getSourceFile().fileName.startsWith(ownPrefix),
+      parser.resolve(decl).getSourceFile().fileName.startsWith(ownPrefix),
     );
-  /** @type {Map<string, ts.Type | undefined>} */
+  /** @type {Map<string, Type | undefined>} */
   const propsTypes = new Map();
   // Object types being described, so a type that contains itself keeps its
   // type string there instead of recursing forever.
-  /** @type {Set<ts.Type>} */
+  /** @type {Set<number>} */
   const expanding = new Set();
 
   /**
    * A field of an object type in docgen's format.
    *
-   * @param {ts.Symbol} field
-   * @returns {docgen.PropItem}
+   * @param {Symbol} field
+   * @returns {PropItem}
    */
   const getField = (field) => {
     const { fullComment, tags } = parser.findDocComment(field);
-    const required = !(field.flags & ts.SymbolFlags.Optional);
+    const required = !(field.flags & SymbolFlags.Optional);
     // Not `getDocgenType(type, required)`: for an optional type it strips the
     // first ` | undefined`, which can sit inside a callback's parameters.
     // TypeScript prints `undefined` last, so strip it from the end instead.
@@ -106,7 +111,7 @@ function createShapeResolver(program, parser, srcPath, docTypes) {
     return {
       defaultValue: tags.default ? { value: tags.default } : null,
       description: fullComment,
-      name: field.getName(),
+      name: field.name,
       required,
       type: {
         ...type,
@@ -125,33 +130,31 @@ function createShapeResolver(program, parser, srcPath, docTypes) {
   /**
    * The library's own object type as its documented fields.
    *
-   * @param {ts.Type} type
+   * @param {Type} type
    * @returns {Shape | undefined}
    */
   const getObjectShape = (type) => {
     const properties = checker.getPropertiesOfType(type);
-    const typeSymbol = type.aliasSymbol ?? type.getSymbol();
+    const typeSymbol = type.getAliasSymbol() ?? type.getSymbol();
     // `@docs opaque` marks a type consumers get from the library and pass
     // along (`Locale`, `DialogKit`): its name says more than its fields.
     const opaque = typeSymbol
       ?.getJsDocTags(checker)
       .some(
-        (tag) =>
-          tag.name === "docs" &&
-          ts.displayPartsToString(tag.text).trim() === "opaque",
+        (tag) => tag.name === "docs" && (tag.text ?? "").trim() === "opaque",
       );
     if (
       properties.length === 0 ||
       !properties.every(isOwn) ||
       opaque ||
-      expanding.has(type)
+      expanding.has(type.id)
     ) {
       return;
     }
 
     const name =
-      typeSymbol && isOwn(typeSymbol) && !typeSymbol.getName().startsWith("__")
-        ? typeSymbol.getName()
+      typeSymbol && isOwn(typeSymbol) && !typeSymbol.name.startsWith("__")
+        ? typeSymbol.name
         : undefined;
     // A type's own shape isn't spelled out inside its fields.
     const expansions = Object.fromEntries(
@@ -160,23 +163,23 @@ function createShapeResolver(program, parser, srcPath, docTypes) {
     // A `*Doc` lists its type's public fields; other types hide theirs with
     // `@internal` or `@private`.
     const documented = name ? docTypes.fields.get(name) : undefined;
-    expanding.add(type);
+    expanding.add(type.id);
     try {
       const fields = properties
         .filter((field) =>
           documented
-            ? documented.has(field.getName())
+            ? documented.has(field.name)
             : !field
                 .getJsDocTags(checker)
                 .some(
                   (tag) => tag.name === "internal" || tag.name === "private",
                 ),
         )
-        .sort((a, b) => a.getName().localeCompare(b.getName()))
+        .sort((a, b) => a.name.localeCompare(b.name))
         .map((field) => {
           const shape = getShape(checker.getTypeOfSymbol(field), true);
           return [
-            field.getName(),
+            field.name,
             {
               ...toField(getField(field), expansions),
               ...(shape && hasObject(shape) && { shape }),
@@ -187,7 +190,7 @@ function createShapeResolver(program, parser, srcPath, docTypes) {
         ? { fields: Object.fromEntries(fields), ...(name && { name }) }
         : undefined;
     } finally {
-      expanding.delete(type);
+      expanding.delete(type.id);
     }
   };
 
@@ -195,24 +198,23 @@ function createShapeResolver(program, parser, srcPath, docTypes) {
    * The structure of a type, or `undefined` where JSON Schema can't express
    * a part of it (functions, `ReactNode`, other libraries' types).
    *
-   * @param {ts.Type} type
+   * @param {Type} type
    * @param {boolean} [optional] The type of an optional prop or field, whose
    *   `undefined` marks it optional rather than being a value it holds
    * @returns {Shape | undefined}
    */
   const getShape = (type, optional = false) => {
-    if (type.flags & ts.TypeFlags.TypeParameter) {
+    if (type.flags & TypeFlags.TypeParameter) {
       // A generic prop (`items: T`) is described by its constraint.
       const constraint = checker.getBaseConstraintOfType(type);
-      return constraint && constraint !== type
+      return constraint && constraint.id !== type.id
         ? getShape(constraint, optional)
         : undefined;
     }
-    if (type.isUnion()) {
-      const members = type.types
-        .filter(
-          (member) => !(optional && member.flags & ts.TypeFlags.Undefined),
-        )
+    if (type.isUnionType()) {
+      const members = type
+        .getTypes()
+        .filter((member) => !(optional && member.flags & TypeFlags.Undefined))
         .map((member) => getShape(member));
       if (!members.every((member) => member !== undefined)) {
         return;
@@ -228,16 +230,16 @@ function createShapeResolver(program, parser, srcPath, docTypes) {
       ];
       return anyOf.length === 1 ? anyOf[0] : { anyOf };
     }
-    if (type.flags & ts.TypeFlags.BooleanLiteral) {
+    if (type.flags & TypeFlags.BooleanLiteral) {
       return { const: checker.typeToString(type) === "true" };
     }
-    if (type.isStringLiteral() || type.isNumberLiteral()) {
+    if (type.isStringLiteralType() || type.isNumberLiteralType()) {
       return { const: type.value };
     }
     for (const [flag, name] of /** @type {const} */ ([
-      [ts.TypeFlags.Null, "null"],
-      [ts.TypeFlags.Number, "number"],
-      [ts.TypeFlags.String, "string"],
+      [TypeFlags.Null, "null"],
+      [TypeFlags.Number, "number"],
+      [TypeFlags.String, "string"],
     ])) {
       if (type.flags & flag) {
         return { type: name };
@@ -245,13 +247,13 @@ function createShapeResolver(program, parser, srcPath, docTypes) {
     }
     if (checker.isArrayType(type)) {
       const [element] = checker.getTypeArguments(
-        /** @type {ts.TypeReference} */ (type),
+        /** @type {import("@typescript/native/sync").TypeReference} */ (type),
       );
       const items = element && getShape(element);
       return items && { items };
     }
     if (
-      !(type.flags & (ts.TypeFlags.Object | ts.TypeFlags.Intersection)) ||
+      !(type.flags & (TypeFlags.Object | TypeFlags.Intersection)) ||
       type.getCallSignatures().length > 0
     ) {
       return;
@@ -261,9 +263,9 @@ function createShapeResolver(program, parser, srcPath, docTypes) {
       // e.g. `Record<string, List>`.
       const values =
         otherIndexes.length === 0 &&
-        index.keyType.flags & ts.TypeFlags.String &&
+        index.keyType.flags & TypeFlags.String &&
         checker.getPropertiesOfType(type).length === 0
-          ? getShape(index.type)
+          ? getShape(index.valueType)
           : undefined;
       return values && { values };
     }
@@ -299,7 +301,7 @@ function createShapeResolver(program, parser, srcPath, docTypes) {
         moduleSymbol &&
         checker
           .getExportsOfModule(moduleSymbol)
-          .find((symbol) => symbol.getName() === componentName);
+          .find((symbol) => symbol.name === componentName);
       const propsParam =
         component &&
         checker
@@ -347,103 +349,96 @@ function generateDocs() {
   const reactPath = path.resolve(__dirname, "../../react");
   const reactSrcPath = path.join(reactPath, "src");
   const reactTsconfigPath = path.join(reactPath, "tsconfig.json");
-  const { config } = ts.readConfigFile(reactTsconfigPath, ts.sys.readFile);
-  const { options } = ts.parseJsonConfigFileContent(
-    config,
-    ts.sys,
-    reactPath,
-    {},
-    reactTsconfigPath,
-  );
 
   const filePaths = fg.globSync(
     path.join(reactSrcPath, "**/{*.css.ts,sprinkles.ts,*.tsx}"),
     { ignore: ["**/*.spec.*"] },
   );
   const entryFiles = getEntryFiles(reactPath);
-  // One program serves docgen, the props resolver and the export scan:
-  // building it is most of this script's run time.
-  const program = ts.createProgram(
-    [...filePaths, ...entryFiles.values()],
-    options,
-  );
-  const { entryPoints, exportedComponents, sources } =
-    getExportedComponentsFromSource(program, entryFiles);
+  // One program serves docgen, the props resolver and the export scan.
+  const context = createProgram([...filePaths, ...entryFiles.values()], {
+    tsconfig: reactTsconfigPath,
+  });
+  try {
+    return getComponentDocs(context, filePaths, entryFiles, reactSrcPath);
+  } finally {
+    context.close();
+  }
+}
 
-  /** @type {docgen.ParserOptions} */
-  const parserOptions = {
-    savePropValueAsString: true,
-    shouldExtractValuesFromUnion: true,
+/**
+ * @param {ReturnType<typeof createProgram>} context
+ * @param {string[]} filePaths
+ * @param {Map<string, string>} entryFiles
+ * @param {string} reactSrcPath
+ */
+function getComponentDocs(context, filePaths, entryFiles, reactSrcPath) {
+  const { entryPoints, exportedComponents, sources } =
+    getExportedComponentsFromSource(context, entryFiles);
+
+  const parser = new Parser(context, {
     shouldRemoveUndefinedFromOptional: true,
     skipChildrenPropWithoutDoc: false,
-  };
-  const parser = docgen.withCompilerOptions(options, parserOptions);
-  const docs = parser.parseWithProgramProvider(filePaths, () => program);
+  });
+  const docs = parser.parse(filePaths);
   const sprinkles = docs.find((doc) => doc.displayName === "sprinkles");
   if (!sprinkles) {
     throw new Error("Could not find sprinkles docgen");
   }
   const docTypes = buildDocTypes(docs);
-  const getShape = createShapeResolver(
-    program,
-    new docgen.Parser(program, parserOptions),
-    reactSrcPath,
-    docTypes,
-  );
+  const getShape = createShapeResolver(context, parser, reactSrcPath, docTypes);
 
   return docs
-    .map(
-      ({ description, filePath, methods: _methods, props, tags, ...doc }) => {
-        const filterProps = Object.fromEntries(
-          Object.entries(props)
-            .filter(([, prop]) =>
-              prop.parent
-                ? !(
-                    prop.parent.fileName.includes("@types/react") &&
-                    prop.name !== "children"
-                  )
-                : prop.declarations?.length && prop.type.name !== "undefined",
-            )
-            .filter(([, prop]) => !(prop.type.name === "never"))
-            .map(([name, prop]) => {
-              const sprinkle =
-                sprinkles.props[prop.name] &&
-                sprinkles.props[prop.name]?.declarations?.[0].fileName ===
-                  prop.declarations?.[0].fileName;
-              const shape = sprinkle
-                ? undefined
-                : getShape(
-                    filePath,
-                    doc.displayName.replace("@optiaxiom/react/", ""),
-                    name,
-                  );
+    .map(({ description, filePath, props, tags, ...doc }) => {
+      const filterProps = Object.fromEntries(
+        Object.entries(props)
+          .filter(([, prop]) =>
+            prop.parent
+              ? !(
+                  prop.parent.fileName.includes("@types/react") &&
+                  prop.name !== "children"
+                )
+              : prop.declarations?.length && prop.type.name !== "undefined",
+          )
+          .filter(([, prop]) => !(prop.type.name === "never"))
+          .map(([name, prop]) => {
+            const sprinkle =
+              sprinkles.props[prop.name] &&
+              sprinkles.props[prop.name]?.declarations?.[0].fileName ===
+                prop.declarations?.[0].fileName;
+            const shape = sprinkle
+              ? undefined
+              : getShape(
+                  filePath,
+                  doc.displayName.replace("@optiaxiom/react/", ""),
+                  name,
+                );
 
-              return [
-                name,
-                {
-                  ...toField(prop, docTypes.expansions),
-                  name: prop.name,
-                  ...(shape && { shape }),
-                  ...(sprinkle && { sprinkle: true }),
-                },
-              ];
-            }),
-        );
-        return {
-          ...doc,
-          props: Object.values(filterProps).sort((a, b) =>
-            a.name.localeCompare(b.name),
-          ),
-          tags: {
-            ...("asChild" in filterProps && "className" in filterProps
-              ? { extends: "Box" }
-              : undefined),
-            ...tags,
-          },
-          ...(description && { description }),
-        };
-      },
-    )
+            return [
+              name,
+              {
+                ...toField(prop, docTypes.expansions),
+                name: prop.name,
+                ...(shape && { shape }),
+                ...(sprinkle && { sprinkle: true }),
+              },
+            ];
+          }),
+      );
+      return {
+        ...doc,
+        props: Object.values(filterProps).sort((a, b) =>
+          a.name.localeCompare(b.name),
+        ),
+        tags: {
+          ...("asChild" in filterProps && "className" in filterProps
+            ? { extends: "Box" }
+            : undefined),
+          ...tags,
+        },
+        ...(description && { description }),
+      };
+    })
     .map((doc) => {
       const name = doc.displayName.replace("@optiaxiom/react/", "");
       const entryPoint = entryPoints.get(name);
@@ -486,11 +481,10 @@ function getEntryFiles(reactPath) {
 }
 
 /**
- * @param {ts.Program} program
+ * @param {{ checker: Checker; program: Program }} context
  * @param {Map<string, string>} entryFiles
  */
-function getExportedComponentsFromSource(program, entryFiles) {
-  const typeChecker = program.getTypeChecker();
+function getExportedComponentsFromSource({ checker, program }, entryFiles) {
   /** @type {Map<string, string>} */
   const entryPoints = new Map();
   const exportedComponents = new Set();
@@ -510,13 +504,13 @@ function getExportedComponentsFromSource(program, entryFiles) {
       continue;
     }
 
-    const moduleSymbol = typeChecker.getSymbolAtLocation(sourceFile);
+    const moduleSymbol = checker.getSymbolAtLocation(sourceFile);
     if (!moduleSymbol) {
       continue;
     }
 
-    typeChecker.getExportsOfModule(moduleSymbol).forEach((exportSymbol) => {
-      const name = exportSymbol.getName();
+    checker.getExportsOfModule(moduleSymbol).forEach((exportSymbol) => {
+      const name = exportSymbol.name;
       if (
         name !== "default" &&
         !name.startsWith("__") &&
@@ -549,7 +543,7 @@ function getExportedComponentsFromSource(program, entryFiles) {
  * A docgen prop or field's documentation, with documented types in its raw
  * type string spelled out.
  *
- * @param {docgen.PropItem} prop
+ * @param {PropItem} prop
  * @param {Record<string, string>} expansions
  * @returns {Field}
  */
@@ -587,7 +581,7 @@ const sizes = [
  * large, then other words alphabetically. Members that are not literals keep
  * their place after them: `Scale` drops the last two of a responsive prop.
  *
- * @param {Array<{ value: string }>} values
+ * @param {NonNullable<PropItem["type"]["value"]>} values
  */
 function sortUnionValues(values) {
   /** @param {string} value */

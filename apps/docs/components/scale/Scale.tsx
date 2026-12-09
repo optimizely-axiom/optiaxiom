@@ -125,11 +125,10 @@ const getBoxProp = (name: string) => {
   return prop;
 };
 
-const getPropValues = (prop: PropItem) =>
-  (
-    (prop.type.raw?.startsWith("ConditionalStyleWithResponsiveArray<")
-      ? prop.type.value.slice(0, -2)
-      : prop.type.value) as Array<{ value: string }>
+const getPropValues = ({ type: { raw, value = [] } }: PropItem) =>
+  (raw?.startsWith("ConditionalStyleWithResponsiveArray<")
+    ? value.slice(0, -2)
+    : value
   ).map((v) => JSON.parse(v.value) as string);
 
 const isTShirtSizing = (str: string) => tshirts.includes(str);
