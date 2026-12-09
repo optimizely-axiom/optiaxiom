@@ -17,7 +17,6 @@ import { openaiShimPlugin } from "./plugins/rollup-plugin-openai-shim.mjs";
 import { sesScriptPlugin } from "./plugins/rollup-plugin-ses-script.mjs";
 
 const env = process.env.NODE_ENV ?? "development";
-const watch = process.env.ROLLDOWN_WATCH === "true";
 const pkg = JSON.parse(readFileSync("./package.json"));
 const external = new RegExp(
   "^(?:" +
@@ -133,7 +132,7 @@ export default defineConfig([
     plugins: [
       dts({
         dtsOnly: true,
-        generator: watch ? "tsc" : "tsgo",
+        generator: "tsgo",
         sourcemap: false,
         tsconfig: "tsconfig.build.json",
       }),
