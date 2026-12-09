@@ -71,6 +71,12 @@ export type ProteusDocumentShellProps = {
    */
   icons?: ProteusIconMap;
   /**
+   * Callback when a card action fires `{ action: "closeModal" }`. A host that
+   * renders this document in the modal opened by `onRequestModal` closes it;
+   * other hosts can leave it unset.
+   */
+  onCloseModal?: () => Promise<void> | void;
+  /**
    * Callback when form fields change. Receives a functional updater
    * `(prev) => next` (the same shape React's `setState` accepts) so that
    * rapid successive mutations compose without losing writes. Pass a
@@ -208,6 +214,7 @@ export function ProteusDocumentShell({
   defaultOpen = true,
   element,
   icons,
+  onCloseModal,
   onDataChange,
   onDownload,
   onEditFile,
@@ -332,6 +339,8 @@ export function ProteusDocumentShell({
       await onEditFile?.(event.file);
     } else if (event.action === "preview") {
       await onPreview?.(event.file);
+    } else if (event.action === "closeModal") {
+      await onCloseModal?.();
     } else if (event.action === "requestModal") {
       await onRequestModal?.({
         params: event.params,
