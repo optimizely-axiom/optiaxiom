@@ -1,5 +1,11 @@
 # @optiaxiom/react
 
+## 3.8.1
+
+### Patch Changes
+
+- f667bba: named the `Pagination` `onPageChange` argument `page`
+
 ## 3.8.0
 
 ### Minor Changes

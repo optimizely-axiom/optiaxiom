@@ -1,5 +1,13 @@
 # @optiaxiom/proteus
 
+## 3.13.1
+
+### Patch Changes
+
+- dfb1c37: list union prop values in sorted order
+- Updated dependencies [f667bba]
+  - @optiaxiom/react@3.8.1
+
 ## 3.13.0
 
 ### Minor Changes
