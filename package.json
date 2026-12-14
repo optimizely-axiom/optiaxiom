@@ -33,7 +33,6 @@
     "@vitest/browser": "^4.1.12",
     "@vitest/browser-playwright": "^4.1.12",
     "concurrently": "^10.1.0",
-    "esbuild": "0.17.6",
     "eslint": "^10.17.0",
     "eslint-plugin-perfectionist": "^5.14.0",
     "eslint-plugin-testing-library": "^7.16.3",

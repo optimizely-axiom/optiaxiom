@@ -1,6 +1,8 @@
 import { isCI } from "ci-info";
 import Table from "cli-table3";
-import esbuild from "esbuild";
+// esbuild 0.17.7 and later keep CSS imported by unused modules (evanw/esbuild#2905),
+// which would count the whole barrel's CSS against every export.
+import esbuild from "esbuild-0.17";
 import { access, readFile } from "fs/promises";
 import { basename, parse, resolve } from "path";
 import prettyBytes from "pretty-bytes";
