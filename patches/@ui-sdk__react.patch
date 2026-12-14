@@ -1,9 +1,9 @@
 diff --git a/dist/render-element.js b/dist/render-element.js
-index d422705..590b576 100644
+index 348cdf473622175d6ac705b65723c8b3e0e9eba1..6a406459132499e877027fc58893bc1923df138e 100644
 --- a/dist/render-element.js
 +++ b/dist/render-element.js
-@@ -102,7 +102,14 @@ function renderElement(tag, props, render, state = {}) {
-   if (element) {
+@@ -106,7 +106,14 @@ function renderElement(tag, props, render, state = {}) {
+     }
      return React.cloneElement(
        element,
 -      mergeProps(props, element.props)
@@ -19,7 +19,7 @@ index d422705..590b576 100644
    }
    return React.createElement(tag, props);
 diff --git a/dist/use-primitive.js b/dist/use-primitive.js
-index 7761122..c546d01 100644
+index 4557f51c4a1ad53b31775e1df5117e641e9d72e5..c0bec7831d8609106c30d35d4cab3decefb69905 100644
 --- a/dist/use-primitive.js
 +++ b/dist/use-primitive.js
 @@ -22,6 +22,21 @@ import {
@@ -53,7 +53,7 @@ index 7761122..c546d01 100644
    const create = (from = {}) => unwatched(
      () => primitive({
        ...options,
-@@ -701,7 +716,7 @@ function usePart(handle, slot, slotProps, props = {}, tag = "div") {
+@@ -783,7 +798,7 @@ function usePart(handle, slot, slotProps, props = {}, tag = "div") {
      },
      [part]
    );
@@ -62,7 +62,7 @@ index 7761122..c546d01 100644
      if (part.props !== slotProps) {
        renderedProps.set(part, slotProps);
      }
-@@ -816,7 +831,7 @@ function createParts(primitive, tags) {
+@@ -898,7 +913,7 @@ function createParts(primitive, tags) {
          rest.id = props.id;
        }
        for (const idKey of ids) {

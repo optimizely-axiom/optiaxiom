@@ -186,8 +186,7 @@ overrides:
 
 patchedDependencies:
   '@dnd-kit/react': 4c6dc3bd22f53df0d628407d74e5233c6442a01425cfaa7f068e04685200ba36
-  '@ui-sdk/core': 238e88c169a80535c14ed4e2831933d3b4966c88015dcdb64445651a255078a7
-  '@ui-sdk/react': c15c7e5c2b2a3c3e83833f35f7133f18993204f69d7fb1933564fae5a0dcdf57
+  '@ui-sdk/react': 561f033682cc62c3b9f90ea8ba15472b7286313277f02843d6d62610df702591
   '@vanilla-extract/rollup-plugin': 4db94d5bf1842d26a1ed27aa3b6674b0c82183fd7735572b98625946e2fef8c2
   '@vanilla-extract/sprinkles': 530004842e1937cf2ffe2728e2a18629c5dd638aa441e1158192285fcee2fe7e
   nextra-theme-docs: d5664af97a8f8f00e0864d5cdf10b8a6b414fd106069709460f027dfabcf1522
@@ -836,10 +835,10 @@ importers:
         version: 1.7.0
       '@ui-sdk/core':
         specifier: ^0.1.0-beta.25
-        version: 0.1.0-beta.25(patch_hash=238e88c169a80535c14ed4e2831933d3b4966c88015dcdb64445651a255078a7)
+        version: 0.1.0-beta.25
       '@ui-sdk/react':
         specifier: ^0.1.0-beta.25
-        version: 0.1.0-beta.25(patch_hash=c15c7e5c2b2a3c3e83833f35f7133f18993204f69d7fb1933564fae5a0dcdf57)(@types/react@18.3.32)(@ui-sdk/core@0.1.0-beta.25(patch_hash=238e88c169a80535c14ed4e2831933d3b4966c88015dcdb64445651a255078a7))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        version: 0.1.0-beta.25(patch_hash=561f033682cc62c3b9f90ea8ba15472b7286313277f02843d6d62610df702591)(@types/react@18.3.32)(@ui-sdk/core@0.1.0-beta.25)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@vanilla-extract/css':
         specifier: ^1.21.3
         version: 1.21.3(babel-plugin-macros@3.1.0)
@@ -12417,11 +12416,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@ui-sdk/core@0.1.0-beta.25(patch_hash=238e88c169a80535c14ed4e2831933d3b4966c88015dcdb64445651a255078a7)': {}
+  '@ui-sdk/core@0.1.0-beta.25': {}
 
-  '@ui-sdk/react@0.1.0-beta.25(patch_hash=c15c7e5c2b2a3c3e83833f35f7133f18993204f69d7fb1933564fae5a0dcdf57)(@types/react@18.3.32)(@ui-sdk/core@0.1.0-beta.25(patch_hash=238e88c169a80535c14ed4e2831933d3b4966c88015dcdb64445651a255078a7))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@ui-sdk/react@0.1.0-beta.25(patch_hash=561f033682cc62c3b9f90ea8ba15472b7286313277f02843d6d62610df702591)(@types/react@18.3.32)(@ui-sdk/core@0.1.0-beta.25)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@ui-sdk/core': 0.1.0-beta.25(patch_hash=238e88c169a80535c14ed4e2831933d3b4966c88015dcdb64445651a255078a7)
+      '@ui-sdk/core': 0.1.0-beta.25
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
     optionalDependencies:
