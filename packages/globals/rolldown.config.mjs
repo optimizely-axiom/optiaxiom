@@ -8,6 +8,14 @@ import { dts } from "rolldown-plugin-dts";
 
 const env = process.env.NODE_ENV ?? "development";
 const pkg = JSON.parse(readFileSync("./package.json"));
+const external = new RegExp(
+  "^(?:" +
+    Object.keys({
+      ...pkg.dependencies,
+      ...pkg.peerDependencies,
+    }).join("|") +
+    ")(?:/.+)?$",
+);
 const bannerFilter = createFilter([
   "**/context.ts",
   "**/surface-context.ts",
@@ -16,14 +24,7 @@ const bannerFilter = createFilter([
 
 export default defineConfig([
   {
-    external: new RegExp(
-      "^(?:" +
-        Object.keys({
-          ...pkg.dependencies,
-          ...pkg.peerDependencies,
-        }).join("|") +
-        ")(?:/.+)?$",
-    ),
+    external,
     input: {
       fonts: "src/fonts.ts",
       index: "src/index.ts",
@@ -79,6 +80,7 @@ export default defineConfig([
     },
   },
   {
+    external,
     input: {
       index: "src/index.ts",
     },

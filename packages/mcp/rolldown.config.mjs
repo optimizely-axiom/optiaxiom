@@ -29,6 +29,7 @@ export default defineConfig([
     },
   },
   {
+    external,
     input: "src/index.ts",
     output: {
       dir: "dist",
