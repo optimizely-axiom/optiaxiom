@@ -1,5 +1,14 @@
 # @optiaxiom/react
 
+## 3.8.1
+
+### Patch Changes
+
+- 6796da1: updated dependencies to their latest compatible versions
+- f667bba: named the `Pagination` `onPageChange` argument `page`
+- Updated dependencies [b97fd9e]
+  - @optiaxiom/icons@1.15.0
+
 ## 3.8.0
 
 ### Minor Changes

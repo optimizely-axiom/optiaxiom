@@ -1,5 +1,13 @@
 # @optiaxiom/mcp
 
+## 3.6.4
+
+### Patch Changes
+
+- b97fd9e: added AI label icon as `IconAiLabel`
+- f667bba: named the `Pagination` `onPageChange` argument `page`
+- dfb1c37: list union prop values in sorted order
+
 ## 3.6.3
 
 ### Patch Changes

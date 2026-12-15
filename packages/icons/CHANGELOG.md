@@ -1,5 +1,11 @@
 # @optiaxiom/icons
 
+## 1.15.0
+
+### Minor Changes
+
+- b97fd9e: added AI label icon as `IconAiLabel`
+
 ## 1.14.0
 
 ### Minor Changes

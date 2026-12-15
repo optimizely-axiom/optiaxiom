@@ -1,5 +1,12 @@
 # @optiaxiom/web-components
 
+## 3.7.1
+
+### Patch Changes
+
+- 6796da1: updated dependencies to their latest compatible versions
+- f667bba: named the `Pagination` `onPageChange` argument `page`
+
 ## 3.7.0
 
 ### Minor Changes
