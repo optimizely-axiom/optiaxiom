@@ -30,6 +30,11 @@
       "import": "./dist/esm/IconAgent.js",
       "require": "./dist/cjs/IconAgent.js"
     },
+    "./IconAiLabel": {
+      "types": "./dist/IconAiLabel.d.ts",
+      "import": "./dist/esm/IconAiLabel.js",
+      "require": "./dist/cjs/IconAiLabel.js"
+    },
     "./IconAlignCenter": {
       "types": "./dist/IconAlignCenter.d.ts",
       "import": "./dist/esm/IconAlignCenter.js",
