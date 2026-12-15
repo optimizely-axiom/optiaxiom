@@ -30,6 +30,16 @@
       "import": "./dist/esm/IconAgent.js",
       "require": "./dist/cjs/IconAgent.js"
     },
+    "./IconAiAssisted": {
+      "types": "./dist/IconAiAssisted.d.ts",
+      "import": "./dist/esm/IconAiAssisted.js",
+      "require": "./dist/cjs/IconAiAssisted.js"
+    },
+    "./IconAiCreated": {
+      "types": "./dist/IconAiCreated.d.ts",
+      "import": "./dist/esm/IconAiCreated.js",
+      "require": "./dist/cjs/IconAiCreated.js"
+    },
     "./IconAlignCenter": {
       "types": "./dist/IconAlignCenter.d.ts",
       "import": "./dist/esm/IconAlignCenter.js",

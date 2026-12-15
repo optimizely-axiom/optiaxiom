@@ -10,6 +10,8 @@ export { IconAddCircle as IconCirclePlus } from "../svg/add_circle.svg";
 export { IconAddComment as IconCommentPlus } from "../svg/add_comment.svg";
 export { IconAddShoppingCart as IconCartPlus } from "../svg/add_shopping_cart.svg";
 export { IconAdsClick as IconBullseyePointer } from "../svg/ads_click.svg";
+export { IconAiAssisted as IconAiAssisted } from "../svg/ai_assisted.svg";
+export { IconAiCreated as IconAiCreated } from "../svg/ai_created.svg";
 export { IconAlignVerticalBottom as IconObjectsAlignBottom } from "../svg/align_vertical_bottom.svg";
 export { IconAlignVerticalCenter as IconObjectsAlignCenterVertical } from "../svg/align_vertical_center.svg";
 export { IconAlignVerticalTop as IconObjectsAlignTop } from "../svg/align_vertical_top.svg";

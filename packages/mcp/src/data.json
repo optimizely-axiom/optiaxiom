@@ -127053,45 +127053,6 @@
       ],
       "name": "IconPuzzlePiece"
     },
-    "IconGlassesRound": {
-      "entryPoint": "@optiaxiom/icons/IconGlassesRound",
-      "import": "import { IconGlassesRound } from '@optiaxiom/icons';",
-      "keywords": [
-        "accessory",
-        "bridge",
-        "circle",
-        "clear",
-        "enlarge",
-        "eyeglasses",
-        "eyes",
-        "fashion",
-        "focus",
-        "frame",
-        "glasses",
-        "help",
-        "learn",
-        "lens",
-        "lenses",
-        "look",
-        "magnify",
-        "observe",
-        "optical",
-        "readability",
-        "reading",
-        "see",
-        "sight",
-        "specs",
-        "spectacles",
-        "study",
-        "sunglasses",
-        "temple",
-        "view",
-        "vision",
-        "wear",
-        "zoom"
-      ],
-      "name": "IconGlassesRound"
-    },
     "IconGift": {
       "entryPoint": "@optiaxiom/icons/IconGift",
       "import": "import { IconGift } from '@optiaxiom/icons';",
@@ -132444,6 +132405,34 @@
         "zoom"
       ],
       "name": "IconMagnifyingGlassMinus"
+    },
+    "IconAiAssisted": {
+      "entryPoint": "@optiaxiom/icons/IconAiAssisted",
+      "import": "import { IconAiAssisted } from '@optiaxiom/icons';",
+      "keywords": [
+        "ai",
+        "ai assisted",
+        "ai edited",
+        "artificial intelligence",
+        "c2pa",
+        "content credentials",
+        "provenance"
+      ],
+      "name": "IconAiAssisted"
+    },
+    "IconAiCreated": {
+      "entryPoint": "@optiaxiom/icons/IconAiCreated",
+      "import": "import { IconAiCreated } from '@optiaxiom/icons';",
+      "keywords": [
+        "ai",
+        "ai created",
+        "ai generated",
+        "artificial intelligence",
+        "c2pa",
+        "content credentials",
+        "provenance"
+      ],
+      "name": "IconAiCreated"
     },
     "IconDockToRight": {
       "entryPoint": "@optiaxiom/icons/IconDockToRight",

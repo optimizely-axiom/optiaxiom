@@ -8,6 +8,28 @@
   "add_comment": ["CommentPlus"],
   "add_shopping_cart": ["CartPlus"],
   "ads_click": ["BullseyePointer"],
+  "ai_assisted": {
+    "AiAssisted": [
+      "ai",
+      "ai assisted",
+      "ai edited",
+      "artificial intelligence",
+      "c2pa",
+      "content credentials",
+      "provenance"
+    ]
+  },
+  "ai_created": {
+    "AiCreated": [
+      "ai",
+      "ai created",
+      "ai generated",
+      "artificial intelligence",
+      "c2pa",
+      "content credentials",
+      "provenance"
+    ]
+  },
   "align_vertical_bottom": ["ObjectsAlignBottom"],
   "align_vertical_center": ["ObjectsAlignCenterVertical"],
   "align_vertical_top": ["ObjectsAlignTop"],
