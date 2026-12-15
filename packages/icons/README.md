@@ -35,7 +35,7 @@ Check out our [Icons Guide](https://optimizely-axiom.github.io/optiaxiom/guides/
 5. Commit the updated `icons.json`, `src/index.ts`, `src/entries/*.ts`, `tags.json`, `svg/*.svg.d.ts`, and the new `.changeset/*.md` file (the `svg/*.svg` files themselves are gitignored and re-fetched at build time)
 
 > [!IMPORTANT]
-> Commit `tags.json` exactly as the build generates it (then formatted by `pnpm lint`). Never edit it by hand — not even to keep existing icons' tags when Google's metadata returns different ones. The file mirrors Google's current metadata plus any custom tags from `icons.json`.
+> Commit `tags.json` exactly as the build generates it (then formatted by `pnpm lint`). Never edit it by hand — not even to keep existing icons' tags when Google's metadata returns different ones. The file mirrors Google's current metadata plus any custom tags from `icons.json`. An icon Google stops listing keeps the tags it had.
 
 ### Adding custom icons
 
