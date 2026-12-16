@@ -49,9 +49,12 @@ export const listbox = recipe({
           ${fallbackVar(maxHeightVar, "100vh")}
         )
       `,
+      // Radix sets the available width only after positioning. Without a
+      // fallback the first frame has no max width, and MenuInput freezes its
+      // min-width at that unconstrained size.
       maxWidth: `
         min(
-          var(--radix-popper-available-width),
+          var(--radix-popper-available-width, 100vw),
           ${fallbackVar(maxWidthVar, theme.maxSize.xs)}
         )
       `,
