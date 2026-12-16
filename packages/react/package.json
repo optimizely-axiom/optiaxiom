@@ -150,6 +150,11 @@
       "import": "./dist/esm/field.js",
       "require": "./dist/cjs/field.js"
     },
+    "./file-upload": {
+      "types": "./dist/file-upload.d.ts",
+      "import": "./dist/esm/file-upload.js",
+      "require": "./dist/cjs/file-upload.js"
+    },
     "./flex": {
       "types": "./dist/flex.d.ts",
       "import": "./dist/esm/flex.js",

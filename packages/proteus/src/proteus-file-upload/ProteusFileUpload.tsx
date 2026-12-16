@@ -1,14 +1,14 @@
 import { IconPlus } from "@optiaxiom/icons/IconPlus";
-import { Flex } from "@optiaxiom/react/flex";
-import { toaster } from "@optiaxiom/react/toast";
 import {
   FileUpload,
   FileUploadDropzone,
   FileUploadList,
   type FileUploadListProps,
   FileUploadTrigger,
-  VisuallyHidden,
-} from "@optiaxiom/react/unstable";
+} from "@optiaxiom/react/file-upload";
+import { Flex } from "@optiaxiom/react/flex";
+import { toaster } from "@optiaxiom/react/toast";
+import { VisuallyHidden } from "@optiaxiom/react/unstable";
 import { useCallback, useRef, useState } from "react";
 
 import { useObserveValue } from "../hooks";

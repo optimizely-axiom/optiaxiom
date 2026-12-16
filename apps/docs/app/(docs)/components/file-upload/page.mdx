@@ -26,7 +26,7 @@ import {
   FileUploadDropzone,
   FileUploadList,
   FileUploadTrigger,
-} from "@optiaxiom/react/unstable";
+} from "@optiaxiom/react";
 
 export default () => (
   <FileUpload>
@@ -68,6 +68,18 @@ Use `FileUploadList` to preview the captured files. Pass the file items via the 
 <PropsTable component="FileUploadList" />
 
 ## Changelog
+
+### 3.9.0
+
+- Moved component out of **Alpha**.
+
+  ```jsx
+  // Before
+  import { FileUpload, FileUploadDropzone } from "@optiaxiom/react/unstable";
+
+  // After
+  import { FileUpload, FileUploadDropzone } from "@optiaxiom/react";
+  ```
 
 ### 1.9.30
 

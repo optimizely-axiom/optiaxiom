@@ -131,9 +131,7 @@ export default {
       },
       "ellipsis-menu-button": "EllipsisMenuButton",
       field: "Field",
-      "file-upload": {
-        title: <AlphaItem>FileUpload</AlphaItem>,
-      },
+      "file-upload": "FileUpload",
       flex: {
         title: <LegacyItem replacedBy="/components/group/">Flex</LegacyItem>,
       },

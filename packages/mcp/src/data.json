@@ -54075,7 +54075,8 @@
     },
     "FileUpload": {
       "description": "Capture file input from users with drag and drop.",
-      "import": "import { FileUpload } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/file-upload",
+      "import": "import { FileUpload } from '@optiaxiom/react';",
       "name": "FileUpload",
       "props": {
         "accept": {
@@ -54854,7 +54855,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { toaster } from \"@optiaxiom/react\";\nimport { FileUpload, FileUploadDropzone } from \"@optiaxiom/react/unstable\";\n\nexport function App() {\n  return (\n    <FileUpload\n      accept={[\"image/*\"]}\n      onFilesDrop={(files) => {\n        toaster.create(`${files.length} files added!`);\n      }}\n      w=\"384\"\n    >\n      <FileUploadDropzone description=\"SVG, PNG, JPG or GIF (max. 2MB)\" />\n    </FileUpload>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { FileUpload, FileUploadDropzone, toaster } from \"@optiaxiom/react\";\n\nexport function App() {\n  return (\n    <FileUpload\n      accept={[\"image/*\"]}\n      onFilesDrop={(files) => {\n        toaster.create(`${files.length} files added!`);\n      }}\n      w=\"384\"\n    >\n      <FileUploadDropzone description=\"SVG, PNG, JPG or GIF (max. 2MB)\" />\n    </FileUpload>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -54866,7 +54867,8 @@
     },
     "FileUploadDropzone": {
       "description": "FileUploadDropzone component from Axiom Design System",
-      "import": "import { FileUploadDropzone } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/file-upload",
+      "import": "import { FileUploadDropzone } from '@optiaxiom/react';",
       "name": "FileUploadDropzone",
       "props": {
         "alignItems": {
@@ -55646,7 +55648,8 @@
     },
     "FileUploadList": {
       "description": "FileUploadList component from Axiom Design System",
-      "import": "import { FileUploadList } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/file-upload",
+      "import": "import { FileUploadList } from '@optiaxiom/react';",
       "name": "FileUploadList",
       "props": {
         "alignItems": {
@@ -56433,7 +56436,8 @@
     },
     "FileUploadTrigger": {
       "description": "FileUploadTrigger component from Axiom Design System",
-      "import": "import { FileUploadTrigger } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/file-upload",
+      "import": "import { FileUploadTrigger } from '@optiaxiom/react';",
       "name": "FileUploadTrigger",
       "props": {
         "addonAfter": {

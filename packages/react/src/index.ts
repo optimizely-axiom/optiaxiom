@@ -22,6 +22,7 @@ export * from "./disclosure";
 export * from "./dropdown-menu";
 export * from "./ellipsis-menu-button";
 export * from "./field";
+export * from "./file-upload";
 export * from "./flex";
 export * from "./grid";
 export * from "./group";
