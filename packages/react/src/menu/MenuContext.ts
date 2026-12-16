@@ -23,6 +23,17 @@ export const [MenuProvider, useMenuContext] = createContext<{
   setActiveItemStack: Dispatch<SetStateAction<CommandOption[]>>;
   setFocusVisible: Dispatch<SetStateAction<boolean>>;
   setOpen: (open: boolean) => void;
+  setTab: (tab: null | string) => void;
   size: "lg" | "sm";
+  /**
+   * Label of the tab that narrows the options, or `null` for "All".
+   */
+  tab: null | string;
+  tabs: string[];
+  /**
+   * Whether the tabs show: some are declared, and no sub-menu replaced the
+   * list with its sub-options.
+   */
+  tabsVisible: boolean;
   triggerRef: RefObject<HTMLButtonElement>;
 }>("@optiaxiom/react/Menu");

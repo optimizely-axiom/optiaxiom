@@ -69746,6 +69746,10 @@
           "default": "false",
           "type": "boolean"
         },
+        "defaultTab": {
+          "description": "The initial tab in uncontrolled mode, or `null` for \"All\".",
+          "type": ["null", "string"]
+        },
         "empty": {
           "description": "Custom empty state content.",
           "tsType": "ReactNode"
@@ -69769,6 +69773,10 @@
         "onOpenChange": {
           "description": "Handler that is called when the open state changes.",
           "tsType": "((open: boolean) => void)"
+        },
+        "onTabChange": {
+          "description": "Handler that is called when the user picks a tab, with `null` for\n\"All\".",
+          "tsType": "((tab: string | null) => void)"
         },
         "open": {
           "description": "The open state in controlled mode.\n\nA controlled menu doesn't close when an item is picked: close it from\nthe item's `execute` when its `dismiss` argument is true. This lets an\nitem keep the menu open, such as while an async create finishes.",
@@ -69870,6 +69878,10 @@
                 "description": "Whether to show a switch toggle instead of a check mark.",
                 "type": "boolean"
               },
+              "tab": {
+                "description": "Label of the Menu or Spotlight tab the item shows under, one of the\nlabels in its `tabs`. Items without one show only under \"All\".",
+                "type": "string"
+              },
               "visible": {
                 "description": "Override the default filtering logic and fully control when an item is\nvisible based on the current inputValue. Set `true` for options you\nalready filtered yourself, such as results loaded as the user types.\nMatching items are still sorted by match score unless\n`skipFilterScoring` is set.",
                 "tsType": "boolean | ((context: { inputValue: string | undefined; }) => boolean | undefined)"
@@ -69889,6 +69901,16 @@
         "size": {
           "description": "Whether to show a small popover or a dialog on screens at least as wide as the `sm` breakpoint. Defaults to popover. Narrower screens always show a dialog.",
           "enum": ["sm", "lg"]
+        },
+        "tab": {
+          "description": "The tab in controlled mode, or `null` for \"All\".\n\nControl it to load the results of the picked tab yourself, such as\nfrom a server that searches one type at a time.",
+          "type": ["null", "string"]
+        },
+        "tabs": {
+          "description": "Labels of the tabs to show above the list, after an \"All\" tab. Picking\na tab narrows the list to the options whose `tab` matches its label.",
+          "default": "[]",
+          "items": { "type": "string" },
+          "type": "array"
         }
       },
       "required": ["children", "options"],
@@ -84230,6 +84252,10 @@
                 "description": "Whether to show a switch toggle instead of a check mark.",
                 "type": "boolean"
               },
+              "tab": {
+                "description": "Label of the Menu or Spotlight tab the item shows under, one of the\nlabels in its `tabs`. Items without one show only under \"All\".",
+                "type": "string"
+              },
               "visible": {
                 "description": "Override the default filtering logic and fully control when an item is\nvisible based on the current inputValue. Set `true` for options you\nalready filtered yourself, such as results loaded as the user types.\nMatching items are still sorted by match score unless\n`skipFilterScoring` is set.",
                 "tsType": "boolean | ((context: { inputValue: string | undefined; }) => boolean | undefined)"
@@ -84568,6 +84594,10 @@
               "switch": {
                 "description": "Whether to show a switch toggle instead of a check mark.",
                 "type": "boolean"
+              },
+              "tab": {
+                "description": "Label of the Menu or Spotlight tab the item shows under, one of the\nlabels in its `tabs`. Items without one show only under \"All\".",
+                "type": "string"
               },
               "visible": {
                 "description": "Override the default filtering logic and fully control when an item is\nvisible based on the current inputValue. Set `true` for options you\nalready filtered yourself, such as results loaded as the user types.\nMatching items are still sorted by match score unless\n`skipFilterScoring` is set.",
@@ -104509,7 +104539,7 @@
       ]
     },
     "Spotlight": {
-      "description": "Command menu for search and application navigation, such as a global\nsearch or command palette.\n\nTakes the same `options` as `Menu` (groups, `execute`, `href`, `visible`)\nand always shows the search input. It opens with Cmd/Ctrl+K, and\n`SpotlightTrigger` renders a search button that opens it too.",
+      "description": "Command menu for search and application navigation, such as a global\nsearch or command palette.\n\nTakes the same `options` as `Menu` (groups, `execute`, `href`, `visible`)\nand always shows the search input. It opens with Cmd/Ctrl+K, and\n`SpotlightTrigger` renders a search button that opens it too.\n\nPass `tabs` to show tabs above the list: an \"All\" tab, then one tab per\nlabel that narrows the list to the options with a matching `tab`.",
       "import": "import { Spotlight } from '@optiaxiom/react/unstable';",
       "name": "Spotlight",
       "props": {
@@ -104517,6 +104547,10 @@
         "defaultOpen": {
           "description": "The initial open state in uncontrolled mode.",
           "type": "boolean"
+        },
+        "defaultTab": {
+          "description": "The initial tab in uncontrolled mode, or `null` for \"All\".",
+          "type": ["null", "string"]
         },
         "disableHotkey": {
           "description": "Turn off the Cmd/Ctrl+K hotkey, such as when another Spotlight on the\npage owns it.",
@@ -104541,6 +104575,10 @@
         "onOpenChange": {
           "description": "Handler that is called when the open state changes.",
           "tsType": "((open: boolean) => void)"
+        },
+        "onTabChange": {
+          "description": "Handler that is called when the user picks a tab, with `null` for\n\"All\".",
+          "tsType": "((tab: string | null) => void)"
         },
         "open": {
           "description": "The open state in controlled mode.\n\nA controlled menu doesn't close when an item is picked: close it from\nthe item's `execute` when its `dismiss` argument is true. This lets an\nitem keep the menu open, such as while an async create finishes.",
@@ -104642,6 +104680,10 @@
                 "description": "Whether to show a switch toggle instead of a check mark.",
                 "type": "boolean"
               },
+              "tab": {
+                "description": "Label of the Menu or Spotlight tab the item shows under, one of the\nlabels in its `tabs`. Items without one show only under \"All\".",
+                "type": "string"
+              },
               "visible": {
                 "description": "Override the default filtering logic and fully control when an item is\nvisible based on the current inputValue. Set `true` for options you\nalready filtered yourself, such as results loaded as the user types.\nMatching items are still sorted by match score unless\n`skipFilterScoring` is set.",
                 "tsType": "boolean | ((context: { inputValue: string | undefined; }) => boolean | undefined)"
@@ -104657,6 +104699,15 @@
           "description": "The placeholder for the search input. The default is translated for\nthe `AxiomProvider` locale.",
           "default": "Filter...",
           "type": "string"
+        },
+        "tab": {
+          "description": "The tab in controlled mode, or `null` for \"All\".\n\nControl it to load the results of the picked tab yourself, such as\nfrom a server that searches one type at a time.",
+          "type": ["null", "string"]
+        },
+        "tabs": {
+          "description": "Labels of the tabs to show above the list, after an \"All\" tab. Picking\na tab narrows the list to the options whose `tab` matches its label.",
+          "items": { "type": "string" },
+          "type": "array"
         }
       },
       "required": ["children", "options"],
@@ -104699,6 +104750,23 @@
           "title": "responsive-trigger-usage",
           "description": "A `Spotlight` can have more than one `SpotlightTrigger`. Leave out `children` (and give it an `aria-label`) for an icon-only trigger, then use responsive `display` to show the icon on small screens and the full search button on larger ones. Resize the window to see the triggers swap.",
           "heading": "Responsive trigger"
+        },
+        {
+          "code": [
+            {
+              "content": "\"use client\";\n\nimport { type MenuOption } from \"@optiaxiom/react\";\nimport {\n  Spotlight,\n  SpotlightContent,\n  SpotlightTrigger,\n} from \"@optiaxiom/react/unstable\";\nimport { useMemo } from \"react\";\n\nexport function App() {\n  return (\n    <Spotlight\n      options={useMemo<MenuOption[]>(\n        () => [\n          { href: \"../../\", label: \"Getting started\", tab: \"Guides\" },\n          { href: \"../../\", label: \"Theming\", tab: \"Guides\" },\n          { href: \"../button/\", label: \"Button\", tab: \"Components\" },\n          { href: \"../menu/\", label: \"Menu\", tab: \"Components\" },\n          { href: \"../tabs/\", label: \"Tabs\", tab: \"Components\" },\n        ],\n        [],\n      )}\n      tabs={[\"Guides\", \"Components\"]}\n    >\n      <SpotlightTrigger>Search</SpotlightTrigger>\n      <SpotlightContent />\n    </Spotlight>\n  );\n}\n",
+              "filename": "App.tsx"
+            }
+          ],
+          "components": [
+            "Spotlight",
+            "SpotlightContent",
+            "SpotlightTrigger",
+            "type MenuOption"
+          ],
+          "title": "tabs-usage",
+          "description": "Pass `tabs` to show tabs between the search input and the list: an \"All\" tab, then one tab per label in order. Give each option a `tab` with the label it belongs to, and picking a tab narrows the list to those options. Left and Right arrows switch tabs while the cursor is at the start or end of the search text.\n\nTo load results for the picked tab yourself, such as from a server that searches one type at a time, control it with `tab` and `onTabChange`.",
+          "heading": "Tabs"
         },
         {
           "code": [
@@ -123794,7 +123862,7 @@
             "properties": {
               "actions": {
                 "description": "The actions in the item's context menu, opened from its \"…\" button,\nShift+F10, the Menu key, a right-click or a long press. Takes the same\noptions as `Menu`.\nPass a function to get `rename`, which starts editing the item's label.\nDisabled items don't open their actions.",
-                "tsType": "{ addon?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; description?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; detail?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; disabledReason?: string | (() => string); execute?: ((context: { dismiss: boolean; inputValue: string; }) => void) | undefined; external?: boolean; group?: { hidden?: boolean; label: string; priority?: number; separator?: boolean }; href?: string; intent?: \"danger\" | \"neutral\"; key?: string; keywords?: string; label: string | ((context: { inputValue: string | undefined; }) => string); multi?: boolean; selected?: boolean | (() => boolean); skipFilterScoring?: boolean; subOptions?: CommandOption[] | ((context: { inputValue: string; }) => CommandOption[]) | undefined; subOptionsInputVisible?: boolean; switch?: boolean; visible?: boolean | ((context: { inputValue: string; }) => boolean | undefined) | undefined }[] | ((context: { rename: () => void; }) => { addon?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; description?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; detail?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; disabledReason?: string | (() => string); execute?: ((context: { dismiss: boolean; inputValue: string; }) => void) | undefined; external?: boolean; group?: { hidden?: boolean; label: string; priority?: number; separator?: boolean }; href?: string; intent?: \"danger\" | \"neutral\"; key?: string; keywords?: string; label: string | ((context: { inputValue: string | undefined; }) => string); multi?: boolean; selected?: boolean | (() => boolean); skipFilterScoring?: boolean; subOptions?: CommandOption[] | ((context: { inputValue: string; }) => CommandOption[]) | undefined; subOptionsInputVisible?: boolean; switch?: boolean; visible?: boolean | ((context: { inputValue: string; }) => boolean | undefined) | undefined }[])"
+                "tsType": "{ addon?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; description?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; detail?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; disabledReason?: string | (() => string); execute?: ((context: { dismiss: boolean; inputValue: string; }) => void) | undefined; external?: boolean; group?: { hidden?: boolean; label: string; priority?: number; separator?: boolean }; href?: string; intent?: \"danger\" | \"neutral\"; key?: string; keywords?: string; label: string | ((context: { inputValue: string | undefined; }) => string); multi?: boolean; selected?: boolean | (() => boolean); skipFilterScoring?: boolean; subOptions?: CommandOption[] | ((context: { inputValue: string; }) => CommandOption[]) | undefined; subOptionsInputVisible?: boolean; switch?: boolean; tab?: string; visible?: boolean | ((context: { inputValue: string; }) => boolean | undefined) | undefined }[] | ((context: { rename: () => void; }) => { addon?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; description?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; detail?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; disabledReason?: string | (() => string); execute?: ((context: { dismiss: boolean; inputValue: string; }) => void) | undefined; external?: boolean; group?: { hidden?: boolean; label: string; priority?: number; separator?: boolean }; href?: string; intent?: \"danger\" | \"neutral\"; key?: string; keywords?: string; label: string | ((context: { inputValue: string | undefined; }) => string); multi?: boolean; selected?: boolean | (() => boolean); skipFilterScoring?: boolean; subOptions?: CommandOption[] | ((context: { inputValue: string; }) => CommandOption[]) | undefined; subOptionsInputVisible?: boolean; switch?: boolean; tab?: string; visible?: boolean | ((context: { inputValue: string; }) => boolean | undefined) | undefined }[])"
               },
               "addonAfter": {
                 "description": "Status items such as counts or indicators to show at the end of the row,\nbefore the actions button. A `HoverCard` placed here opens beside the\nwhole row.",
@@ -132590,6 +132658,11 @@
       "components": ["Sortable"],
       "name": "Sortable",
       "source": "import { useState } from \"react\";\nimport { describe, expect, it } from \"vitest\";\n\nimport { render, screen } from \"../../vitest.rtl\";\nimport { Sortable } from \"./Sortable\";\nimport { SortableItem } from \"./SortableItem\";\n\ndescribe(\"Sortable\", () => {\n  function setup() {\n    function Queue() {\n      const [items, setItems] = useState([\"Draft brief\", \"Review copy\"]);\n\n      return (\n        <Sortable items={items} onItemsChange={setItems}>\n          {(items) =>\n            items.map((item, index) => (\n              <SortableItem index={index} item={item} key={item}>\n                {item}\n              </SortableItem>\n            ))\n          }\n        </Sortable>\n      );\n    }\n\n    return render(<Queue />);\n  }\n\n  it(\"renders the items in order\", () => {\n    setup();\n\n    expect(\n      screen\n        .getAllByText(/Draft brief|Review copy/)\n        .map((el) => el.textContent),\n    ).toEqual([\"Draft brief\", \"Review copy\"]);\n  });\n});\n"
+    },
+    "Spotlight": {
+      "components": ["Spotlight"],
+      "name": "Spotlight",
+      "source": "import { type ComponentPropsWithoutRef, useState } from \"react\";\nimport { describe, expect, it, vi } from \"vitest\";\n\nimport { render, screen } from \"../../vitest.rtl\";\nimport { Spotlight } from \"./Spotlight\";\nimport { SpotlightContent } from \"./SpotlightContent\";\n\ndescribe(\"Spotlight component\", () => {\n  function setup(\n    overrides: Partial<ComponentPropsWithoutRef<typeof Spotlight>> = {},\n  ) {\n    return render(\n      <Spotlight\n        defaultOpen\n        options={[\n          { label: \"Home\", tab: \"Pages\" },\n          { label: \"Settings\", tab: \"Pages\" },\n          { label: \"Ada Lovelace\", tab: \"People\" },\n        ]}\n        tabs={[\"Pages\", \"People\"]}\n        {...overrides}\n      >\n        <SpotlightContent />\n      </Spotlight>,\n    );\n  }\n\n  it(\"should show only the options of the picked tab\", async () => {\n    const { user } = setup();\n\n    await user.click(await screen.findByRole(\"tab\", { name: \"People\" }));\n\n    expect(screen.getByRole(\"tab\", { name: \"People\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n    expect(\n      screen.getAllByRole(\"option\").map((option) => option.textContent),\n    ).toEqual([\"Ada Lovelace\"]);\n    expect(screen.getByRole(\"combobox\")).toHaveFocus();\n  });\n\n  it(\"should switch tabs with the arrow keys from the edge of the text\", async () => {\n    const { user } = setup();\n\n    await user.click(await screen.findByRole(\"combobox\"));\n    await user.keyboard(\"{ArrowRight}\");\n    expect(screen.getByRole(\"tab\", { name: \"Pages\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n\n    await user.keyboard(\"se{ArrowLeft}{ArrowLeft}\");\n    expect(screen.getByRole(\"tab\", { name: \"Pages\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n\n    await user.keyboard(\"{ArrowLeft}\");\n    expect(screen.getByRole(\"tab\", { name: \"All\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n  });\n\n  it(\"should run the first option of the new tab on Enter\", async () => {\n    const execute = vi.fn();\n    const { user } = setup({\n      options: [\n        { execute, label: \"Home\", tab: \"Pages\" },\n        { label: \"Settings\", tab: \"Pages\" },\n        { label: \"Ada Lovelace\", tab: \"People\" },\n      ],\n    });\n\n    await user.click(await screen.findByRole(\"combobox\"));\n    await user.keyboard(\"{ArrowDown}{ArrowDown}{ArrowRight}{Enter}\");\n\n    expect(execute).toHaveBeenCalledTimes(1);\n  });\n\n  it(\"should keep a picked tab that has no options and offer to search all\", async () => {\n    const { user } = setup({\n      options: [{ label: \"Home\", tab: \"Pages\" }],\n    });\n\n    await user.click(await screen.findByRole(\"tab\", { name: \"People\" }));\n\n    expect(screen.getByRole(\"tab\", { name: \"People\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n    expect(screen.getByText(\"No results in People.\")).toBeInTheDocument();\n\n    await user.click(\n      screen.getByRole(\"button\", { hidden: true, name: \"Search all\" }),\n    );\n\n    expect(screen.getByRole(\"tab\", { name: \"All\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n    expect(\n      screen.getAllByRole(\"option\").map((option) => option.textContent),\n    ).toEqual([\"Home\"]);\n  });\n\n  it(\"should load the options of the picked tab when controlled\", async () => {\n    function App() {\n      const [tab, setTab] = useState<null | string>(null);\n      return (\n        <Spotlight\n          defaultOpen\n          onTabChange={setTab}\n          options={\n            tab === \"People\"\n              ? [{ label: \"Ada Lovelace\", tab: \"People\" }]\n              : [{ label: \"Home\", tab: \"Pages\" }]\n          }\n          tab={tab}\n          tabs={[\"Pages\", \"People\"]}\n        >\n          <SpotlightContent />\n        </Spotlight>\n      );\n    }\n    const { user } = render(<App />);\n\n    await user.click(await screen.findByRole(\"tab\", { name: \"People\" }));\n\n    expect(\n      screen.getAllByRole(\"option\").map((option) => option.textContent),\n    ).toEqual([\"Ada Lovelace\"]);\n  });\n\n  it(\"should describe the arrow keys on the search input\", async () => {\n    setup();\n\n    expect(await screen.findByRole(\"combobox\")).toHaveAccessibleDescription(\n      \"Left and Right arrows switch tabs.\",\n    );\n  });\n});\n"
     },
     "Tabs": {
       "components": ["Tabs"],

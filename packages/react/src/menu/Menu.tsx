@@ -32,6 +32,10 @@ export type MenuProps = ExcludeProps<
        */
       defaultOpen?: boolean;
       /**
+       * The initial tab in uncontrolled mode, or `null` for "All".
+       */
+      defaultTab?: null | string;
+      /**
        * Whether to always show the input or only if there are selectable options and/or when user starts to type.
        */
       inputVisible?: "always" | "if-needed";
@@ -39,6 +43,11 @@ export type MenuProps = ExcludeProps<
        * Handler that is called when the open state changes.
        */
       onOpenChange?: (open: boolean) => void;
+      /**
+       * Handler that is called when the user picks a tab, with `null` for
+       * "All".
+       */
+      onTabChange?: (tab: null | string) => void;
       /**
        * The open state in controlled mode.
        *
@@ -58,6 +67,18 @@ export type MenuProps = ExcludeProps<
        * Whether to show a small popover or a dialog on screens at least as wide as the `sm` breakpoint. Defaults to popover. Narrower screens always show a dialog.
        */
       size?: "lg" | "sm";
+      /**
+       * The tab in controlled mode, or `null` for "All".
+       *
+       * Control it to load the results of the picked tab yourself, such as
+       * from a server that searches one type at a time.
+       */
+      tab?: null | string;
+      /**
+       * Labels of the tabs to show above the list, after an "All" tab. Picking
+       * a tab narrows the list to the options whose `tab` matches its label.
+       */
+      tabs?: string[];
     }
   >,
   "enabled" | "onHover" | "onSelect"
@@ -93,14 +114,18 @@ export type MenuProps = ExcludeProps<
 export function Menu({
   children,
   defaultOpen = false,
+  defaultTab,
   inputValue: inputValueProp,
   inputVisible: inputVisibleProp,
   onInputValueChange,
   onOpenChange,
+  onTabChange,
   open: openProp,
   options: optionsProp,
   placeholder,
   size: sizeProp,
+  tab: tabProp,
+  tabs = [],
   ...props
 }: MenuProps) {
   const messages = useMessages();
@@ -126,6 +151,12 @@ export function Menu({
   });
 
   const [activeItemStack, setActiveItemStack] = useState<CommandOption[]>([]);
+  const [tab, setTab] = useControllableState({
+    caller: "@optiaxiom/react/Menu",
+    defaultProp: defaultTab ?? null,
+    onChange: onTabChange,
+    prop: tabProp,
+  });
   const [subMenuOpen, setSubMenuOpen] = useState(false);
   useEffect(() => {
     if (inputValue && size === "sm") {
@@ -150,10 +181,17 @@ export function Menu({
   const inputRef = useRef<HTMLInputElement>(null);
   const itemRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const tabOptions = useMemo(
+    () =>
+      tab === null
+        ? optionsProp
+        : optionsProp.filter((option) => option.tab === tab),
+    [optionsProp, tab],
+  );
   const options = useMemo(
     () =>
       size === "sm"
-        ? optionsProp.map((option) => ({
+        ? tabOptions.map((option) => ({
             ...option,
             label: option.subOptions
               ? resolveItemProperty(option.label, { inputValue }).replace(
@@ -180,9 +218,9 @@ export function Menu({
                 }
               }
               throw new Error(`Could not find item: ${stackKey}`);
-            }, optionsProp)
-          : optionsProp,
-    [activeItemStack, inputValue, optionsProp, size],
+            }, tabOptions)
+          : tabOptions,
+    [activeItemStack, tabOptions, inputValue, size],
   );
 
   const hasSelectableItem = useMemo(
@@ -243,7 +281,11 @@ export function Menu({
         setActiveItemStack={setActiveItemStack}
         setFocusVisible={setFocusVisible}
         setOpen={setOpen}
+        setTab={setTab}
         size={size}
+        tab={tab}
+        tabs={tabs}
+        tabsVisible={tabs.length > 0 && activeItemStack.length === 0}
         triggerRef={triggerRef}
       >
         <Command

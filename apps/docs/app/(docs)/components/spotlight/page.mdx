@@ -33,6 +33,14 @@ export default () => (
 );
 ```
 
+### Tabs
+
+Pass `tabs` to show tabs between the search input and the list: an "All" tab, then one tab per label in order. Give each option a `tab` with the label it belongs to, and picking a tab narrows the list to those options. Left and Right arrows switch tabs while the cursor is at the start or end of the search text.
+
+To load results for the picked tab yourself, such as from a server that searches one type at a time, control it with `tab` and `onTabChange`.
+
+<Demo component="spotlight/tabs-usage" />
+
 ### Recent items
 
 Use the `visible` callback on options to show recent items while the search input is empty, and search results once the user types.

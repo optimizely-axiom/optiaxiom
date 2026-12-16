@@ -10,7 +10,9 @@ import type { DialogContent } from "../dialog";
 import type { PopoverContent } from "../popover";
 import type { ExcludeProps } from "../utils";
 
+import { Button } from "../button";
 import { useCommandContext } from "../command/internals";
+import { useMessages } from "../locale";
 import { Spinner } from "../spinner";
 import { VisuallyHidden } from "../visually-hidden";
 import { useMenuContext } from "./MenuContext";
@@ -19,6 +21,7 @@ import { MenuInput } from "./MenuInput";
 import { MenuListbox } from "./MenuListbox";
 import { MenuPopoverContent } from "./MenuPopoverContent";
 import { useMenuSubContext } from "./MenuSubContext";
+import { MenuTabs } from "./MenuTabs";
 
 export type MenuContentProps = ExcludeProps<
   ComponentPropsWithoutRef<typeof DialogContent> &
@@ -39,13 +42,32 @@ export const MenuContent = forwardRef<HTMLDivElement, MenuContentProps>(
     const innerRef = useRef<HTMLDivElement>(null);
     const ref = useComposedRefs(innerRef, outerRef);
 
-    const { activeItemStack, inputRef, inputVisible, placeholder, size } =
-      useMenuContext("@optiaxiom/react/MenuContent");
-    const { empty, loading } = useCommandContext(
+    const {
+      activeItemStack,
+      inputRef,
+      inputVisible,
+      placeholder,
+      setTab,
+      size,
+      tab,
+      tabsVisible,
+    } = useMenuContext("@optiaxiom/react/MenuContent");
+    const { empty, inputValue, items, loading } = useCommandContext(
       "@optiaxiom/react/MenuContent",
     );
+    const messages = useMessages();
     const { setOpen } = useMenuSubContext("@optiaxiom/react/MenuContent");
     const Comp = size === "sm" ? MenuPopoverContent : MenuDialogContent;
+
+    // A long query would bury the tab name, so it is left out.
+    const query =
+      inputValue && inputValue.length <= 50 ? inputValue.trim() : "";
+    const tabEmptyText =
+      tabsVisible && tab !== null && !items.length && !loading
+        ? query
+          ? messages["No results for “{query}” in {tab}."](query, tab)
+          : messages["No results in {tab}."](tab)
+        : null;
 
     useEffect(() => {
       innerRef.current?.animate([{ scale: 1 }, { scale: 0.97 }, { scale: 1 }], {
@@ -87,8 +109,29 @@ export const MenuContent = forwardRef<HTMLDivElement, MenuContentProps>(
             placeholder={placeholder}
           />
         </VisuallyHidden>
+        <MenuTabs emptyText={tabEmptyText} />
         <MenuListbox
-          empty={empty}
+          empty={
+            empty === undefined && tabEmptyText ? (
+              <>
+                {tabEmptyText}
+                {/* Keyboard users reach "All" with the arrow keys, so the
+                    button stays out of the tab order and focus stays in the
+                    input. */}
+                <Button
+                  appearance="subtle"
+                  mt="8"
+                  onClick={() => setTab(null)}
+                  size="sm"
+                  tabIndex={-1}
+                >
+                  {messages["Search all"]}
+                </Button>
+              </>
+            ) : (
+              empty
+            )
+          }
           loading={loading === true ? "both" : loading || undefined}
           onScroll={() => setOpen(false)}
           p={size === "lg" ? "6" : "0"}
