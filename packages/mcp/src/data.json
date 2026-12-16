@@ -25206,7 +25206,7 @@
               "filename": "App.tsx"
             },
             {
-              "content": "import {\n  DataTableExpandableCell,\n  DataTableExpandableHeader,\n} from \"@optiaxiom/react/unstable\";\nimport { createColumnHelper } from \"@tanstack/react-table\";\n\ntype Data = {\n  amount: string;\n  id: string;\n  items: Array<Data>;\n  name: string;\n};\nconst columnHelper = createColumnHelper<Data>();\n\nexport const columns = [\n  columnHelper.accessor(\"id\", {\n    header: \"ID\",\n    size: 60,\n  }),\n  columnHelper.accessor(\"name\", {\n    cell: DataTableExpandableCell,\n    header: () => <DataTableExpandableHeader>Name</DataTableExpandableHeader>,\n    size: 200,\n  }),\n  columnHelper.accessor(\"amount\", {\n    cell: ({ getValue }) => `$${getValue()}`,\n    header: \"Amount\",\n  }),\n];\n",
+              "content": "import {\n  DataTableExpandableCell,\n  DataTableExpandableHeader,\n} from \"@optiaxiom/react\";\nimport { createColumnHelper } from \"@tanstack/react-table\";\n\ntype Data = {\n  amount: string;\n  id: string;\n  items: Array<Data>;\n  name: string;\n};\nconst columnHelper = createColumnHelper<Data>();\n\nexport const columns = [\n  columnHelper.accessor(\"id\", {\n    header: \"ID\",\n    size: 60,\n  }),\n  columnHelper.accessor(\"name\", {\n    cell: DataTableExpandableCell,\n    header: () => <DataTableExpandableHeader>Name</DataTableExpandableHeader>,\n    size: 200,\n  }),\n  columnHelper.accessor(\"amount\", {\n    cell: ({ getValue }) => `$${getValue()}`,\n    header: \"Amount\",\n  }),\n];\n",
               "filename": "columns.tsx"
             },
             {
@@ -25222,7 +25222,7 @@
           ],
           "title": "expanding-rows-usage",
           "description": "Follow the expanding guide to allow expanding and collapsing rows with `getExpandedRowModel` and `getSubRows`. On v9, register `rowExpandingFeature` with `expandedRowModel: createExpandedRowModel()`.\n\nUse the `DataTableExpandableHeader` and `DataTableExpandableCell` components to render columns with built-in buttons for toggling rows.\n\nFinally, combine it with the `loading` prop to show a loading state while expanded rows are being fetched. On v9, set `autoResetExpanded: false` when fetched rows go into `data`: v9 collapses every row whenever `data` changes.",
-          "heading": "Expanding rows ALPHA"
+          "heading": "Expanding rows"
         },
         {
           "code": [
@@ -27943,7 +27943,8 @@
     },
     "DataTableExpandableCell": {
       "description": "Table cell component with expandable row functionality.",
-      "import": "import { DataTableExpandableCell } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/data-table",
+      "import": "import { DataTableExpandableCell } from '@optiaxiom/react';",
       "name": "DataTableExpandableCell",
       "props": {
         "children": { "tsType": "ReactNode" },
@@ -27968,18 +27969,19 @@
         }
       },
       "required": ["getValue", "row"],
+      "since": "1.7.0",
       "group": "DataTable",
-      "since": "1.4.0",
       "category": ["data-display"],
       "docsUrl": "https://optimizely-axiom.github.io/optiaxiom/components/data-table"
     },
     "DataTableExpandableHeader": {
       "description": "Table header component for expandable columns.",
-      "import": "import { DataTableExpandableHeader } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/data-table",
+      "import": "import { DataTableExpandableHeader } from '@optiaxiom/react';",
       "name": "DataTableExpandableHeader",
       "props": { "children": { "tsType": "ReactNode" } },
+      "since": "1.7.0",
       "group": "DataTable",
-      "since": "1.4.0",
       "category": ["data-display"],
       "docsUrl": "https://optimizely-axiom.github.io/optiaxiom/components/data-table"
     },

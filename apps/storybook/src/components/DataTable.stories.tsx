@@ -8,6 +8,8 @@ import {
   DataTableAction,
   DataTableBody,
   DataTableCheckbox,
+  DataTableExpandableCell,
+  DataTableExpandableHeader,
   DataTableFooter,
   DataTableLabel,
   Flex,
@@ -15,10 +17,6 @@ import {
   Heading,
   Text,
 } from "@optiaxiom/react";
-import {
-  DataTableExpandableCell,
-  DataTableExpandableHeader,
-} from "@optiaxiom/react/unstable";
 import {
   type ColumnDef,
   columnPinningFeature,
