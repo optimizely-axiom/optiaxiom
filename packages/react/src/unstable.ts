@@ -7,4 +7,3 @@ export * from "./spotlight";
 export * from "./suggestion";
 export * from "./surface";
 export * from "./tree";
-export * from "./visually-hidden";

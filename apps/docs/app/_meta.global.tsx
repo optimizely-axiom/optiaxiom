@@ -182,6 +182,7 @@ export default {
       tree: {
         title: <AlphaItem>Tree</AlphaItem>,
       },
+      "visually-hidden": "VisuallyHidden",
     },
     title: "Components",
   },

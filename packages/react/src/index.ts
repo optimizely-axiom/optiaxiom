@@ -71,3 +71,4 @@ export * from "./toast";
 export * from "./toggle-button";
 export * from "./tooltip";
 export * from "./transition";
+export * from "./visually-hidden";

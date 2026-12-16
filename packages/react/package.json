@@ -420,6 +420,11 @@
       "types": "./dist/unstable.d.ts",
       "import": "./dist/esm/unstable.js",
       "require": "./dist/cjs/unstable.js"
+    },
+    "./visually-hidden": {
+      "types": "./dist/visually-hidden.d.ts",
+      "import": "./dist/esm/visually-hidden.js",
+      "require": "./dist/cjs/visually-hidden.js"
     }
   },
   "sideEffects": [

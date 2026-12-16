@@ -8,7 +8,7 @@ import {
 } from "@optiaxiom/react/file-upload";
 import { Flex } from "@optiaxiom/react/flex";
 import { toaster } from "@optiaxiom/react/toast";
-import { VisuallyHidden } from "@optiaxiom/react/unstable";
+import { VisuallyHidden } from "@optiaxiom/react/visually-hidden";
 import { useCallback, useRef, useState } from "react";
 
 import { useObserveValue } from "../hooks";

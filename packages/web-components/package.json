@@ -184,7 +184,8 @@
     "./TooltipRoot": "./dist/components/TooltipRoot.js",
     "./TooltipTrigger": "./dist/components/TooltipTrigger.js",
     "./Transition": "./dist/components/Transition.js",
-    "./TransitionGroup": "./dist/components/TransitionGroup.js"
+    "./TransitionGroup": "./dist/components/TransitionGroup.js",
+    "./VisuallyHidden": "./dist/components/VisuallyHidden.js"
   },
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",

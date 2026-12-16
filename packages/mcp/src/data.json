@@ -25261,7 +25261,7 @@
               "filename": "App.tsx"
             },
             {
-              "content": "import {\n  DataTableAction,\n  DataTableLabel,\n  EllipsisMenuButton,\n  Menu,\n  MenuContent,\n  MenuTrigger,\n  toaster,\n} from \"@optiaxiom/react\";\nimport { VisuallyHidden } from \"@optiaxiom/react/unstable\";\nimport { createColumnHelper } from \"@tanstack/react-table\";\n\nimport type { Item } from \"./data\";\n\nconst columnHelper = createColumnHelper<Item>();\n\nexport const columns = [\n  columnHelper.accessor(\"name\", {\n    cell: ({ getValue }) => <DataTableLabel>{getValue()}</DataTableLabel>,\n    header: \"Name\",\n  }),\n  columnHelper.accessor(\"status\", {\n    enableGlobalFilter: false,\n    filterFn: \"equals\",\n    header: \"Status\",\n  }),\n  columnHelper.accessor(\"owner\", {\n    enableGlobalFilter: false,\n    filterFn: \"equals\",\n    header: \"Owner\",\n  }),\n  columnHelper.display({\n    cell: ({ row }) => (\n      <Menu\n        options={[\n          {\n            execute: () => toaster.create(`Edit ${row.original.name}`),\n            label: \"Edit\",\n          },\n          {\n            execute: () => toaster.create(`Delete ${row.original.name}`),\n            intent: \"danger\",\n            label: \"Delete\",\n          },\n        ]}\n      >\n        <DataTableAction>\n          <MenuTrigger asChild>\n            <EllipsisMenuButton\n              appearance=\"subtle\"\n              aria-label={`Actions for ${row.original.name}`}\n              size=\"sm\"\n            />\n          </MenuTrigger>\n        </DataTableAction>\n        <MenuContent />\n      </Menu>\n    ),\n    enableResizing: false,\n    header: () => <VisuallyHidden>Actions</VisuallyHidden>,\n    id: \"actions\",\n    size: 64,\n  }),\n];\n",
+              "content": "import {\n  DataTableAction,\n  DataTableLabel,\n  EllipsisMenuButton,\n  Menu,\n  MenuContent,\n  MenuTrigger,\n  toaster,\n  VisuallyHidden,\n} from \"@optiaxiom/react\";\nimport { createColumnHelper } from \"@tanstack/react-table\";\n\nimport type { Item } from \"./data\";\n\nconst columnHelper = createColumnHelper<Item>();\n\nexport const columns = [\n  columnHelper.accessor(\"name\", {\n    cell: ({ getValue }) => <DataTableLabel>{getValue()}</DataTableLabel>,\n    header: \"Name\",\n  }),\n  columnHelper.accessor(\"status\", {\n    enableGlobalFilter: false,\n    filterFn: \"equals\",\n    header: \"Status\",\n  }),\n  columnHelper.accessor(\"owner\", {\n    enableGlobalFilter: false,\n    filterFn: \"equals\",\n    header: \"Owner\",\n  }),\n  columnHelper.display({\n    cell: ({ row }) => (\n      <Menu\n        options={[\n          {\n            execute: () => toaster.create(`Edit ${row.original.name}`),\n            label: \"Edit\",\n          },\n          {\n            execute: () => toaster.create(`Delete ${row.original.name}`),\n            intent: \"danger\",\n            label: \"Delete\",\n          },\n        ]}\n      >\n        <DataTableAction>\n          <MenuTrigger asChild>\n            <EllipsisMenuButton\n              appearance=\"subtle\"\n              aria-label={`Actions for ${row.original.name}`}\n              size=\"sm\"\n            />\n          </MenuTrigger>\n        </DataTableAction>\n        <MenuContent />\n      </Menu>\n    ),\n    enableResizing: false,\n    header: () => <VisuallyHidden>Actions</VisuallyHidden>,\n    id: \"actions\",\n    size: 64,\n  }),\n];\n",
               "filename": "columns.tsx"
             },
             {
@@ -124260,7 +124260,8 @@
     },
     "VisuallyHidden": {
       "description": "Hide content visually while keeping it available to screen readers, such as\nextra context for an icon or a status message.\n\nRenders a `span`, or its child with `asChild`. Other props such as `role`\nand `aria-live` land on that element. For a status message, keep the live\nregion mounted and change only its text: most screen readers don't announce\na region that mounts with its text already in it.",
-      "import": "import { VisuallyHidden } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/visually-hidden",
+      "import": "import { VisuallyHidden } from '@optiaxiom/react';",
       "name": "VisuallyHidden",
       "props": {
         "asChild": { "type": "boolean" },
@@ -124270,8 +124271,46 @@
           "type": "boolean"
         }
       },
+      "since": "1.9.18",
       "docsUrl": "https://optimizely-axiom.github.io/optiaxiom/components/visually-hidden",
-      "examples": []
+      "examples": [
+        {
+          "code": [
+            {
+              "content": "import type { ComponentPropsWithRef } from \"react\";\n\nimport { Button, VisuallyHidden } from \"@optiaxiom/react\";\n\nexport function App({\n  disabled = true,\n}: Pick<ComponentPropsWithRef<typeof VisuallyHidden>, \"disabled\">) {\n  return (\n    <Button>\n      Delete <VisuallyHidden disabled={disabled}>invoice INV001</VisuallyHidden>\n    </Button>\n  );\n}\n",
+              "filename": "App.tsx"
+            }
+          ],
+          "components": ["Button", "VisuallyHidden"],
+          "title": "disabled-usage",
+          "description": "Use the `disabled` prop to show the content visually instead of hiding it.",
+          "heading": "Disabled"
+        },
+        {
+          "code": [
+            {
+              "content": "\"use client\";\n\nimport { Button, VisuallyHidden } from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [status, setStatus] = useState(\"\");\n\n  return (\n    <>\n      <Button onClick={() => setStatus(\"Changes saved\")}>Save</Button>\n      <VisuallyHidden role=\"status\">{status}</VisuallyHidden>\n    </>\n  );\n}\n",
+              "filename": "App.tsx"
+            }
+          ],
+          "components": ["Button", "VisuallyHidden"],
+          "title": "status-usage",
+          "description": "Add `role=\"status\"` to announce a status message. Keep the element mounted and change only its text: most screen readers don't announce a region that mounts with its text already in it.",
+          "heading": "Status messages"
+        },
+        {
+          "code": [
+            {
+              "content": "import { Button, VisuallyHidden } from \"@optiaxiom/react\";\n\nexport function App() {\n  return (\n    <Button>\n      Delete <VisuallyHidden>invoice INV001</VisuallyHidden>\n    </Button>\n  );\n}\n",
+              "filename": "App.tsx"
+            }
+          ],
+          "components": ["Button", "VisuallyHidden"],
+          "title": "usage",
+          "description": "Wrap the text that only screen reader users need. The button below reads as \"Delete invoice INV001\" to a screen reader.",
+          "heading": "Usage"
+        }
+      ]
     }
   },
   "guides": {
