@@ -3,7 +3,6 @@ export * from "./data-table/unstable";
 export * from "./highlight";
 export * from "./layout";
 export * from "./pill";
-export * from "./range";
 export * from "./spotlight";
 export * from "./suggestion";
 export * from "./surface";

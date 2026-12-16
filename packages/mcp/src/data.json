@@ -91104,7 +91104,8 @@
     },
     "Range": {
       "description": "Allow users to select a numeric value within a range.",
-      "import": "import { Range } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/range",
+      "import": "import { Range } from '@optiaxiom/react';",
       "name": "Range",
       "props": {
         "alignItems": {
@@ -91903,7 +91904,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Box, Button, Group } from \"@optiaxiom/react\";\nimport { Range } from \"@optiaxiom/react/unstable\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [value, setValue] = useState(50);\n\n  return (\n    <Group flexDirection=\"column\" gap=\"16\" w=\"384\">\n      <Group gap=\"16\">\n        <Range onValueChange={setValue} value={value} />\n        <Box asChild fontSize=\"md\" w=\"56\">\n          <output>{value}</output>\n        </Box>\n      </Group>\n      <Button\n        alignSelf=\"start\"\n        disabled={value === 50}\n        onClick={() => setValue(50)}\n      >\n        Reset\n      </Button>\n    </Group>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { Box, Button, Group, Range } from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [value, setValue] = useState(50);\n\n  return (\n    <Group flexDirection=\"column\" gap=\"16\" w=\"384\">\n      <Group gap=\"16\">\n        <Range onValueChange={setValue} value={value} />\n        <Box asChild fontSize=\"md\" w=\"56\">\n          <output>{value}</output>\n        </Box>\n      </Group>\n      <Button\n        alignSelf=\"start\"\n        disabled={value === 50}\n        onClick={() => setValue(50)}\n      >\n        Reset\n      </Button>\n    </Group>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -91915,7 +91916,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Range } from \"@optiaxiom/react/unstable\";\n\nexport function App({ disabled = true }: { disabled?: boolean }) {\n  return <Range defaultValue={30} disabled={disabled} w=\"384\" />;\n}\n",
+              "content": "\"use client\";\n\nimport { Range } from \"@optiaxiom/react\";\n\nexport function App({ disabled = true }: { disabled?: boolean }) {\n  return <Range defaultValue={30} disabled={disabled} w=\"384\" />;\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -91927,7 +91928,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Range } from \"@optiaxiom/react/unstable\";\n\nexport function App({ showTooltip = true }: { showTooltip?: boolean }) {\n  return (\n    <Range\n      defaultValue={30}\n      getLabel={(value) => `${value}%`}\n      showTooltip={showTooltip}\n      w=\"384\"\n    />\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { Range } from \"@optiaxiom/react\";\n\nexport function App({ showTooltip = true }: { showTooltip?: boolean }) {\n  return (\n    <Range\n      defaultValue={30}\n      getLabel={(value) => `${value}%`}\n      showTooltip={showTooltip}\n      w=\"384\"\n    />\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -91939,7 +91940,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Group, Text } from \"@optiaxiom/react\";\nimport { Range } from \"@optiaxiom/react/unstable\";\n\nexport function App() {\n  return (\n    <Group flexDirection=\"column\" gap=\"16\">\n      <Text>Generate labels dynamically</Text>\n      <Range\n        defaultValue={20}\n        getLabel={(value) => `${value}%`}\n        marks={[20, 50, 80]}\n        w=\"384\"\n      />\n      <Text>Specify labels for each mark</Text>\n      <Range\n        defaultValue={20}\n        marks={[\n          { label: \"20%\", value: 20 },\n          { label: \"50%\", value: 50 },\n          { label: \"80%\", value: 80 },\n        ]}\n        w=\"384\"\n      />\n    </Group>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { Group, Range, Text } from \"@optiaxiom/react\";\n\nexport function App() {\n  return (\n    <Group flexDirection=\"column\" gap=\"16\">\n      <Text>Generate labels dynamically</Text>\n      <Range\n        defaultValue={20}\n        getLabel={(value) => `${value}%`}\n        marks={[20, 50, 80]}\n        w=\"384\"\n      />\n      <Text>Specify labels for each mark</Text>\n      <Range\n        defaultValue={20}\n        marks={[\n          { label: \"20%\", value: 20 },\n          { label: \"50%\", value: 50 },\n          { label: \"80%\", value: 80 },\n        ]}\n        w=\"384\"\n      />\n    </Group>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -91951,7 +91952,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport type { ComponentPropsWithRef } from \"react\";\n\nimport { Range } from \"@optiaxiom/react/unstable\";\n\nexport function App({\n  size,\n}: Pick<ComponentPropsWithRef<typeof Range>, \"size\">) {\n  return <Range defaultValue={20} marks={[20, 50, 80]} size={size} w=\"384\" />;\n}\n",
+              "content": "\"use client\";\n\nimport type { ComponentPropsWithRef } from \"react\";\n\nimport { Range } from \"@optiaxiom/react\";\n\nexport function App({\n  size,\n}: Pick<ComponentPropsWithRef<typeof Range>, \"size\">) {\n  return <Range defaultValue={20} marks={[20, 50, 80]} size={size} w=\"384\" />;\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -91963,7 +91964,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Range } from \"@optiaxiom/react/unstable\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [value, setValue] = useState(85);\n  return (\n    <Range\n      marks={[70, 80, 90, 100]}\n      max={100}\n      min={70}\n      onValueChange={setValue}\n      showTooltip\n      step={5}\n      value={value}\n      w=\"384\"\n    />\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { Range } from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [value, setValue] = useState(85);\n  return (\n    <Range\n      marks={[70, 80, 90, 100]}\n      max={100}\n      min={70}\n      onValueChange={setValue}\n      showTooltip\n      step={5}\n      value={value}\n      w=\"384\"\n    />\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -91975,7 +91976,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Range } from \"@optiaxiom/react/unstable\";\n\nexport function App({ showTooltip = true }: { showTooltip?: boolean }) {\n  return <Range defaultValue={30} showTooltip={showTooltip} w=\"384\" />;\n}\n",
+              "content": "\"use client\";\n\nimport { Range } from \"@optiaxiom/react\";\n\nexport function App({ showTooltip = true }: { showTooltip?: boolean }) {\n  return <Range defaultValue={30} showTooltip={showTooltip} w=\"384\" />;\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -91987,7 +91988,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport type { ComponentPropsWithoutRef } from \"react\";\n\nimport { Field } from \"@optiaxiom/react\";\nimport { Range } from \"@optiaxiom/react/unstable\";\n\nexport function App({\n  description,\n  error,\n  label = \"Significance Level\",\n  required = false,\n}: Pick<\n  ComponentPropsWithoutRef<typeof Field>,\n  \"description\" | \"error\" | \"label\" | \"required\"\n>) {\n  return (\n    <Field\n      description={description}\n      error={error}\n      label={label}\n      required={required}\n      w=\"384\"\n    >\n      <Range\n        defaultValue={95}\n        getLabel={(value) => `${value}%`}\n        marks={[85, 90, 95, 99]}\n        max={99}\n        min={85}\n        showTooltip\n      />\n    </Field>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport type { ComponentPropsWithoutRef } from \"react\";\n\nimport { Field, Range } from \"@optiaxiom/react\";\n\nexport function App({\n  description,\n  error,\n  label = \"Significance Level\",\n  required = false,\n}: Pick<\n  ComponentPropsWithoutRef<typeof Field>,\n  \"description\" | \"error\" | \"label\" | \"required\"\n>) {\n  return (\n    <Field\n      description={description}\n      error={error}\n      label={label}\n      required={required}\n      w=\"384\"\n    >\n      <Range\n        defaultValue={95}\n        getLabel={(value) => `${value}%`}\n        marks={[85, 90, 95, 99]}\n        max={99}\n        min={85}\n        showTooltip\n      />\n    </Field>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],

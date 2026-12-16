@@ -10,6 +10,7 @@ import {
   Input,
   Radio,
   RadioGroup,
+  Range,
   Select,
   SelectContent,
   SelectTrigger,
@@ -22,7 +23,6 @@ import {
   Textarea,
   ThemeProvider,
 } from "@optiaxiom/react";
-import { Range } from "@optiaxiom/react/unstable";
 import { useEffect, useState } from "react";
 
 type StoryArgs = {

@@ -158,9 +158,7 @@ export default {
       popover: "Popover",
       progress: "Progress",
       "radio-group": "RadioGroup",
-      range: {
-        title: <AlphaItem>Range</AlphaItem>,
-      },
+      range: "Range",
       "search-input": "SearchInput",
       "segmented-control": "SegmentedControl",
       select: "Select",

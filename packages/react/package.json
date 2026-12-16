@@ -296,6 +296,11 @@
       "import": "./dist/esm/radio.js",
       "require": "./dist/cjs/radio.js"
     },
+    "./range": {
+      "types": "./dist/range.d.ts",
+      "import": "./dist/esm/range.js",
+      "require": "./dist/cjs/range.js"
+    },
     "./search-input": {
       "types": "./dist/search-input.d.ts",
       "import": "./dist/esm/search-input.js",
