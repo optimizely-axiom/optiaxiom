@@ -83587,7 +83587,8 @@
     },
     "PillMenu": {
       "description": "Multi-select dropdown menu that shows the selected items as pills, e.g. for\npicking tags.",
-      "import": "import { PillMenu } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/pill-menu",
+      "import": "import { PillMenu } from '@optiaxiom/react';",
       "name": "PillMenu",
       "props": {
         "alignItems": {
@@ -84607,7 +84608,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { type MenuOption } from \"@optiaxiom/react\";\nimport {\n  PillMenu,\n  PillMenuContent,\n  PillMenuTrigger,\n} from \"@optiaxiom/react/unstable\";\nimport { useMemo, useState } from \"react\";\n\nconst colors = [\"Ocean\", \"Blue\", \"Purple\", \"Red\", \"Orange\", \"Yellow\"];\n\nexport function App() {\n  const [selected, setSelected] = useState(\n    colors.filter((_, index) => index % 3 === 0),\n  );\n\n  const options = useMemo(\n    () =>\n      colors.map(\n        (color) =>\n          ({\n            execute: () =>\n              setSelected((values) =>\n                values.includes(color)\n                  ? values.filter((v) => v !== color)\n                  : [...values, color],\n              ),\n            label: color,\n            multi: true,\n            selected: () => selected.includes(color),\n          }) satisfies MenuOption,\n      ),\n    [selected],\n  );\n  const value = useMemo(\n    () => options.filter((option) => selected.includes(option.label)),\n    [options, selected],\n  );\n\n  return (\n    <PillMenu options={options} value={value}>\n      <PillMenuTrigger>Add color</PillMenuTrigger>\n      <PillMenuContent />\n    </PillMenu>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport {\n  type MenuOption,\n  PillMenu,\n  PillMenuContent,\n  PillMenuTrigger,\n} from \"@optiaxiom/react\";\nimport { useMemo, useState } from \"react\";\n\nconst colors = [\"Ocean\", \"Blue\", \"Purple\", \"Red\", \"Orange\", \"Yellow\"];\n\nexport function App() {\n  const [selected, setSelected] = useState(\n    colors.filter((_, index) => index % 3 === 0),\n  );\n\n  const options = useMemo(\n    () =>\n      colors.map(\n        (color) =>\n          ({\n            execute: () =>\n              setSelected((values) =>\n                values.includes(color)\n                  ? values.filter((v) => v !== color)\n                  : [...values, color],\n              ),\n            label: color,\n            multi: true,\n            selected: () => selected.includes(color),\n          }) satisfies MenuOption,\n      ),\n    [selected],\n  );\n  const value = useMemo(\n    () => options.filter((option) => selected.includes(option.label)),\n    [options, selected],\n  );\n\n  return (\n    <PillMenu options={options} value={value}>\n      <PillMenuTrigger>Add color</PillMenuTrigger>\n      <PillMenuContent />\n    </PillMenu>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -84624,7 +84625,8 @@
     },
     "PillMenuContent": {
       "description": "PillMenuContent component from Axiom Design System",
-      "import": "import { PillMenuContent } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/pill-menu",
+      "import": "import { PillMenuContent } from '@optiaxiom/react';",
       "name": "PillMenuContent",
       "props": {
         "align": { "enum": ["center", "end", "start"] },
@@ -85379,7 +85381,8 @@
     },
     "PillMenuTrigger": {
       "description": "PillMenuTrigger component from Axiom Design System",
-      "import": "import { PillMenuTrigger } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/pill-menu",
+      "import": "import { PillMenuTrigger } from '@optiaxiom/react';",
       "name": "PillMenuTrigger",
       "props": {
         "alignItems": {

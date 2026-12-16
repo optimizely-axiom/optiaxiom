@@ -266,6 +266,11 @@
       "import": "./dist/esm/paper.js",
       "require": "./dist/cjs/paper.js"
     },
+    "./pill-menu": {
+      "types": "./dist/pill-menu.d.ts",
+      "import": "./dist/esm/pill-menu.js",
+      "require": "./dist/cjs/pill-menu.js"
+    },
     "./popover": {
       "types": "./dist/popover.d.ts",
       "import": "./dist/esm/popover.js",

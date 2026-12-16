@@ -41,6 +41,7 @@ export * from "./modal";
 export * from "./nav";
 export * from "./pagination";
 export * from "./paper";
+export * from "./pill-menu";
 export * from "./popover";
 export * from "./progress";
 export * from "./radio";

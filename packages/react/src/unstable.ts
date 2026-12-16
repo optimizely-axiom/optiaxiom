@@ -5,7 +5,6 @@ export * from "./highlight";
 export * from "./hover-card";
 export * from "./layout";
 export * from "./pill";
-export * from "./pill-menu";
 export * from "./range";
 export * from "./spotlight";
 export * from "./suggestion";
