@@ -391,6 +391,11 @@
       "import": "./dist/esm/theme-provider.js",
       "require": "./dist/cjs/theme-provider.js"
     },
+    "./time": {
+      "types": "./dist/time.d.ts",
+      "import": "./dist/esm/time.js",
+      "require": "./dist/cjs/time.js"
+    },
     "./toast": {
       "types": "./dist/toast.d.ts",
       "import": "./dist/esm/toast.js",

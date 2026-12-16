@@ -175,6 +175,7 @@ export default {
       tabs: "Tabs",
       text: "Text",
       textarea: "Textarea",
+      time: "Time",
       toast: "Toast",
       "toggle-button": "ToggleButton",
       tooltip: "Tooltip",

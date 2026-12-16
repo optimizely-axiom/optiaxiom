@@ -22,7 +22,7 @@ import type {
 import type { SeparatorProps } from "@optiaxiom/react/separator";
 import type { SwitchProps } from "@optiaxiom/react/switch";
 import type { TextProps } from "@optiaxiom/react/text";
-import type { TimeProps } from "@optiaxiom/react/unstable";
+import type { TimeProps } from "@optiaxiom/react/time";
 
 import { Validator } from "@cfworker/json-schema";
 

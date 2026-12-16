@@ -66,6 +66,7 @@ export * from "./text";
 export * from "./textarea";
 export * from "./theme";
 export * from "./theme-provider";
+export * from "./time";
 export * from "./toast";
 export * from "./toggle-button";
 export * from "./tooltip";

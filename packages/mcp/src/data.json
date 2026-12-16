@@ -119799,7 +119799,8 @@
     },
     "Time": {
       "description": "Displays a date, and optionally its time, formatted for the current locale\ninside a semantic `<time>` element.",
-      "import": "import { Time } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/time",
+      "import": "import { Time } from '@optiaxiom/react';",
       "name": "Time",
       "props": {
         "alignItems": {
@@ -120572,9 +120573,47 @@
         }
       },
       "required": ["date"],
+      "since": "1.9.11",
       "category": ["data-display"],
       "docsUrl": "https://optimizely-axiom.github.io/optiaxiom/components/time",
-      "examples": []
+      "examples": [
+        {
+          "code": [
+            {
+              "content": "import type { ComponentPropsWithRef } from \"react\";\n\nimport { Time } from \"@optiaxiom/react\";\n\nexport function App({\n  showTime = true,\n}: Pick<ComponentPropsWithRef<typeof Time>, \"showTime\">) {\n  return <Time date=\"2025-01-22T14:30:00Z\" showTime={showTime} />;\n}\n",
+              "filename": "App.tsx"
+            }
+          ],
+          "components": ["Time"],
+          "title": "show-time-usage",
+          "description": "Use the `showTime` prop to add the time of day after the date.",
+          "heading": "Show time"
+        },
+        {
+          "code": [
+            {
+              "content": "import { Time } from \"@optiaxiom/react\";\n\nexport function App() {\n  return <Time date=\"2025-01-22T14:30:00Z\" showDate={false} showTime />;\n}\n",
+              "filename": "App.tsx"
+            }
+          ],
+          "components": ["Time"],
+          "title": "time-only-usage",
+          "description": "Set `showDate` to `false` together with `showTime` to show only the time of day.",
+          "heading": "Time only"
+        },
+        {
+          "code": [
+            {
+              "content": "import { Time } from \"@optiaxiom/react\";\n\nexport function App() {\n  return <Time date=\"2025-01-22T14:30:00Z\" />;\n}\n",
+              "filename": "App.tsx"
+            }
+          ],
+          "components": ["Time"],
+          "title": "usage",
+          "description": "Pass a `Date` object or an ISO 8601 string to the `date` prop. Values that can't be parsed render nothing.",
+          "heading": "Usage"
+        }
+      ]
     },
     "ToastProvider": {
       "description": "Provider component for toast notifications. This is included in AxiomProvider\nby default - you only need to use this component directly for advanced\ncustomization. Use `toaster.create()` to display toast messages.\n\nA toast briefly confirms something that already happened, like \"Changes\nsaved\". It closes on its own, so nothing can depend on the user reading it or\nclicking its action, and whatever the action does must be reachable\nelsewhere too. Toasts with an action stay open 1.5× the provider's\n`duration`. Don't use a toast for:\n\n- Undo windows that hold a change back: apply the change right away and make\n  the action restore it, without a confirmation dialog beforehand.\n- Progress on running work: show it on the control that started it, with\n  `Button` `loading` or an inline `Spinner`.\n- Long or persistent messages: use `Banner` or `Alert`.",
