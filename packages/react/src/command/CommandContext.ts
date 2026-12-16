@@ -140,6 +140,11 @@ export type CommandOption = {
    */
   switch?: boolean;
   /**
+   * Label of the Menu or Spotlight tab the item shows under, one of the
+   * labels in its `tabs`. Items without one show only under "All".
+   */
+  tab?: string;
+  /**
    * Override the default filtering logic and fully control when an item is
    * visible based on the current inputValue. Set `true` for options you
    * already filtered yourself, such as results loaded as the user types.

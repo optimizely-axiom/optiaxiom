@@ -126,6 +126,19 @@ export const Basic: Story = {
   },
 };
 
+export const Tabs: Story = {
+  args: {
+    // Full height up to the dialog's cap, so switching tabs doesn't resize it.
+    children: <SpotlightContent h="full" />,
+    options: pages.map((page) => ({
+      description: page.description,
+      label: page.title,
+      tab: page.category.label,
+    })),
+    tabs: Object.keys(categories),
+  },
+};
+
 export const IconOnly: Story = {
   args: {
     children: (

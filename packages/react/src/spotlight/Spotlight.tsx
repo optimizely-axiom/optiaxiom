@@ -27,6 +27,9 @@ export type SpotlightProps = ExcludeProps<
  * and always shows the search input. It opens with Cmd/Ctrl+K, and
  * `SpotlightTrigger` renders a search button that opens it too.
  *
+ * Pass `tabs` to show tabs above the list: an "All" tab, then one tab per
+ * label that narrows the list to the options with a matching `tab`.
+ *
  * @category navigation
  * @since 0.5.0
  * @experimental
