@@ -1,5 +1,12 @@
 # @optiaxiom/react
 
+## 3.8.2
+
+### Patch Changes
+
+- 73a2cf5: updated dependencies to their latest compatible versions
+- 9be32ef: Keep the search input of `Menu` inside its popover when an option label is wider than the popover max width.
+
 ## 3.8.1
 
 ### Patch Changes
