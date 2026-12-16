@@ -628,6 +628,40 @@ export const Virtualized: Story = {
   },
 };
 
+export const LongLabels: Story = {
+  args: {
+    children: (
+      <>
+        <MenuTrigger>Select organization</MenuTrigger>
+        <MenuContent />
+      </>
+    ),
+    inputVisible: "always",
+    options: [
+      { label: "Acme" },
+      { label: "Globex Corporation" },
+      {
+        label: "Initech Holdings International - Customer Experience (Legacy)",
+      },
+    ],
+  },
+  play: async () => {
+    const dialog = await screen.findByRole("dialog");
+    // Wait for Radix to position the popover, which settles its max width.
+    await waitFor(() =>
+      expect(
+        dialog.parentElement?.style.getPropertyValue(
+          "--radix-popper-available-width",
+        ),
+      ).not.toBe(""),
+    );
+    const input = screen.getByRole("combobox").getBoundingClientRect();
+    await expect(input.right).toBeLessThanOrEqual(
+      dialog.getBoundingClientRect().right,
+    );
+  },
+};
+
 export const Nested: Story = {
   args: {
     children: (
