@@ -83,6 +83,7 @@
     "./Group": "./dist/components/Group.js",
     "./Heading": "./dist/components/Heading.js",
     "./Indicator": "./dist/components/Indicator.js",
+    "./InlineInput": "./dist/components/InlineInput.js",
     "./Input": "./dist/components/Input.js",
     "./InputAddon": "./dist/components/InputAddon.js",
     "./InputControl": "./dist/components/InputControl.js",

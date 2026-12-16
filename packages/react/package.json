@@ -175,6 +175,11 @@
       "import": "./dist/esm/indicator.js",
       "require": "./dist/cjs/indicator.js"
     },
+    "./inline-input": {
+      "types": "./dist/inline-input.d.ts",
+      "import": "./dist/esm/inline-input.js",
+      "require": "./dist/cjs/inline-input.js"
+    },
     "./input": {
       "types": "./dist/input.d.ts",
       "import": "./dist/esm/input.js",

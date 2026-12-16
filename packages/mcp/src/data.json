@@ -63798,7 +63798,8 @@
     },
     "InlineInput": {
       "description": "Seamless textbox for capturing user input with completely customizable visual styles.",
-      "import": "import { InlineInput } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/inline-input",
+      "import": "import { InlineInput } from '@optiaxiom/react';",
       "name": "InlineInput",
       "props": {
         "alignItems": {
@@ -64594,7 +64595,7 @@
         {
           "code": [
             {
-              "content": "import { Heading } from \"@optiaxiom/react\";\nimport { InlineInput } from \"@optiaxiom/react/unstable\";\n\nexport function App() {\n  return (\n    <Heading\n      asChild\n      bg=\"bg.secondary\"\n      color=\"fg.default\"\n      level=\"4\"\n      px=\"12\"\n      py=\"8\"\n      rounded=\"md\"\n      w=\"224\"\n    >\n      <InlineInput label=\"Task title\" />\n    </Heading>\n  );\n}\n",
+              "content": "import { Heading, InlineInput } from \"@optiaxiom/react\";\n\nexport function App() {\n  return (\n    <Heading\n      asChild\n      bg=\"bg.secondary\"\n      color=\"fg.default\"\n      level=\"4\"\n      px=\"12\"\n      py=\"8\"\n      rounded=\"md\"\n      w=\"224\"\n    >\n      <InlineInput label=\"Task title\" />\n    </Heading>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -64606,7 +64607,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Group, Text } from \"@optiaxiom/react\";\nimport { InlineInput } from \"@optiaxiom/react/unstable\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [value, setValue] = useState(\"\");\n\n  return (\n    <Group color=\"fg.default\" flexDirection=\"column\" gap=\"16\">\n      <Text asChild w=\"224\">\n        <InlineInput label=\"Task title\" onValueChange={setValue} />\n      </Text>\n      <Text>\n        Typed: <strong>{value}</strong>\n      </Text>\n    </Group>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { Group, InlineInput, Text } from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [value, setValue] = useState(\"\");\n\n  return (\n    <Group color=\"fg.default\" flexDirection=\"column\" gap=\"16\">\n      <Text asChild w=\"224\">\n        <InlineInput label=\"Task title\" onValueChange={setValue} />\n      </Text>\n      <Text>\n        Typed: <strong>{value}</strong>\n      </Text>\n    </Group>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -64618,7 +64619,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Heading, toaster } from \"@optiaxiom/react\";\nimport { InlineInput } from \"@optiaxiom/react/unstable\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [serverValue, setServerValue] = useState(\"Sample title\");\n  const [value, setValue] = useState(serverValue);\n\n  function setTitle() {\n    setTimeout(() => {\n      if (!value.length) {\n        setValue(serverValue);\n        toaster.create(\"Title is a required field\", { intent: \"danger\" });\n      } else if (value !== serverValue) {\n        setServerValue(value);\n        toaster.create(\"Title updated\", { intent: \"success\" });\n      }\n    }, 300);\n  }\n\n  return (\n    <Heading asChild level=\"4\" w=\"224\">\n      <InlineInput\n        label=\"Task title\"\n        onBlur={setTitle}\n        onKeyDown={(event) => {\n          if (event.key === \"Enter\") {\n            setTitle();\n          }\n        }}\n        onValueChange={setValue}\n        value={value}\n      />\n    </Heading>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { Heading, InlineInput, toaster } from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [serverValue, setServerValue] = useState(\"Sample title\");\n  const [value, setValue] = useState(serverValue);\n\n  function setTitle() {\n    setTimeout(() => {\n      if (!value.length) {\n        setValue(serverValue);\n        toaster.create(\"Title is a required field\", { intent: \"danger\" });\n      } else if (value !== serverValue) {\n        setServerValue(value);\n        toaster.create(\"Title updated\", { intent: \"success\" });\n      }\n    }, 300);\n  }\n\n  return (\n    <Heading asChild level=\"4\" w=\"224\">\n      <InlineInput\n        label=\"Task title\"\n        onBlur={setTitle}\n        onKeyDown={(event) => {\n          if (event.key === \"Enter\") {\n            setTitle();\n          }\n        }}\n        onValueChange={setValue}\n        value={value}\n      />\n    </Heading>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -64630,7 +64631,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport type { ComponentPropsWithoutRef } from \"react\";\n\nimport { Text } from \"@optiaxiom/react\";\nimport { InlineInput } from \"@optiaxiom/react/unstable\";\n\nexport function App({\n  disabled = true,\n}: Pick<ComponentPropsWithoutRef<typeof InlineInput>, \"disabled\">) {\n  return (\n    <Text asChild color=\"fg.default\" w=\"224\">\n      <InlineInput\n        defaultValue=\"Sample task title\"\n        disabled={disabled}\n        label=\"Task title\"\n      />\n    </Text>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport type { ComponentPropsWithoutRef } from \"react\";\n\nimport { InlineInput, Text } from \"@optiaxiom/react\";\n\nexport function App({\n  disabled = true,\n}: Pick<ComponentPropsWithoutRef<typeof InlineInput>, \"disabled\">) {\n  return (\n    <Text asChild color=\"fg.default\" w=\"224\">\n      <InlineInput\n        defaultValue=\"Sample task title\"\n        disabled={disabled}\n        label=\"Task title\"\n      />\n    </Text>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -64642,7 +64643,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport type { ComponentPropsWithoutRef } from \"react\";\n\nimport { Text } from \"@optiaxiom/react\";\nimport { InlineInput } from \"@optiaxiom/react/unstable\";\n\nexport function App({\n  multiline = true,\n}: Pick<ComponentPropsWithoutRef<typeof InlineInput>, \"multiline\">) {\n  return (\n    <Text asChild color=\"fg.default\" w=\"224\">\n      <InlineInput label=\"Task description\" multiline={multiline} />\n    </Text>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport type { ComponentPropsWithoutRef } from \"react\";\n\nimport { InlineInput, Text } from \"@optiaxiom/react\";\n\nexport function App({\n  multiline = true,\n}: Pick<ComponentPropsWithoutRef<typeof InlineInput>, \"multiline\">) {\n  return (\n    <Text asChild color=\"fg.default\" w=\"224\">\n      <InlineInput label=\"Task description\" multiline={multiline} />\n    </Text>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -64654,7 +64655,7 @@
         {
           "code": [
             {
-              "content": "import { Text } from \"@optiaxiom/react\";\nimport { InlineInput } from \"@optiaxiom/react/unstable\";\n\nexport function App() {\n  return (\n    <Text asChild color=\"fg.default\" w=\"224\">\n      <InlineInput label=\"Task title\" placeholder=\"Enter a task title...\" />\n    </Text>\n  );\n}\n",
+              "content": "import { InlineInput, Text } from \"@optiaxiom/react\";\n\nexport function App() {\n  return (\n    <Text asChild color=\"fg.default\" w=\"224\">\n      <InlineInput label=\"Task title\" placeholder=\"Enter a task title...\" />\n    </Text>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -64666,7 +64667,7 @@
         {
           "code": [
             {
-              "content": "import { Text } from \"@optiaxiom/react\";\nimport { InlineInput } from \"@optiaxiom/react/unstable\";\n\nexport function App() {\n  return (\n    <Text asChild color=\"fg.default\" w=\"224\">\n      <InlineInput label=\"Task title\" />\n    </Text>\n  );\n}\n",
+              "content": "import { InlineInput, Text } from \"@optiaxiom/react\";\n\nexport function App() {\n  return (\n    <Text asChild color=\"fg.default\" w=\"224\">\n      <InlineInput label=\"Task title\" />\n    </Text>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],

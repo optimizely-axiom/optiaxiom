@@ -144,9 +144,7 @@ export default {
         title: <AlphaItem>HoverCard</AlphaItem>,
       },
       indicator: "Indicator",
-      "inline-input": {
-        display: "hidden",
-      },
+      "inline-input": "InlineInput",
       input: "Input",
       kbd: {
         display: "hidden",

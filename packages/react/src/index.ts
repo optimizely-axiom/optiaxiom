@@ -27,6 +27,7 @@ export * from "./grid";
 export * from "./group";
 export * from "./heading";
 export * from "./indicator";
+export * from "./inline-input";
 export * from "./input";
 export * from "./kbd";
 export * from "./label-menu-button";
