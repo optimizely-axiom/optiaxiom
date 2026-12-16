@@ -11,13 +11,11 @@ import {
   Menu,
   MenuContent,
   MenuTrigger,
-  Text,
-} from "@optiaxiom/react";
-import {
   Sortable,
   SortableHandle,
   SortableItem,
-} from "@optiaxiom/react/unstable";
+  Text,
+} from "@optiaxiom/react";
 import { useState } from "react";
 
 import { data } from "./data";

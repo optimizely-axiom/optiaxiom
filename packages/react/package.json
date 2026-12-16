@@ -306,6 +306,11 @@
       "import": "./dist/esm/skeleton.js",
       "require": "./dist/cjs/skeleton.js"
     },
+    "./sortable": {
+      "types": "./dist/sortable.d.ts",
+      "import": "./dist/esm/sortable.js",
+      "require": "./dist/cjs/sortable.js"
+    },
     "./spinner": {
       "types": "./dist/spinner.d.ts",
       "import": "./dist/esm/spinner.js",

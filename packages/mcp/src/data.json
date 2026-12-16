@@ -100372,7 +100372,8 @@
     },
     "Sortable": {
       "description": "Basic building blocks for sortable interfaces.",
-      "import": "import { Sortable } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/sortable",
+      "import": "import { Sortable } from '@optiaxiom/react';",
       "name": "Sortable",
       "props": {
         "alignItems": {
@@ -101199,7 +101200,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Sortable, SortableItem } from \"@optiaxiom/react/unstable\";\n\nexport function App() {\n  return (\n    <Sortable items={[\"A\", \"B\", \"C\"]}>\n      {(items) =>\n        items.map((item, index) => (\n          <SortableItem border=\"1\" index={index} item={item} key={item}>\n            {index}. Item {item}\n          </SortableItem>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { Sortable, SortableItem } from \"@optiaxiom/react\";\n\nexport function App() {\n  return (\n    <Sortable items={[\"A\", \"B\", \"C\"]}>\n      {(items) =>\n        items.map((item, index) => (\n          <SortableItem border=\"1\" index={index} item={item} key={item}>\n            {index}. Item {item}\n          </SortableItem>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -101211,7 +101212,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { IconGrip } from \"@optiaxiom/icons\";\nimport {\n  Button,\n  Card,\n  CardHeader,\n  CardLink,\n  EllipsisMenuButton,\n  Group,\n  Menu,\n  MenuContent,\n  MenuTrigger,\n  Text,\n} from \"@optiaxiom/react\";\nimport {\n  Sortable,\n  SortableHandle,\n  SortableItem,\n} from \"@optiaxiom/react/unstable\";\nimport { useState } from \"react\";\n\nimport { data } from \"./data\";\n\nexport function App() {\n  const [items, setItems] = useState(() => Object.keys(data));\n\n  return (\n    <Sortable items={items} onItemsChange={setItems}>\n      {(items) =>\n        items.map((item, index) => (\n          <Group gap=\"16\" key={item}>\n            <Text color=\"fg.secondary\" fontSize=\"md\" w=\"20\">\n              {index + 1}\n            </Text>\n            <SortableItem asChild index={index} item={item}>\n              <Card flex=\"1\">\n                <CardHeader\n                  addonAfter={\n                    <Menu options={[{ label: \"Edit\" }]}>\n                      <MenuTrigger asChild>\n                        <EllipsisMenuButton\n                          appearance=\"subtle\"\n                          aria-label=\"actions\"\n                          ml=\"auto\"\n                        />\n                      </MenuTrigger>\n                      <MenuContent />\n                    </Menu>\n                  }\n                  addonBefore={\n                    <SortableHandle\n                      asChild\n                      color=\"fg.tertiary\"\n                      transition=\"colors\"\n                    >\n                      <Button appearance=\"subtle\" icon={<IconGrip />} />\n                    </SortableHandle>\n                  }\n                  description={data[item].description}\n                >\n                  <CardLink href=\"data:,\">{data[item].title}</CardLink>\n                </CardHeader>\n              </Card>\n            </SortableItem>\n          </Group>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { IconGrip } from \"@optiaxiom/icons\";\nimport {\n  Button,\n  Card,\n  CardHeader,\n  CardLink,\n  EllipsisMenuButton,\n  Group,\n  Menu,\n  MenuContent,\n  MenuTrigger,\n  Sortable,\n  SortableHandle,\n  SortableItem,\n  Text,\n} from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nimport { data } from \"./data\";\n\nexport function App() {\n  const [items, setItems] = useState(() => Object.keys(data));\n\n  return (\n    <Sortable items={items} onItemsChange={setItems}>\n      {(items) =>\n        items.map((item, index) => (\n          <Group gap=\"16\" key={item}>\n            <Text color=\"fg.secondary\" fontSize=\"md\" w=\"20\">\n              {index + 1}\n            </Text>\n            <SortableItem asChild index={index} item={item}>\n              <Card flex=\"1\">\n                <CardHeader\n                  addonAfter={\n                    <Menu options={[{ label: \"Edit\" }]}>\n                      <MenuTrigger asChild>\n                        <EllipsisMenuButton\n                          appearance=\"subtle\"\n                          aria-label=\"actions\"\n                          ml=\"auto\"\n                        />\n                      </MenuTrigger>\n                      <MenuContent />\n                    </Menu>\n                  }\n                  addonBefore={\n                    <SortableHandle\n                      asChild\n                      color=\"fg.tertiary\"\n                      transition=\"colors\"\n                    >\n                      <Button appearance=\"subtle\" icon={<IconGrip />} />\n                    </SortableHandle>\n                  }\n                  description={data[item].description}\n                >\n                  <CardLink href=\"data:,\">{data[item].title}</CardLink>\n                </CardHeader>\n              </Card>\n            </SortableItem>\n          </Group>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
               "filename": "App.tsx"
             },
             {
@@ -101241,7 +101242,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Sortable, SortableItem } from \"@optiaxiom/react/unstable\";\nimport { useState } from \"react\";\n\nimport { calculateRank } from \"./calculateRank\";\n\nexport function App() {\n  const [data, setData] = useState([\n    {\n      id: \"A\",\n      rank: 10_000,\n    },\n    {\n      id: \"B\",\n      rank: 20_000,\n    },\n    {\n      id: \"C\",\n      rank: 30_000,\n    },\n  ]);\n\n  return (\n    <Sortable\n      items={data.toSorted((a, b) => a.rank - b.rank).map((item) => item.id)}\n      onChange={({ items, source }) => {\n        setData(\n          data.map((item) =>\n            item.id === source\n              ? {\n                  ...item,\n                  rank: calculateRank(data, source, items),\n                }\n              : item,\n          ),\n        );\n      }}\n    >\n      {(items) =>\n        items.map((item, index) => (\n          <SortableItem border=\"1\" index={index} item={item} key={item}>\n            Item {item}\n          </SortableItem>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { Sortable, SortableItem } from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nimport { calculateRank } from \"./calculateRank\";\n\nexport function App() {\n  const [data, setData] = useState([\n    {\n      id: \"A\",\n      rank: 10_000,\n    },\n    {\n      id: \"B\",\n      rank: 20_000,\n    },\n    {\n      id: \"C\",\n      rank: 30_000,\n    },\n  ]);\n\n  return (\n    <Sortable\n      items={data.toSorted((a, b) => a.rank - b.rank).map((item) => item.id)}\n      onChange={({ items, source }) => {\n        setData(\n          data.map((item) =>\n            item.id === source\n              ? {\n                  ...item,\n                  rank: calculateRank(data, source, items),\n                }\n              : item,\n          ),\n        );\n      }}\n    >\n      {(items) =>\n        items.map((item, index) => (\n          <SortableItem border=\"1\" index={index} item={item} key={item}>\n            Item {item}\n          </SortableItem>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
               "filename": "App.tsx"
             },
             {
@@ -101257,7 +101258,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Sortable, SortableItem } from \"@optiaxiom/react/unstable\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [items, setItems] = useState([\"A\", \"B\", \"C\"]);\n\n  return (\n    <Sortable items={items} onItemsChange={setItems}>\n      {(items) =>\n        items.map((item, index) => (\n          <SortableItem border=\"1\" index={index} item={item} key={item}>\n            Item {item}\n          </SortableItem>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { Sortable, SortableItem } from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [items, setItems] = useState([\"A\", \"B\", \"C\"]);\n\n  return (\n    <Sortable items={items} onItemsChange={setItems}>\n      {(items) =>\n        items.map((item, index) => (\n          <SortableItem border=\"1\" index={index} item={item} key={item}>\n            Item {item}\n          </SortableItem>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -101269,7 +101270,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { IconGrip } from \"@optiaxiom/icons\";\nimport {\n  Sortable,\n  SortableHandle,\n  SortableItem,\n} from \"@optiaxiom/react/unstable\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [items, setItems] = useState([\"A\", \"B\", \"C\"]);\n\n  return (\n    <Sortable items={items} onItemsChange={setItems}>\n      {(items) =>\n        items.map((item, index) => (\n          <SortableItem\n            alignItems=\"center\"\n            border=\"1\"\n            display=\"flex\"\n            index={index}\n            item={item}\n            key={item}\n          >\n            <SortableHandle>\n              <IconGrip />\n            </SortableHandle>\n            Item {item}\n          </SortableItem>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { IconGrip } from \"@optiaxiom/icons\";\nimport { Sortable, SortableHandle, SortableItem } from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [items, setItems] = useState([\"A\", \"B\", \"C\"]);\n\n  return (\n    <Sortable items={items} onItemsChange={setItems}>\n      {(items) =>\n        items.map((item, index) => (\n          <SortableItem\n            alignItems=\"center\"\n            border=\"1\"\n            display=\"flex\"\n            index={index}\n            item={item}\n            key={item}\n          >\n            <SortableHandle>\n              <IconGrip />\n            </SortableHandle>\n            Item {item}\n          </SortableItem>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -101281,7 +101282,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { IconGrip } from \"@optiaxiom/icons\";\nimport {\n  Sortable,\n  SortableHandle,\n  SortableItem,\n} from \"@optiaxiom/react/unstable\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [items, setItems] = useState([\n    { id: \"task-1\", label: \"Planning\" },\n    { id: \"task-2\", label: \"Design\" },\n    { id: \"task-3\", label: \"Review\" },\n  ]);\n\n  return (\n    <Sortable items={items} onItemsChange={setItems}>\n      {(items) =>\n        items.map((item, index) => (\n          <SortableItem\n            alignItems=\"center\"\n            border=\"1\"\n            display=\"flex\"\n            index={index}\n            item={item}\n            key={item.id}\n          >\n            <SortableHandle>\n              <IconGrip />\n            </SortableHandle>\n            {item.label}\n          </SortableItem>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { IconGrip } from \"@optiaxiom/icons\";\nimport { Sortable, SortableHandle, SortableItem } from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [items, setItems] = useState([\n    { id: \"task-1\", label: \"Planning\" },\n    { id: \"task-2\", label: \"Design\" },\n    { id: \"task-3\", label: \"Review\" },\n  ]);\n\n  return (\n    <Sortable items={items} onItemsChange={setItems}>\n      {(items) =>\n        items.map((item, index) => (\n          <SortableItem\n            alignItems=\"center\"\n            border=\"1\"\n            display=\"flex\"\n            index={index}\n            item={item}\n            key={item.id}\n          >\n            <SortableHandle>\n              <IconGrip />\n            </SortableHandle>\n            {item.label}\n          </SortableItem>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -101293,7 +101294,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Box, Group } from \"@optiaxiom/react\";\nimport {\n  Sortable,\n  SortableGroup,\n  SortableItem,\n} from \"@optiaxiom/react/unstable\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [items, setItems] = useState({\n    A: [\"A1\", \"A2\", \"A3\"],\n    B: [\"B1\", \"B2\"],\n    C: [],\n  });\n\n  return (\n    <Sortable\n      alignItems=\"stretch\"\n      display=\"grid\"\n      flexDirection=\"row\"\n      fontFamily=\"mono\"\n      fontSize=\"md\"\n      fontWeight=\"600\"\n      gridTemplateColumns=\"3\"\n      h=\"384\"\n      items={items}\n      onItemsChange={setItems}\n    >\n      {(items) =>\n        Object.entries(items).map(([column, items], index) => (\n          <SortableGroup\n            asChild\n            gap=\"0\"\n            group={column}\n            index={index}\n            key={column}\n            overflow=\"hidden\"\n            rounded=\"sm\"\n          >\n            {(isDropTarget) => (\n              <Box\n                bg={isDropTarget ? \"bg.warning.subtle\" : \"bg.secondary\"}\n                transition=\"colors\"\n              >\n                <Box\n                  bg={isDropTarget ? \"bg.warning.light\" : \"bg.avatar.neutral\"}\n                  p=\"12\"\n                  transition=\"colors\"\n                >\n                  {column}\n                </Box>\n                <Group\n                  flex=\"1\"\n                  flexDirection=\"column\"\n                  gap=\"16\"\n                  justifyContent=\"flex-start\"\n                  p=\"12\"\n                >\n                  {items.map((item, index) => (\n                    <SortableItem\n                      bg=\"bg.default\"\n                      index={index}\n                      item={item}\n                      key={item}\n                      p=\"24\"\n                      rounded=\"sm\"\n                      textAlign=\"center\"\n                      w=\"224\"\n                    >\n                      Item {item}\n                    </SortableItem>\n                  ))}\n                </Group>\n              </Box>\n            )}\n          </SortableGroup>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport {\n  Box,\n  Group,\n  Sortable,\n  SortableGroup,\n  SortableItem,\n} from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [items, setItems] = useState({\n    A: [\"A1\", \"A2\", \"A3\"],\n    B: [\"B1\", \"B2\"],\n    C: [],\n  });\n\n  return (\n    <Sortable\n      alignItems=\"stretch\"\n      display=\"grid\"\n      flexDirection=\"row\"\n      fontFamily=\"mono\"\n      fontSize=\"md\"\n      fontWeight=\"600\"\n      gridTemplateColumns=\"3\"\n      h=\"384\"\n      items={items}\n      onItemsChange={setItems}\n    >\n      {(items) =>\n        Object.entries(items).map(([column, items], index) => (\n          <SortableGroup\n            asChild\n            gap=\"0\"\n            group={column}\n            index={index}\n            key={column}\n            overflow=\"hidden\"\n            rounded=\"sm\"\n          >\n            {(isDropTarget) => (\n              <Box\n                bg={isDropTarget ? \"bg.warning.subtle\" : \"bg.secondary\"}\n                transition=\"colors\"\n              >\n                <Box\n                  bg={isDropTarget ? \"bg.warning.light\" : \"bg.avatar.neutral\"}\n                  p=\"12\"\n                  transition=\"colors\"\n                >\n                  {column}\n                </Box>\n                <Group\n                  flex=\"1\"\n                  flexDirection=\"column\"\n                  gap=\"16\"\n                  justifyContent=\"flex-start\"\n                  p=\"12\"\n                >\n                  {items.map((item, index) => (\n                    <SortableItem\n                      bg=\"bg.default\"\n                      index={index}\n                      item={item}\n                      key={item}\n                      p=\"24\"\n                      rounded=\"sm\"\n                      textAlign=\"center\"\n                      w=\"224\"\n                    >\n                      Item {item}\n                    </SortableItem>\n                  ))}\n                </Group>\n              </Box>\n            )}\n          </SortableGroup>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -101311,7 +101312,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Sortable, SortableItem } from \"@optiaxiom/react/unstable\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [items, setItems] = useState([\"A\", \"B\", \"C\"]);\n\n  return (\n    <Sortable\n      alignItems=\"center\"\n      fontFamily=\"mono\"\n      fontSize=\"md\"\n      fontWeight=\"600\"\n      items={items}\n      onItemsChange={setItems}\n    >\n      {(items) =>\n        items.map((item, index) => (\n          <SortableItem\n            bg=\"bg.avatar.neutral\"\n            index={index}\n            item={item}\n            key={item}\n            p=\"12\"\n            rounded=\"sm\"\n            textAlign=\"center\"\n            w=\"224\"\n          >\n            Item {item}\n          </SortableItem>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { Sortable, SortableItem } from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [items, setItems] = useState([\"A\", \"B\", \"C\"]);\n\n  return (\n    <Sortable\n      alignItems=\"center\"\n      fontFamily=\"mono\"\n      fontSize=\"md\"\n      fontWeight=\"600\"\n      items={items}\n      onItemsChange={setItems}\n    >\n      {(items) =>\n        items.map((item, index) => (\n          <SortableItem\n            bg=\"bg.avatar.neutral\"\n            index={index}\n            item={item}\n            key={item}\n            p=\"12\"\n            rounded=\"sm\"\n            textAlign=\"center\"\n            w=\"224\"\n          >\n            Item {item}\n          </SortableItem>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -101324,7 +101325,8 @@
     },
     "SortableGroup": {
       "description": "SortableGroup component from Axiom Design System",
-      "import": "import { SortableGroup } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/sortable",
+      "import": "import { SortableGroup } from '@optiaxiom/react';",
       "name": "SortableGroup",
       "props": {
         "alignItems": {
@@ -102101,7 +102103,8 @@
     },
     "SortableHandle": {
       "description": "SortableHandle component from Axiom Design System",
-      "import": "import { SortableHandle } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/sortable",
+      "import": "import { SortableHandle } from '@optiaxiom/react';",
       "name": "SortableHandle",
       "props": {
         "alignItems": {
@@ -102867,7 +102870,8 @@
     },
     "SortableItem": {
       "description": "SortableItem component from Axiom Design System",
-      "import": "import { SortableItem } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/sortable",
+      "import": "import { SortableItem } from '@optiaxiom/react';",
       "name": "SortableItem",
       "props": {
         "alignItems": {

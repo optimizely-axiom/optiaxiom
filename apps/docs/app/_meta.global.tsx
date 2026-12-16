@@ -175,9 +175,7 @@ export default {
       separator: "Separator",
       sidebar: "Sidebar",
       skeleton: "Skeleton",
-      sortable: {
-        title: <AlphaItem>Sortable</AlphaItem>,
-      },
+      sortable: "Sortable",
       spinner: "Spinner",
       spotlight: {
         title: <AlphaItem>Spotlight</AlphaItem>,

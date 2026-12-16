@@ -49,6 +49,7 @@ export * from "./select";
 export * from "./separator";
 export * from "./sidebar";
 export * from "./skeleton";
+export * from "./sortable";
 export * from "./spinner";
 export * from "./sprinkles";
 export * from "./sub-nav";

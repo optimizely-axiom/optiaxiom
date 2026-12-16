@@ -21,7 +21,7 @@ import {
   SortableGroup,
   SortableHandle,
   SortableItem,
-} from "@optiaxiom/react/unstable";
+} from "@optiaxiom/react";
 
 export default () => (
   <Sortable>
@@ -120,6 +120,18 @@ We can combine Sortable with the [Card](../card/) component to build a sortable 
 - While an item is dragged, screen readers announce its name and new position. Pass items as `{ id, label }` objects when the IDs aren't readable.
 
 ## Changelog
+
+### 3.9.0
+
+- Moved component out of **Alpha**.
+
+  ```jsx
+  // Before
+  import { Sortable, SortableItem } from "@optiaxiom/react/unstable";
+
+  // After
+  import { Sortable, SortableItem } from "@optiaxiom/react";
+  ```
 
 ### 1.5.0
 
