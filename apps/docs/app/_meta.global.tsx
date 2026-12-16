@@ -136,9 +136,7 @@ export default {
       grid: "Grid",
       group: "Group",
       heading: "Heading",
-      "hover-card": {
-        title: <AlphaItem>HoverCard</AlphaItem>,
-      },
+      "hover-card": "HoverCard",
       indicator: "Indicator",
       "inline-input": "InlineInput",
       input: "Input",

@@ -28,6 +28,7 @@ export * from "./flex";
 export * from "./grid";
 export * from "./group";
 export * from "./heading";
+export * from "./hover-card";
 export * from "./indicator";
 export * from "./inline-input";
 export * from "./input";

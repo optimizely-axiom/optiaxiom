@@ -61322,7 +61322,8 @@
     },
     "HoverCard": {
       "description": "Display helpful text or previews inside a dialog when hovering over a link or button.",
-      "import": "import { HoverCard } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/hover-card",
+      "import": "import { HoverCard } from '@optiaxiom/react';",
       "name": "HoverCard",
       "props": {
         "children": { "tsType": "ReactNode" },
@@ -61341,7 +61342,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Group, Text } from \"@optiaxiom/react\";\nimport {\n  HoverCard,\n  HoverCardContent,\n  HoverCardTrigger,\n} from \"@optiaxiom/react/unstable\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [open, setOpen] = useState(false);\n\n  return (\n    <Group gap=\"16\" w=\"224\">\n      <HoverCard onOpenChange={setOpen} open={open}>\n        <HoverCardTrigger\n          bg=\"bg.secondary\"\n          color=\"fg.default\"\n          cursor=\"pointer\"\n          fontSize=\"sm\"\n          px=\"12\"\n          py=\"4\"\n          rounded=\"full\"\n        >\n          Hover over me\n        </HoverCardTrigger>\n        <HoverCardContent aria-label=\"Card label\">\n          <Text>This is the hover card content</Text>\n        </HoverCardContent>\n      </HoverCard>\n      <Text fontSize=\"md\">State: {open ? \"open\" : \"closed\"}</Text>\n    </Group>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport {\n  Group,\n  HoverCard,\n  HoverCardContent,\n  HoverCardTrigger,\n  Text,\n} from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [open, setOpen] = useState(false);\n\n  return (\n    <Group gap=\"16\" w=\"224\">\n      <HoverCard onOpenChange={setOpen} open={open}>\n        <HoverCardTrigger\n          bg=\"bg.secondary\"\n          color=\"fg.default\"\n          cursor=\"pointer\"\n          fontSize=\"sm\"\n          px=\"12\"\n          py=\"4\"\n          rounded=\"full\"\n        >\n          Hover over me\n        </HoverCardTrigger>\n        <HoverCardContent aria-label=\"Card label\">\n          <Text>This is the hover card content</Text>\n        </HoverCardContent>\n      </HoverCard>\n      <Text fontSize=\"md\">State: {open ? \"open\" : \"closed\"}</Text>\n    </Group>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -61359,7 +61360,7 @@
         {
           "code": [
             {
-              "content": "import { IconEnvelope } from \"@optiaxiom/icons\";\nimport { Button, Text } from \"@optiaxiom/react\";\nimport {\n  HoverCard,\n  HoverCardContent,\n  HoverCardTrigger,\n} from \"@optiaxiom/react/unstable\";\n\nexport function App() {\n  return (\n    <HoverCard>\n      <HoverCardTrigger asChild>\n        <Button\n          appearance=\"subtle\"\n          aria-label=\"Notifications\"\n          icon={<IconEnvelope />}\n        />\n      </HoverCardTrigger>\n\n      <HoverCardContent>\n        <Text>Notification example content</Text>\n      </HoverCardContent>\n    </HoverCard>\n  );\n}\n",
+              "content": "import { IconEnvelope } from \"@optiaxiom/icons\";\nimport {\n  Button,\n  HoverCard,\n  HoverCardContent,\n  HoverCardTrigger,\n  Text,\n} from \"@optiaxiom/react\";\n\nexport function App() {\n  return (\n    <HoverCard>\n      <HoverCardTrigger asChild>\n        <Button\n          appearance=\"subtle\"\n          aria-label=\"Notifications\"\n          icon={<IconEnvelope />}\n        />\n      </HoverCardTrigger>\n\n      <HoverCardContent>\n        <Text>Notification example content</Text>\n      </HoverCardContent>\n    </HoverCard>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -61377,7 +61378,7 @@
         {
           "code": [
             {
-              "content": "import { Text } from \"@optiaxiom/react\";\nimport {\n  HoverCard,\n  HoverCardContent,\n  HoverCardTrigger,\n} from \"@optiaxiom/react/unstable\";\n\nexport function App() {\n  return (\n    <Text fontSize=\"md\">\n      Demo of{\" \"}\n      <HoverCard>\n        <HoverCardTrigger\n          bg=\"bg.secondary\"\n          color=\"fg.default\"\n          cursor=\"pointer\"\n          fontSize=\"sm\"\n          px=\"12\"\n          py=\"4\"\n          rounded=\"full\"\n        >\n          hover trigger\n        </HoverCardTrigger>\n        <HoverCardContent aria-label=\"Card label\">\n          <Text>This is the hover card content</Text>\n        </HoverCardContent>\n      </HoverCard>{\" \"}\n      inside a block of text.\n    </Text>\n  );\n}\n",
+              "content": "import {\n  HoverCard,\n  HoverCardContent,\n  HoverCardTrigger,\n  Text,\n} from \"@optiaxiom/react\";\n\nexport function App() {\n  return (\n    <Text fontSize=\"md\">\n      Demo of{\" \"}\n      <HoverCard>\n        <HoverCardTrigger\n          bg=\"bg.secondary\"\n          color=\"fg.default\"\n          cursor=\"pointer\"\n          fontSize=\"sm\"\n          px=\"12\"\n          py=\"4\"\n          rounded=\"full\"\n        >\n          hover trigger\n        </HoverCardTrigger>\n        <HoverCardContent aria-label=\"Card label\">\n          <Text>This is the hover card content</Text>\n        </HoverCardContent>\n      </HoverCard>{\" \"}\n      inside a block of text.\n    </Text>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -61394,7 +61395,8 @@
     },
     "HoverCardContent": {
       "description": "HoverCardContent component from Axiom Design System",
-      "import": "import { HoverCardContent } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/hover-card",
+      "import": "import { HoverCardContent } from '@optiaxiom/react';",
       "name": "HoverCardContent",
       "props": {
         "align": { "default": "start", "enum": ["center", "end", "start"] },
@@ -62180,7 +62182,8 @@
     },
     "HoverCardTrigger": {
       "description": "HoverCardTrigger component from Axiom Design System",
-      "import": "import { HoverCardTrigger } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/hover-card",
+      "import": "import { HoverCardTrigger } from '@optiaxiom/react';",
       "name": "HoverCardTrigger",
       "props": {
         "alignItems": {

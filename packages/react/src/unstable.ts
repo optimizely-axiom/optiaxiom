@@ -1,7 +1,6 @@
 export * from "./calendar";
 export * from "./data-table/unstable";
 export * from "./highlight";
-export * from "./hover-card";
 export * from "./layout";
 export * from "./pill";
 export * from "./range";

@@ -180,6 +180,11 @@
       "import": "./dist/esm/heading.js",
       "require": "./dist/cjs/heading.js"
     },
+    "./hover-card": {
+      "types": "./dist/hover-card.d.ts",
+      "import": "./dist/esm/hover-card.js",
+      "require": "./dist/cjs/hover-card.js"
+    },
     "./indicator": {
       "types": "./dist/indicator.d.ts",
       "import": "./dist/esm/indicator.js",

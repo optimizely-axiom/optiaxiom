@@ -1,11 +1,12 @@
 "use client";
 
-import { Group, Text } from "@optiaxiom/react";
 import {
+  Group,
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-} from "@optiaxiom/react/unstable";
+  Text,
+} from "@optiaxiom/react";
 import { useState } from "react";
 
 export function App() {
