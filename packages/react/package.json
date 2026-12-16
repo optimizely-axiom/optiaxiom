@@ -115,6 +115,11 @@
       "import": "./dist/esm/date-range-picker.js",
       "require": "./dist/cjs/date-range-picker.js"
     },
+    "./details-panel": {
+      "types": "./dist/details-panel.d.ts",
+      "import": "./dist/esm/details-panel.js",
+      "require": "./dist/cjs/details-panel.js"
+    },
     "./dialog": {
       "types": "./dist/dialog.d.ts",
       "import": "./dist/esm/dialog.js",

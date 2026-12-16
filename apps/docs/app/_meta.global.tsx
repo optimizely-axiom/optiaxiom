@@ -119,9 +119,7 @@ export default {
       "data-table": "DataTable",
       "date-input": "DateInput",
       "date-range-picker": "DateRangePicker",
-      "details-panel": {
-        title: <AlphaItem>DetailsPanel</AlphaItem>,
-      },
+      "details-panel": "DetailsPanel",
       dialog: "Dialog",
       disclosure: "Disclosure",
       "dropdown-menu": {

@@ -33072,7 +33072,8 @@
     },
     "DetailsPanel": {
       "description": "Side panel for showing additional content on the right side of the page. It\nsits in the page layout beside the main content; there is no overlay drawer.",
-      "import": "import { DetailsPanel } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/details-panel",
+      "import": "import { DetailsPanel } from '@optiaxiom/react';",
       "name": "DetailsPanel",
       "props": {
         "alignItems": {
@@ -33845,7 +33846,7 @@
         {
           "code": [
             {
-              "content": "import { Box, Button } from \"@optiaxiom/react\";\nimport {\n  DetailsPanel,\n  DetailsPanelBody,\n  DetailsPanelFooter,\n  DetailsPanelHeader,\n} from \"@optiaxiom/react/unstable\";\n\nexport function App() {\n  return (\n    <Box bg=\"bg.page\" p=\"24\" style={{ height: \"75vh\", width: \"300px\" }}>\n      <DetailsPanel>\n        <DetailsPanelHeader>Panel Title</DetailsPanelHeader>\n        <DetailsPanelBody>This is the details panel body</DetailsPanelBody>\n        <DetailsPanelFooter>\n          <Button>Share</Button>\n        </DetailsPanelFooter>\n      </DetailsPanel>\n    </Box>\n  );\n}\n",
+              "content": "import {\n  Box,\n  Button,\n  DetailsPanel,\n  DetailsPanelBody,\n  DetailsPanelFooter,\n  DetailsPanelHeader,\n} from \"@optiaxiom/react\";\n\nexport function App() {\n  return (\n    <Box bg=\"bg.page\" p=\"24\" style={{ height: \"75vh\", width: \"300px\" }}>\n      <DetailsPanel>\n        <DetailsPanelHeader>Panel Title</DetailsPanelHeader>\n        <DetailsPanelBody>This is the details panel body</DetailsPanelBody>\n        <DetailsPanelFooter>\n          <Button>Share</Button>\n        </DetailsPanelFooter>\n      </DetailsPanel>\n    </Box>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -33864,7 +33865,8 @@
     },
     "DetailsPanelBody": {
       "description": "DetailsPanelBody component from Axiom Design System",
-      "import": "import { DetailsPanelBody } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/details-panel",
+      "import": "import { DetailsPanelBody } from '@optiaxiom/react';",
       "name": "DetailsPanelBody",
       "props": {
         "alignItems": {
@@ -34630,7 +34632,8 @@
     },
     "DetailsPanelFooter": {
       "description": "DetailsPanelFooter component from Axiom Design System",
-      "import": "import { DetailsPanelFooter } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/details-panel",
+      "import": "import { DetailsPanelFooter } from '@optiaxiom/react';",
       "name": "DetailsPanelFooter",
       "props": {
         "alignItems": {
@@ -35396,7 +35399,8 @@
     },
     "DetailsPanelHeader": {
       "description": "DetailsPanelHeader component from Axiom Design System",
-      "import": "import { DetailsPanelHeader } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/details-panel",
+      "import": "import { DetailsPanelHeader } from '@optiaxiom/react';",
       "name": "DetailsPanelHeader",
       "props": {
         "addonAfter": {

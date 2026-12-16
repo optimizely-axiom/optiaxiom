@@ -16,6 +16,7 @@ export * from "./cover";
 export * from "./data-table";
 export * from "./date-input";
 export * from "./date-range-picker";
+export * from "./details-panel";
 export * from "./dialog";
 export * from "./dialog-kit";
 export * from "./disclosure";
