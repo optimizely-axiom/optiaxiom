@@ -126,6 +126,17 @@ export const Basic: Story = {
   },
 };
 
+export const Categories: Story = {
+  args: {
+    children: <SpotlightContent />,
+    options: pages.map((page) => ({
+      category: page.category,
+      description: page.description,
+      label: page.title,
+    })),
+  },
+};
+
 export const IconOnly: Story = {
   args: {
     children: (

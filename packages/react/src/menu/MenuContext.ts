@@ -3,6 +3,7 @@
 import type {
   ComponentPropsWithoutRef,
   Dispatch,
+  ReactNode,
   RefObject,
   SetStateAction,
 } from "react";
@@ -26,3 +27,10 @@ export const [MenuProvider, useMenuContext] = createContext<{
   size: "lg" | "sm";
   triggerRef: RefObject<HTMLButtonElement>;
 }>("@optiaxiom/react/Menu");
+
+/**
+ * Content `MenuContent` shows between its search input and the list, such as
+ * `Spotlight` category tabs.
+ */
+export const [MenuContentSlotProvider, useMenuContentSlotContext] =
+  createContext<{ tabs?: ReactNode }>("@optiaxiom/react/MenuContentSlot", {});
