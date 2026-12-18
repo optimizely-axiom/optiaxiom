@@ -1,5 +1,11 @@
 # @optiaxiom/react
 
+## 3.8.3
+
+### Patch Changes
+
+- bac0567: updated dependencies to their latest compatible versions
+
 ## 3.8.2
 
 ### Patch Changes
