@@ -1,5 +1,11 @@
 # @optiaxiom/web-components
 
+## 3.7.3
+
+### Patch Changes
+
+- bac0567: updated dependencies to their latest compatible versions
+
 ## 3.7.2
 
 ### Patch Changes
