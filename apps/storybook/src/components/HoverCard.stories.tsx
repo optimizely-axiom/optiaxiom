@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Text } from "@optiaxiom/react";
 import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-} from "@optiaxiom/react/unstable";
+  Text,
+} from "@optiaxiom/react";
 import { expect, screen, userEvent } from "storybook/test";
 
 type Story = StoryObj<typeof HoverCard>;

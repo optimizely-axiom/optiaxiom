@@ -1,11 +1,12 @@
 "use client";
 
-import { Box, Group } from "@optiaxiom/react";
 import {
+  Box,
+  Group,
   Sortable,
   SortableGroup,
   SortableItem,
-} from "@optiaxiom/react/unstable";
+} from "@optiaxiom/react";
 import { useState } from "react";
 
 export function App() {

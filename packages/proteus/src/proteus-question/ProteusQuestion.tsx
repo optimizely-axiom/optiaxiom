@@ -10,8 +10,8 @@ import {
   DisclosureTrigger,
 } from "@optiaxiom/react/disclosure";
 import { Group } from "@optiaxiom/react/group";
+import { InlineInput } from "@optiaxiom/react/inline-input";
 import { Text } from "@optiaxiom/react/text";
-import { InlineInput } from "@optiaxiom/react/unstable";
 import { useId } from "@radix-ui/react-id";
 import * as RovingFocus from "@radix-ui/react-roving-focus";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";

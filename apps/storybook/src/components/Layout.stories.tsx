@@ -16,6 +16,10 @@ import {
   Box,
   type BoxProps,
   Button,
+  DetailsPanel,
+  DetailsPanelBody,
+  DetailsPanelFooter,
+  DetailsPanelHeader,
   Heading,
   Menu,
   MenuContent,
@@ -34,14 +38,7 @@ import {
   SubNav,
   Text,
 } from "@optiaxiom/react";
-import {
-  DetailsPanel,
-  DetailsPanelBody,
-  DetailsPanelFooter,
-  DetailsPanelHeader,
-  Layout,
-  LayoutContent,
-} from "@optiaxiom/react/unstable";
+import { Layout, LayoutContent } from "@optiaxiom/react/unstable";
 import { Fragment } from "react/jsx-runtime";
 import { expect, screen } from "storybook/test";
 

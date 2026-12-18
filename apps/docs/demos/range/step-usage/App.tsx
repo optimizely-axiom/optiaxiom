@@ -1,6 +1,6 @@
 "use client";
 
-import { Range } from "@optiaxiom/react/unstable";
+import { Range } from "@optiaxiom/react";
 import { useState } from "react";
 
 export function App() {

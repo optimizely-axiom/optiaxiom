@@ -1,7 +1,6 @@
 "use client";
 
-import { Group, Text } from "@optiaxiom/react";
-import { InlineInput } from "@optiaxiom/react/unstable";
+import { Group, InlineInput, Text } from "@optiaxiom/react";
 import { useState } from "react";
 
 export function App() {

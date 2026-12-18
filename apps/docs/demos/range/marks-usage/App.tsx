@@ -1,7 +1,6 @@
 "use client";
 
-import { Group, Text } from "@optiaxiom/react";
-import { Range } from "@optiaxiom/react/unstable";
+import { Group, Range, Text } from "@optiaxiom/react";
 
 export function App() {
   return (

@@ -11,10 +11,11 @@ import {
 import { Group } from "@optiaxiom/react/group";
 import { Heading } from "@optiaxiom/react/heading";
 import { Link } from "@optiaxiom/react/link";
+import { Range } from "@optiaxiom/react/range";
 import { SelectContent, SelectTrigger } from "@optiaxiom/react/select";
 import { Separator } from "@optiaxiom/react/separator";
 import { Text } from "@optiaxiom/react/text";
-import { Range, Time } from "@optiaxiom/react/unstable";
+import { Time } from "@optiaxiom/react/time";
 import { type ComponentPropsWithoutRef, lazy, Suspense } from "react";
 
 import { ProteusAction } from "../proteus-action/ProteusAction";

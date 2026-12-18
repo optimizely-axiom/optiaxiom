@@ -1,11 +1,7 @@
 "use client";
 
 import { IconGrip } from "@optiaxiom/icons";
-import {
-  Sortable,
-  SortableHandle,
-  SortableItem,
-} from "@optiaxiom/react/unstable";
+import { Sortable, SortableHandle, SortableItem } from "@optiaxiom/react";
 import { useState } from "react";
 
 export function App() {
