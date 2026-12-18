@@ -15,6 +15,11 @@ export type CommandOption = {
     | ((context: { inputValue: string | undefined }) => ReactNode)
     | ReactNode;
   /**
+   * Category item belongs to. `Spotlight` shows a tab for each category that
+   * narrows the list to its items; `Menu` ignores it.
+   */
+  category?: CommandOptionCategory;
+  /**
    * Add secondary text after the label.
    */
   description?:
@@ -149,6 +154,20 @@ export type CommandOption = {
   visible?:
     | ((context: { inputValue: string | undefined }) => boolean | undefined)
     | boolean;
+};
+
+type CommandOptionCategory = {
+  /**
+   * The category's tab label, which also identifies the category: items whose
+   * categories share a `label` show under one tab, even when the category
+   * objects differ.
+   */
+  label: string;
+  /**
+   * The sorting priority of the category's tab (default: 0). Tabs with higher
+   * priority come first.
+   */
+  priority?: number;
 };
 
 type CommandOptionGroup = {

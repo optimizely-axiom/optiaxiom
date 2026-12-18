@@ -33,6 +33,12 @@ export default () => (
 );
 ```
 
+### Categories
+
+Give options a `category` to show tabs between the search input and the list: an "All" tab, then one tab per category, ordered by `priority`. Picking a tab narrows the list to that category's options. Left and Right arrows switch tabs while the cursor is at the start or end of the search text.
+
+<Demo component="spotlight/categories-usage" />
+
 ### Recent items
 
 Use the `visible` callback on options to show recent items while the search input is empty, and search results once the user types.

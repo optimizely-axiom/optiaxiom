@@ -13,7 +13,7 @@ import type { ExcludeProps } from "../utils";
 import { useCommandContext } from "../command/internals";
 import { Spinner } from "../spinner";
 import { VisuallyHidden } from "../visually-hidden";
-import { useMenuContext } from "./MenuContext";
+import { useMenuContentSlotContext, useMenuContext } from "./MenuContext";
 import { MenuDialogContent } from "./MenuDialogContent";
 import { MenuInput } from "./MenuInput";
 import { MenuListbox } from "./MenuListbox";
@@ -41,6 +41,7 @@ export const MenuContent = forwardRef<HTMLDivElement, MenuContentProps>(
 
     const { activeItemStack, inputRef, inputVisible, placeholder, size } =
       useMenuContext("@optiaxiom/react/MenuContent");
+    const { tabs } = useMenuContentSlotContext("@optiaxiom/react/MenuContent");
     const { empty, loading } = useCommandContext(
       "@optiaxiom/react/MenuContent",
     );
@@ -87,6 +88,7 @@ export const MenuContent = forwardRef<HTMLDivElement, MenuContentProps>(
             placeholder={placeholder}
           />
         </VisuallyHidden>
+        {tabs}
         <MenuListbox
           empty={empty}
           loading={loading === true ? "both" : loading || undefined}

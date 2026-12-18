@@ -69750,6 +69750,22 @@
                 "description": "Images, icons, or avatars to be displayed before the item label.",
                 "tsType": "((context: { inputValue: string | undefined; }) => ReactNode) | ReactNode"
               },
+              "category": {
+                "description": "Category item belongs to. `Spotlight` shows a tab for each category that\nnarrows the list to its items; `Menu` ignores it.",
+                "properties": {
+                  "label": {
+                    "description": "The category's tab label, which also identifies the category: items whose\ncategories share a `label` show under one tab, even when the category\nobjects differ.",
+                    "type": "string"
+                  },
+                  "priority": {
+                    "description": "The sorting priority of the category's tab (default: 0). Tabs with higher\npriority come first.",
+                    "type": "number"
+                  }
+                },
+                "required": ["label"],
+                "title": "CommandOptionCategory",
+                "type": "object"
+              },
               "description": {
                 "description": "Add secondary text after the label.",
                 "tsType": "((context: { inputValue: string | undefined; }) => ReactNode) | ReactNode"
@@ -84110,6 +84126,22 @@
                 "description": "Images, icons, or avatars to be displayed before the item label.",
                 "tsType": "((context: { inputValue: string | undefined; }) => ReactNode) | ReactNode"
               },
+              "category": {
+                "description": "Category item belongs to. `Spotlight` shows a tab for each category that\nnarrows the list to its items; `Menu` ignores it.",
+                "properties": {
+                  "label": {
+                    "description": "The category's tab label, which also identifies the category: items whose\ncategories share a `label` show under one tab, even when the category\nobjects differ.",
+                    "type": "string"
+                  },
+                  "priority": {
+                    "description": "The sorting priority of the category's tab (default: 0). Tabs with higher\npriority come first.",
+                    "type": "number"
+                  }
+                },
+                "required": ["label"],
+                "title": "CommandOptionCategory",
+                "type": "object"
+              },
               "description": {
                 "description": "Add secondary text after the label.",
                 "tsType": "((context: { inputValue: string | undefined; }) => ReactNode) | ReactNode"
@@ -84448,6 +84480,22 @@
               "addon": {
                 "description": "Images, icons, or avatars to be displayed before the item label.",
                 "tsType": "((context: { inputValue: string | undefined; }) => ReactNode) | ReactNode"
+              },
+              "category": {
+                "description": "Category item belongs to. `Spotlight` shows a tab for each category that\nnarrows the list to its items; `Menu` ignores it.",
+                "properties": {
+                  "label": {
+                    "description": "The category's tab label, which also identifies the category: items whose\ncategories share a `label` show under one tab, even when the category\nobjects differ.",
+                    "type": "string"
+                  },
+                  "priority": {
+                    "description": "The sorting priority of the category's tab (default: 0). Tabs with higher\npriority come first.",
+                    "type": "number"
+                  }
+                },
+                "required": ["label"],
+                "title": "CommandOptionCategory",
+                "type": "object"
               },
               "description": {
                 "description": "Add secondary text after the label.",
@@ -104477,7 +104525,7 @@
       ]
     },
     "Spotlight": {
-      "description": "Command menu for search and application navigation, such as a global\nsearch or command palette.\n\nTakes the same `options` as `Menu` (groups, `execute`, `href`, `visible`)\nand always shows the search input. It opens with Cmd/Ctrl+K, and\n`SpotlightTrigger` renders a search button that opens it too.",
+      "description": "Command menu for search and application navigation, such as a global\nsearch or command palette.\n\nTakes the same `options` as `Menu` (groups, `execute`, `href`, `visible`)\nand always shows the search input. It opens with Cmd/Ctrl+K, and\n`SpotlightTrigger` renders a search button that opens it too.\n\nGive options a `category` to show tabs above the list: an \"All\" tab, then\none tab per category that narrows the list to its options.",
       "import": "import { Spotlight } from '@optiaxiom/react/unstable';",
       "name": "Spotlight",
       "props": {
@@ -104521,6 +104569,22 @@
               "addon": {
                 "description": "Images, icons, or avatars to be displayed before the item label.",
                 "tsType": "((context: { inputValue: string | undefined; }) => ReactNode) | ReactNode"
+              },
+              "category": {
+                "description": "Category item belongs to. `Spotlight` shows a tab for each category that\nnarrows the list to its items; `Menu` ignores it.",
+                "properties": {
+                  "label": {
+                    "description": "The category's tab label, which also identifies the category: items whose\ncategories share a `label` show under one tab, even when the category\nobjects differ.",
+                    "type": "string"
+                  },
+                  "priority": {
+                    "description": "The sorting priority of the category's tab (default: 0). Tabs with higher\npriority come first.",
+                    "type": "number"
+                  }
+                },
+                "required": ["label"],
+                "title": "CommandOptionCategory",
+                "type": "object"
               },
               "description": {
                 "description": "Add secondary text after the label.",
@@ -104632,6 +104696,23 @@
       "category": ["navigation"],
       "docsUrl": "https://optimizely-axiom.github.io/optiaxiom/components/spotlight",
       "examples": [
+        {
+          "code": [
+            {
+              "content": "\"use client\";\n\nimport { type MenuOption } from \"@optiaxiom/react\";\nimport {\n  Spotlight,\n  SpotlightContent,\n  SpotlightTrigger,\n} from \"@optiaxiom/react/unstable\";\nimport { useMemo } from \"react\";\n\nconst categories = {\n  components: { label: \"Components\" },\n  guides: { label: \"Guides\", priority: 1 },\n} satisfies Record<string, MenuOption[\"category\"]>;\n\nexport function App() {\n  return (\n    <Spotlight\n      options={useMemo<MenuOption[]>(\n        () => [\n          {\n            category: categories.components,\n            href: \"../button/\",\n            label: \"Button\",\n          },\n          { category: categories.components, href: \"../menu/\", label: \"Menu\" },\n          { category: categories.components, href: \"../tabs/\", label: \"Tabs\" },\n          {\n            category: categories.guides,\n            href: \"../../\",\n            label: \"Getting started\",\n          },\n          { category: categories.guides, href: \"../../\", label: \"Theming\" },\n        ],\n        [],\n      )}\n    >\n      <SpotlightTrigger>Search</SpotlightTrigger>\n      <SpotlightContent />\n    </Spotlight>\n  );\n}\n",
+              "filename": "App.tsx"
+            }
+          ],
+          "components": [
+            "Spotlight",
+            "SpotlightContent",
+            "SpotlightTrigger",
+            "type MenuOption"
+          ],
+          "title": "categories-usage",
+          "description": "Give options a `category` to show tabs between the search input and the list: an \"All\" tab, then one tab per category, ordered by `priority`. Picking a tab narrows the list to that category's options. Left and Right arrows switch tabs while the cursor is at the start or end of the search text.",
+          "heading": "Categories"
+        },
         {
           "code": [
             {
@@ -123762,7 +123843,7 @@
             "properties": {
               "actions": {
                 "description": "The actions in the item's context menu, opened from its \"…\" button,\nShift+F10, the Menu key, a right-click or a long press. Takes the same\noptions as `Menu`.\nPass a function to get `rename`, which starts editing the item's label.\nDisabled items don't open their actions.",
-                "tsType": "{ addon?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; description?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; detail?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; disabledReason?: string | (() => string); execute?: ((context: { dismiss: boolean; inputValue: string; }) => void) | undefined; external?: boolean; group?: { hidden?: boolean; label: string; priority?: number; separator?: boolean }; href?: string; intent?: \"danger\" | \"neutral\"; key?: string; keywords?: string; label: string | ((context: { inputValue: string | undefined; }) => string); multi?: boolean; selected?: boolean | (() => boolean); skipFilterScoring?: boolean; subOptions?: CommandOption[] | ((context: { inputValue: string; }) => CommandOption[]) | undefined; subOptionsInputVisible?: boolean; switch?: boolean; visible?: boolean | ((context: { inputValue: string; }) => boolean | undefined) | undefined }[] | ((context: { rename: () => void; }) => { addon?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; description?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; detail?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; disabledReason?: string | (() => string); execute?: ((context: { dismiss: boolean; inputValue: string; }) => void) | undefined; external?: boolean; group?: { hidden?: boolean; label: string; priority?: number; separator?: boolean }; href?: string; intent?: \"danger\" | \"neutral\"; key?: string; keywords?: string; label: string | ((context: { inputValue: string | undefined; }) => string); multi?: boolean; selected?: boolean | (() => boolean); skipFilterScoring?: boolean; subOptions?: CommandOption[] | ((context: { inputValue: string; }) => CommandOption[]) | undefined; subOptionsInputVisible?: boolean; switch?: boolean; visible?: boolean | ((context: { inputValue: string; }) => boolean | undefined) | undefined }[])"
+                "tsType": "{ addon?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; category?: CommandOptionCategory; description?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; detail?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; disabledReason?: string | (() => string); execute?: ((context: { dismiss: boolean; inputValue: string; }) => void) | undefined; external?: boolean; group?: { hidden?: boolean; label: string; priority?: number; separator?: boolean }; href?: string; intent?: \"danger\" | \"neutral\"; key?: string; keywords?: string; label: string | ((context: { inputValue: string | undefined; }) => string); multi?: boolean; selected?: boolean | (() => boolean); skipFilterScoring?: boolean; subOptions?: CommandOption[] | ((context: { inputValue: string; }) => CommandOption[]) | undefined; subOptionsInputVisible?: boolean; switch?: boolean; visible?: boolean | ((context: { inputValue: string; }) => boolean | undefined) | undefined }[] | ((context: { rename: () => void; }) => { addon?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; category?: CommandOptionCategory; description?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; detail?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; disabledReason?: string | (() => string); execute?: ((context: { dismiss: boolean; inputValue: string; }) => void) | undefined; external?: boolean; group?: { hidden?: boolean; label: string; priority?: number; separator?: boolean }; href?: string; intent?: \"danger\" | \"neutral\"; key?: string; keywords?: string; label: string | ((context: { inputValue: string | undefined; }) => string); multi?: boolean; selected?: boolean | (() => boolean); skipFilterScoring?: boolean; subOptions?: CommandOption[] | ((context: { inputValue: string; }) => CommandOption[]) | undefined; subOptionsInputVisible?: boolean; switch?: boolean; visible?: boolean | ((context: { inputValue: string; }) => boolean | undefined) | undefined }[])"
               },
               "addonAfter": {
                 "description": "Status items such as counts or indicators to show at the end of the row,\nbefore the actions button. A `HoverCard` placed here opens beside the\nwhole row.",
@@ -132558,6 +132639,11 @@
       "components": ["Sortable"],
       "name": "Sortable",
       "source": "import { useState } from \"react\";\nimport { describe, expect, it } from \"vitest\";\n\nimport { render, screen } from \"../../vitest.rtl\";\nimport { Sortable } from \"./Sortable\";\nimport { SortableItem } from \"./SortableItem\";\n\ndescribe(\"Sortable\", () => {\n  function setup() {\n    function Queue() {\n      const [items, setItems] = useState([\"Draft brief\", \"Review copy\"]);\n\n      return (\n        <Sortable items={items} onItemsChange={setItems}>\n          {(items) =>\n            items.map((item, index) => (\n              <SortableItem index={index} item={item} key={item}>\n                {item}\n              </SortableItem>\n            ))\n          }\n        </Sortable>\n      );\n    }\n\n    return render(<Queue />);\n  }\n\n  it(\"renders the items in order\", () => {\n    setup();\n\n    expect(\n      screen\n        .getAllByText(/Draft brief|Review copy/)\n        .map((el) => el.textContent),\n    ).toEqual([\"Draft brief\", \"Review copy\"]);\n  });\n});\n"
+    },
+    "Spotlight": {
+      "components": ["Spotlight"],
+      "name": "Spotlight",
+      "source": "import { type ComponentPropsWithoutRef } from \"react\";\nimport { describe, expect, it, vi } from \"vitest\";\n\nimport { render, screen } from \"../../vitest.rtl\";\nimport { Spotlight } from \"./Spotlight\";\nimport { SpotlightContent } from \"./SpotlightContent\";\n\ndescribe(\"Spotlight component\", () => {\n  const categories = {\n    pages: { label: \"Pages\" },\n    people: { label: \"People\" },\n  };\n\n  function setup(\n    overrides: Partial<ComponentPropsWithoutRef<typeof Spotlight>> = {},\n  ) {\n    return render(\n      <Spotlight\n        defaultOpen\n        options={[\n          { category: categories.pages, label: \"Home\" },\n          { category: categories.pages, label: \"Settings\" },\n          { category: categories.people, label: \"Ada Lovelace\" },\n        ]}\n        {...overrides}\n      >\n        <SpotlightContent />\n      </Spotlight>,\n    );\n  }\n\n  it(\"should show only the options of the picked category\", async () => {\n    const { user } = setup();\n\n    await user.click(await screen.findByRole(\"tab\", { name: \"People\" }));\n\n    expect(screen.getByRole(\"tab\", { name: \"People\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n    expect(\n      screen.getAllByRole(\"option\").map((option) => option.textContent),\n    ).toEqual([\"Ada Lovelace\"]);\n    expect(screen.getByRole(\"combobox\")).toHaveFocus();\n  });\n\n  it(\"should switch categories with the arrow keys from the edge of the text\", async () => {\n    const { user } = setup();\n\n    await user.click(await screen.findByRole(\"combobox\"));\n    await user.keyboard(\"{ArrowRight}\");\n    expect(screen.getByRole(\"tab\", { name: \"Pages\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n\n    await user.keyboard(\"se{ArrowLeft}{ArrowLeft}\");\n    expect(screen.getByRole(\"tab\", { name: \"Pages\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n\n    await user.keyboard(\"{ArrowLeft}\");\n    expect(screen.getByRole(\"tab\", { name: \"All\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n  });\n\n  it(\"should run the first option of the new category on Enter\", async () => {\n    const execute = vi.fn();\n    const { user } = setup({\n      options: [\n        { category: categories.pages, execute, label: \"Home\" },\n        { category: categories.pages, label: \"Settings\" },\n        { category: categories.people, label: \"Ada Lovelace\" },\n      ],\n    });\n\n    await user.click(await screen.findByRole(\"combobox\"));\n    await user.keyboard(\"{ArrowDown}{ArrowDown}{ArrowRight}{Enter}\");\n\n    expect(execute).toHaveBeenCalledTimes(1);\n  });\n\n  it(\"should describe the arrow keys on the search input\", async () => {\n    setup();\n\n    expect(await screen.findByRole(\"combobox\")).toHaveAccessibleDescription(\n      \"Left and Right arrows switch categories.\",\n    );\n  });\n});\n"
     },
     "Tabs": {
       "components": ["Tabs"],
