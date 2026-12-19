@@ -392,7 +392,7 @@
     "test": "vitest"
   },
   "dependencies": {
-    "@cfworker/json-schema": "^4.1.8",
+    "@cfworker/json-schema": "^4.1.9",
     "@optiaxiom/globals": "workspace:^",
     "@optiaxiom/icons": "workspace:^",
     "@radix-ui/react-arrow": "1.1.16",
@@ -450,8 +450,8 @@
     "@tanstack/react-table": "^9.3.1",
     "@types/node": "^26.6.12",
     "@types/use-sync-external-store": "^1.7.0",
-    "@ui-sdk/core": "^0.1.0-beta.25",
-    "@ui-sdk/react": "^0.1.0-beta.25",
+    "@ui-sdk/core": "^0.1.0-beta.26",
+    "@ui-sdk/react": "^0.1.0-beta.26",
     "@vanilla-extract/css": "^1.21.3",
     "@vanilla-extract/sprinkles": "^1.7.1",
     "autoprefixer": "^10.7.1",

@@ -32,7 +32,7 @@
     "build": "rm -rf dist && NODE_ENV=production rolldown -c"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "fuzzysearch": "^1.0.3",
     "zod": "^4.6.7"
   },
