@@ -1,8 +1,8 @@
 diff --git a/dist/render-element.js b/dist/render-element.js
-index 348cdf473622175d6ac705b65723c8b3e0e9eba1..6a406459132499e877027fc58893bc1923df138e 100644
+index 92e69a5..9ff035e 100644
 --- a/dist/render-element.js
 +++ b/dist/render-element.js
-@@ -106,7 +106,14 @@ function renderElement(tag, props, render, state = {}) {
+@@ -113,7 +113,14 @@ function renderElement(tag, props, render, state = {}) {
      }
      return React.cloneElement(
        element,
@@ -19,7 +19,7 @@ index 348cdf473622175d6ac705b65723c8b3e0e9eba1..6a406459132499e877027fc58893bc19
    }
    return React.createElement(tag, props);
 diff --git a/dist/use-primitive.js b/dist/use-primitive.js
-index 4557f51c4a1ad53b31775e1df5117e641e9d72e5..c0bec7831d8609106c30d35d4cab3decefb69905 100644
+index 7918676..c59a66c 100644
 --- a/dist/use-primitive.js
 +++ b/dist/use-primitive.js
 @@ -22,6 +22,21 @@ import {
@@ -42,9 +42,9 @@ index 4557f51c4a1ad53b31775e1df5117e641e9d72e5..c0bec7831d8609106c30d35d4cab3dec
 +// runs before the layout effects declared after it.
 +var useInsertionEffect = React["useInsertionEffect".toString()] || React.useLayoutEffect;
  import {
+   mergeClassNames,
    mergeProps,
-   mergeRefs,
-@@ -91,7 +106,7 @@ var host = {
+@@ -92,7 +107,7 @@ var host = {
  };
  var initialOptions = /* @__PURE__ */ new WeakMap();
  function usePrimitive(primitive, options) {
@@ -53,7 +53,7 @@ index 4557f51c4a1ad53b31775e1df5117e641e9d72e5..c0bec7831d8609106c30d35d4cab3dec
    const create = (from = {}) => unwatched(
      () => primitive({
        ...options,
-@@ -783,7 +798,7 @@ function usePart(handle, slot, slotProps, props = {}, tag = "div") {
+@@ -784,7 +799,7 @@ function usePart(handle, slot, slotProps, props = {}, tag = "div") {
      },
      [part]
    );
@@ -62,7 +62,7 @@ index 4557f51c4a1ad53b31775e1df5117e641e9d72e5..c0bec7831d8609106c30d35d4cab3dec
      if (part.props !== slotProps) {
        renderedProps.set(part, slotProps);
      }
-@@ -898,7 +913,7 @@ function createParts(primitive, tags) {
+@@ -899,7 +914,7 @@ function createParts(primitive, tags) {
          rest.id = props.id;
        }
        for (const idKey of ids) {
