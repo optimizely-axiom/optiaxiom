@@ -1,5 +1,16 @@
 # @optiaxiom/proteus
 
+## 3.13.2
+
+### Patch Changes
+
+- b9ebd72: updated dependencies to their latest compatible versions
+- Updated dependencies [bac0567]
+- Updated dependencies [b9ebd72]
+- Updated dependencies [8ecc9ea]
+- Updated dependencies [15d21ef]
+  - @optiaxiom/react@3.8.3
+
 ## 3.13.1
 
 ### Patch Changes

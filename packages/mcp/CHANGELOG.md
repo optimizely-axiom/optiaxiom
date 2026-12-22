@@ -1,5 +1,12 @@
 # @optiaxiom/mcp
 
+## 3.6.5
+
+### Patch Changes
+
+- b9ebd72: updated dependencies to their latest compatible versions
+- 15d21ef: documented `Field` warning and success messages
+
 ## 3.6.4
 
 ### Patch Changes

@@ -1,5 +1,14 @@
 # @optiaxiom/web-components
 
+## 3.7.3
+
+### Patch Changes
+
+- bac0567: updated dependencies to their latest compatible versions
+- b9ebd72: updated dependencies to their latest compatible versions
+- 8ecc9ea: changed `Field` error icon to a solid circle
+- 15d21ef: added `warning` and `success` messages to `Field`
+
 ## 3.7.2
 
 ### Patch Changes
