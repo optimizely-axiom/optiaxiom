@@ -97,7 +97,7 @@ export const Range = forwardRef<HTMLInputElement, RangeProps>(
   ) => {
     const { boxProps, restProps } = extractBoxProps(props);
 
-    const { descriptionId, error, errorId, inputId } = useFieldContext(
+    const { descriptionId, error, inputId, messageId } = useFieldContext(
       "@optiaxiom/react/Range",
     );
 
@@ -137,8 +137,8 @@ export const Range = forwardRef<HTMLInputElement, RangeProps>(
 
           <Box
             aria-describedby={
-              errorId || descriptionId
-                ? clsx(errorId, descriptionId)
+              messageId || descriptionId
+                ? clsx(messageId, descriptionId)
                 : undefined
             }
             aria-disabled={disabled}

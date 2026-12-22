@@ -72,7 +72,7 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(
   ) => {
     const inputId = useId(inputIdProp);
     const descriptionId = useId();
-    const errorId = useId();
+    const messageId = useId();
     const labelId = useId(labelIdProp);
     const countId = useId();
     const messages = useMessages();
@@ -110,9 +110,9 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(
           countId={count ? countId : undefined}
           descriptionId={description ? descriptionId : undefined}
           error={!!error}
-          errorId={error ? errorId : undefined}
           inputId={inputId}
           labelId={label ? labelId : undefined}
+          messageId={error ? messageId : undefined}
           onCountChange={showCount ? setCount : undefined}
         >
           {children}
@@ -123,7 +123,7 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(
             color="fg.error"
             fontSize="sm"
             gap="4"
-            id={errorId}
+            id={messageId}
             role="alert"
           >
             <Box asChild flex="none" size="16">

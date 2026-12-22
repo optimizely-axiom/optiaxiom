@@ -114,7 +114,7 @@ export const InputControl = forwardRef<
     const disabled = props.disabled;
     const readOnly = props.readOnly;
 
-    const { countId, descriptionId, error, errorId, inputId, onCountChange } =
+    const { countId, descriptionId, error, inputId, messageId, onCountChange } =
       useFieldContext("@optiaxiom/react/InputControl");
     const { boxProps, restProps } = extractBoxProps(props);
 
@@ -168,8 +168,8 @@ export const InputControl = forwardRef<
     return (
       <Box
         aria-describedby={
-          errorId || descriptionId || (countId && maxLength !== undefined)
-            ? clsx(errorId, descriptionId, maxLength !== undefined && countId)
+          messageId || descriptionId || (countId && maxLength !== undefined)
+            ? clsx(messageId, descriptionId, maxLength !== undefined && countId)
             : undefined
         }
         aria-disabled={disabled}
