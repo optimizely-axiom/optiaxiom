@@ -3,6 +3,6 @@
   "private": true,
   "version": "0.0.0",
   "dependencies": {
-    "@tanstack/react-table": "^9.3.1"
+    "@tanstack/react-table": "^9.3.3"
   }
 }
