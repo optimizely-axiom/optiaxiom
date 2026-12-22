@@ -1,4 +1,4 @@
-import { IconTriangleExclamation } from "@optiaxiom/icons/IconTriangleExclamation";
+import { IconCircleExclamation } from "@optiaxiom/icons/IconCircleExclamation";
 import { useId } from "@radix-ui/react-id";
 import {
   type ComponentPropsWithoutRef,
@@ -127,7 +127,7 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(
             role="alert"
           >
             <Box asChild flex="none" size="16">
-              <IconTriangleExclamation aria-label={messages["Error"]} />
+              <IconCircleExclamation aria-label={messages["Error"]} filled />
             </Box>
             {error}
           </Group>
