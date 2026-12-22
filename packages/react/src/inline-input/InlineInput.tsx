@@ -68,7 +68,7 @@ export const InlineInput = forwardRef<HTMLDivElement, InlineInputProps>(
     outerRef,
   ) => {
     const { ariaProps, restProps } = extractAriaProps(props);
-    const { descriptionId, error, errorId, inputId } = useFieldContext(
+    const { descriptionId, error, inputId, messageId } = useFieldContext(
       "@optiaxiom/react/InlineInput",
     );
 
@@ -100,7 +100,9 @@ export const InlineInput = forwardRef<HTMLDivElement, InlineInputProps>(
       <Box {...styles.input({}, className)} {...restProps}>
         <Box
           aria-describedby={
-            errorId || descriptionId ? clsx(errorId, descriptionId) : undefined
+            messageId || descriptionId
+              ? clsx(messageId, descriptionId)
+              : undefined
           }
           aria-invalid={error ? true : undefined}
           aria-labelledby={labelId}

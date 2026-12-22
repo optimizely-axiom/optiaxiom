@@ -6,9 +6,9 @@ export const [FieldProvider, useFieldContext] = createContext<{
   countId: string | undefined;
   descriptionId: string | undefined;
   error: boolean;
-  errorId: string | undefined;
   inputId: string | undefined;
   labelId: string | undefined;
+  messageId: string | undefined;
   onCountChange:
     | ((count: undefined | { length: number; maxLength: number }) => void)
     | undefined;
@@ -16,8 +16,8 @@ export const [FieldProvider, useFieldContext] = createContext<{
   countId: undefined,
   descriptionId: undefined,
   error: false,
-  errorId: undefined,
   inputId: undefined,
   labelId: undefined,
+  messageId: undefined,
   onCountChange: undefined,
 });
