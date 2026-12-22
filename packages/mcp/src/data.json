@@ -53109,6 +53109,10 @@
           ],
           "responsive": true
         },
+        "success": {
+          "description": "Confirm that the input's value passed a check, such as an available\nname. Hidden while `error` or `warning` is set.",
+          "tsType": "ReactNode"
+        },
         "textAlign": {
           "description": "Set the element's `text-align` CSS property",
           "enum": ["center", "end", "justify", "start"],
@@ -53158,6 +53162,10 @@
             "min"
           ],
           "responsive": true
+        },
+        "warning": {
+          "description": "Flag a value that is allowed but probably needs attention, such as\nmissing alt text. Unlike `error`, it does not mark the input invalid.\nHidden while `error` is set.",
+          "tsType": "ReactNode"
         },
         "whiteSpace": {
           "description": "Set the element's `white-space` CSS property",
@@ -53278,6 +53286,18 @@
         {
           "code": [
             {
+              "content": "import { Field, Input } from \"@optiaxiom/react\";\n\nexport function App() {\n  return (\n    <Field label=\"Slug\" success=\"This URL is available\">\n      <Input defaultValue=\"spring-launch\" />\n    </Field>\n  );\n}\n",
+              "filename": "App.tsx"
+            }
+          ],
+          "components": ["Field", "Input"],
+          "title": "success-usage",
+          "description": "Use the `success` prop to confirm that the value passed a check, such as an available name.",
+          "heading": "Success"
+        },
+        {
+          "code": [
+            {
               "content": "\"use client\";\n\nimport type { ComponentPropsWithoutRef } from \"react\";\n\nimport { Field, Input } from \"@optiaxiom/react\";\n\nexport function App({\n  description,\n  error,\n  label = \"Input label\",\n  required = false,\n}: Pick<\n  ComponentPropsWithoutRef<typeof Field>,\n  \"description\" | \"error\" | \"label\" | \"required\"\n>) {\n  return (\n    <Field\n      description={description}\n      error={error}\n      label={label}\n      required={required}\n    >\n      <Input placeholder=\"Enter text...\" />\n    </Field>\n  );\n}\n",
               "filename": "App.tsx"
             }
@@ -53286,9 +53306,21 @@
           "title": "usage",
           "description": "Wrap your actual input controls with `Field` to show additional context for the input.",
           "heading": "Usage"
+        },
+        {
+          "code": [
+            {
+              "content": "import { Field, Input } from \"@optiaxiom/react\";\n\nexport function App() {\n  return (\n    <Field\n      label=\"Alt text\"\n      warning=\"Add alt text so screen readers can describe the image\"\n    >\n      <Input placeholder=\"Enter alt text...\" />\n    </Field>\n  );\n}\n",
+              "filename": "App.tsx"
+            }
+          ],
+          "components": ["Field", "Input"],
+          "title": "warning-usage",
+          "description": "Use the `warning` prop to flag a value that is allowed but probably needs attention, such as missing alt text. Unlike `error`, it leaves the input valid and its border unchanged.",
+          "heading": "Warning"
         }
       ],
-      "accessibility": "### Labels and errors\n\nField automatically handles accessibility attributes for you:\n\n- Associates labels with inputs using `htmlFor` and `id`\n- Connects error and description text using `aria-describedby`\n- Generates unique IDs for labels and inputs\n\nYou can override the auto-generated IDs using the `inputId` and `labelId` props if needed for custom integrations."
+      "accessibility": "### Labels and errors\n\nField automatically handles accessibility attributes for you:\n\n- Associates labels with inputs using `htmlFor` and `id`\n- Connects error, warning, success and description text using `aria-describedby`\n- Announces errors as they appear (`role=\"alert\"`); warnings use `role=\"status\"` and are read when the input is focused\n- Generates unique IDs for labels and inputs\n\nYou can override the auto-generated IDs using the `inputId` and `labelId` props if needed for custom integrations."
     },
     "FieldLabel": {
       "description": "FieldLabel component from Axiom Design System",

@@ -79,6 +79,7 @@ const messages: Messages = {
   "sorted ascending": "aufsteigend sortiert",
   "sorted descending": "absteigend sortiert",
   Submenu: "Untermenü",
+  Success: "Erfolg",
   Suggested: "Vorgeschlagen",
   "Suggested:": "Vorschlag:",
   Suggestion: "Vorschlag",
@@ -87,6 +88,7 @@ const messages: Messages = {
     "Drücken Sie die Leertaste, um ein Element aufzunehmen. Verschieben Sie es beim Ziehen mit den Pfeiltasten. Drücken Sie erneut die Leertaste, um es an der neuen Position abzulegen, oder Escape, um abzubrechen.",
   Unknown: "Unbekannt",
   "Upload failed": "Hochladen fehlgeschlagen",
+  Warning: "Warnung",
   "Why this was suggested": "Warum dies vorgeschlagen wurde",
   "{count} of {max} characters": (count, max) => `${count} von ${max} Zeichen`,
   "{label} dropped at position {position} of {count}.": (

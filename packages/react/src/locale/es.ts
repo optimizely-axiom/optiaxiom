@@ -79,6 +79,7 @@ const messages: Messages = {
   "sorted ascending": "en orden ascendente",
   "sorted descending": "en orden descendente",
   Submenu: "Submenú",
+  Success: "Éxito",
   Suggested: "Sugerido",
   "Suggested:": "Sugerencia:",
   Suggestion: "Sugerencia",
@@ -87,6 +88,7 @@ const messages: Messages = {
     "Para tomar un elemento, pulse la barra espaciadora. Mientras lo arrastra, use las teclas de flecha para moverlo. Pulse de nuevo la barra espaciadora para soltarlo en su nueva posición, o Escape para cancelar.",
   Unknown: "Desconocido",
   "Upload failed": "Error al subir",
+  Warning: "Advertencia",
   "Why this was suggested": "Por qué se sugirió esto",
   "{count} of {max} characters": (count, max) =>
     `${count} de ${max} caracteres`,

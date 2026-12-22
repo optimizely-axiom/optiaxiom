@@ -87,6 +87,18 @@ export const ErrorNoMessage: Story = {
   },
 };
 
+export const Warning: Story = {
+  args: {
+    warning: "Add alt text so screen readers can describe the image",
+  },
+};
+
+export const Success: Story = {
+  args: {
+    success: "This URL is available",
+  },
+};
+
 export const DescriptionAndError: Story = {
   args: {
     ...Description.args,

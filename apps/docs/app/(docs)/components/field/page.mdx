@@ -34,6 +34,20 @@ Use the `error` prop to display validation or other errors for the input.
 
 The `error` prop will be available as a boolean to the input element via a `FieldContext`.
 
+### Warning
+
+Use the `warning` prop to flag a value that is allowed but probably needs attention, such as missing alt text. Unlike `error`, it leaves the input valid and its border unchanged.
+
+<Demo component="field/warning-usage" />
+
+### Success
+
+Use the `success` prop to confirm that the value passed a check, such as an available name.
+
+<Demo component="field/success-usage" />
+
+Field shows one message at a time: `error` hides `warning`, and both hide `success`.
+
 ### Character count
 
 When the input sets `maxLength`, enable `showCount` to show how many characters it holds out of the limit. It also tells screen reader users when typing stops at the limit.
@@ -89,12 +103,17 @@ Here are some common real-world patterns using Field:
 Field automatically handles accessibility attributes for you:
 
 - Associates labels with inputs using `htmlFor` and `id`
-- Connects error and description text using `aria-describedby`
+- Connects error, warning, success and description text using `aria-describedby`
+- Announces errors as they appear (`role="alert"`); warnings use `role="status"` and are read when the input is focused
 - Generates unique IDs for labels and inputs
 
 You can override the auto-generated IDs using the `inputId` and `labelId` props if needed for custom integrations.
 
 ## Changelog
+
+### 3.8.3
+
+- Added `warning` and `success` to show [warning](#warning) and [success](#success) messages
 
 ### 3.6.0
 
