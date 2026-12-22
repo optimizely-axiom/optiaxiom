@@ -79,6 +79,7 @@ const messages: Messages = {
   "sorted ascending": "昇順で並べ替え済み",
   "sorted descending": "降順で並べ替え済み",
   Submenu: "サブメニュー",
+  Success: "成功",
   Suggested: "提案",
   "Suggested:": "提案:",
   Suggestion: "提案",
@@ -87,6 +88,7 @@ const messages: Messages = {
     "項目をつかむにはスペースキーを押します。ドラッグ中は矢印キーで移動します。もう一度スペースキーを押すと新しい位置に配置され、Escape キーを押すとキャンセルされます。",
   Unknown: "不明",
   "Upload failed": "アップロードに失敗しました",
+  Warning: "警告",
   "Why this was suggested": "この提案の理由",
   "{count} of {max} characters": (count, max) => `${max}文字中${count}文字`,
   "{label} dropped at position {position} of {count}.": (

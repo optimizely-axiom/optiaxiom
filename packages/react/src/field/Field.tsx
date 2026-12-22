@@ -1,7 +1,10 @@
+import { IconCheckCircleSolid } from "@optiaxiom/icons/IconCheckCircleSolid";
 import { IconCircleExclamation } from "@optiaxiom/icons/IconCircleExclamation";
+import { IconTriangleExclamation } from "@optiaxiom/icons/IconTriangleExclamation";
 import { useId } from "@radix-ui/react-id";
 import {
   type ComponentPropsWithoutRef,
+  createElement,
   forwardRef,
   type ReactNode,
   useState,
@@ -38,8 +41,40 @@ export type FieldProps = BoxProps<
      * Show the input's character count against its `maxLength`.
      */
     showCount?: boolean;
+    /**
+     * Confirm that the input's value passed a check, such as an available
+     * name. Hidden while `error` or `warning` is set.
+     */
+    success?: ReactNode;
+    /**
+     * Flag a value that is allowed but probably needs attention, such as
+     * missing alt text. Unlike `error`, it does not mark the input invalid.
+     * Hidden while `error` is set.
+     */
+    warning?: ReactNode;
   }
 >;
+
+const mapStatusToMessage = {
+  error: {
+    color: "fg.error",
+    icon: IconCircleExclamation,
+    iconColor: undefined,
+    role: "alert",
+  },
+  success: {
+    color: "fg.tertiary",
+    icon: IconCheckCircleSolid,
+    iconColor: "fg.success.strong",
+    role: undefined,
+  },
+  warning: {
+    color: "fg.tertiary",
+    icon: IconTriangleExclamation,
+    iconColor: "fg.warning.strong",
+    role: "status",
+  },
+} as const;
 
 /**
  * Wrapper for inputs to provide context such as label/help/required etc.
@@ -66,6 +101,8 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(
       labelId: labelIdProp,
       required,
       showCount,
+      success,
+      warning,
       ...props
     },
     ref,
@@ -81,6 +118,15 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(
       maxLength: number;
     }>();
     const count = showCount ? countState : undefined;
+
+    const status = error
+      ? "error"
+      : warning
+        ? "warning"
+        : success
+          ? "success"
+          : undefined;
+    const message = status && { error, success, warning }[status];
 
     const descriptionNode = description && (
       <Box
@@ -112,24 +158,36 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(
           error={!!error}
           inputId={inputId}
           labelId={label ? labelId : undefined}
-          messageId={error ? messageId : undefined}
+          messageId={status ? messageId : undefined}
           onCountChange={showCount ? setCount : undefined}
         >
           {children}
         </FieldProvider>
-        {error && error !== true && (
+        {status && message !== true && (
           <Group
             alignItems="start"
-            color="fg.error"
+            color={mapStatusToMessage[status].color}
             fontSize="sm"
             gap="4"
             id={messageId}
-            role="alert"
+            role={mapStatusToMessage[status].role}
           >
-            <Box asChild flex="none" size="16">
-              <IconCircleExclamation aria-label={messages["Error"]} filled />
+            <Box
+              asChild
+              color={mapStatusToMessage[status].iconColor}
+              flex="none"
+              size="16"
+            >
+              {createElement(mapStatusToMessage[status].icon, {
+                "aria-label": {
+                  error: messages["Error"],
+                  success: messages["Success"],
+                  warning: messages["Warning"],
+                }[status],
+                filled: true,
+              })}
             </Box>
-            {error}
+            {message}
           </Group>
         )}
         {count ? (

@@ -79,6 +79,7 @@ const messages: Messages = {
   "sorted ascending": "trié par ordre croissant",
   "sorted descending": "trié par ordre décroissant",
   Submenu: "Sous-menu",
+  Success: "Succès",
   Suggested: "Suggéré",
   "Suggested:": "Suggestion\u00a0:",
   Suggestion: "Suggestion",
@@ -87,6 +88,7 @@ const messages: Messages = {
     "Pour saisir un élément, appuyez sur la barre d’espace. Pendant le déplacement, utilisez les touches fléchées pour le déplacer. Appuyez de nouveau sur la barre d’espace pour le déposer à sa nouvelle position, ou sur Échap pour annuler.",
   Unknown: "Inconnu",
   "Upload failed": "Échec du téléversement",
+  Warning: "Avertissement",
   "Why this was suggested": "Pourquoi cette suggestion",
   "{count} of {max} characters": (count, max) =>
     `${count} sur ${max} caractères`,

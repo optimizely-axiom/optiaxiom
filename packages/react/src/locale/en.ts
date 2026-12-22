@@ -84,6 +84,7 @@ const messages = {
   "sorted ascending": "sorted ascending",
   "sorted descending": "sorted descending",
   Submenu: "Submenu",
+  Success: "Success",
   Suggested: "Suggested",
   "Suggested:": "Suggested:",
   Suggestion: "Suggestion",
@@ -92,6 +93,7 @@ const messages = {
     "To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item in a given direction. Press space again to drop the item in its new position, or press escape to cancel.",
   Unknown: "Unknown",
   "Upload failed": "Upload failed",
+  Warning: "Warning",
   "Why this was suggested": "Why this was suggested",
   "{count} of {max} characters": (count: number, max: number) =>
     `${count} of ${max} characters`,
