@@ -14,6 +14,7 @@ import type { CommandOption } from "../command/internals";
 import type { MenuChip } from "./Menu";
 
 export const [MenuProvider, useMenuContext] = createContext<{
+  actionKey: null | string;
   activeItemStack: CommandOption[];
   chips: MenuChip[] | undefined;
   defaultInputValue: string | undefined;
@@ -28,6 +29,7 @@ export const [MenuProvider, useMenuContext] = createContext<{
    */
   palette: boolean;
   placeholder: string | undefined;
+  setActionKey: Dispatch<SetStateAction<null | string>>;
   setActiveItemStack: Dispatch<SetStateAction<CommandOption[]>>;
   setFocusVisible: Dispatch<SetStateAction<boolean>>;
   setOpen: (open: boolean) => void;

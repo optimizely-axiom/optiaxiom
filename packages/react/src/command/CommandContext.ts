@@ -9,6 +9,12 @@ import type { useTimeout } from "../hooks";
 
 export type CommandOption = {
   /**
+   * Secondary actions for this option, shown in a panel that opens with
+   * Alt+Enter or the option's "…" button. An option cannot have both
+   * `actions` and `subOptions`.
+   */
+  actions?: CommandOption[];
+  /**
    * Images, icons, or avatars to be displayed before the item label.
    */
   addon?:
@@ -92,6 +98,10 @@ export type CommandOption = {
    * Return true if item needs to be marked as selected.
    */
   selected?: (() => boolean) | boolean;
+  /**
+   * Key hint shown at the end of the item.
+   */
+  shortcut?: string;
   /**
    * Exclude this item from match scoring. Menu sorts matching items by how
    * closely their label (or `keywords`) matches the typed text; set this on

@@ -15,6 +15,7 @@ import { useCommandContext } from "../command/internals";
 import { useMessages } from "../locale";
 import { Spinner } from "../spinner";
 import { VisuallyHidden } from "../visually-hidden";
+import { MenuActionPanel } from "./MenuActionPanel";
 import { useMenuContext } from "./MenuContext";
 import { MenuDialogContent } from "./MenuDialogContent";
 import { MenuInput } from "./MenuInput";
@@ -141,6 +142,7 @@ export const MenuContent = forwardRef<HTMLDivElement, MenuContentProps>(
         >
           {children}
         </MenuListbox>
+        <MenuActionPanel />
       </Comp>
     );
   },

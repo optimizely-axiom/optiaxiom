@@ -254,3 +254,15 @@ export const Chips: Story = {
     options: pages.map((page) => ({ group: page.category, label: page.title })),
   },
 };
+
+export const Actions: Story = {
+  args: {
+    children: <SpotlightContent />,
+    options: pages.map((page) => ({
+      actions: [{ label: "Copy link" }, { label: "Open in new tab" }],
+      description: page.description,
+      group: page.category,
+      label: page.title,
+    })),
+  },
+};

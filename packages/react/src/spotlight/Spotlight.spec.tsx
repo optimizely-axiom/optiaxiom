@@ -272,4 +272,80 @@ describe("Spotlight component", () => {
     ).toBeVisible();
     expect(screen.getByRole("combobox")).toHaveValue("");
   });
+
+  describe("actions", () => {
+    function setupActions() {
+      const copy = vi.fn();
+      const rename = vi.fn();
+      return {
+        copy,
+        rename,
+        ...setup({
+          options: [
+            {
+              actions: [
+                { execute: copy, label: "Copy link" },
+                { execute: rename, label: "Rename" },
+              ],
+              execute: vi.fn(),
+              label: "Spring launch",
+            },
+          ],
+        }),
+      };
+    }
+
+    it("should open the actions panel with Alt+Enter and run an action by number", async () => {
+      const { rename, user } = setupActions();
+
+      await screen.findByRole("combobox");
+      await user.keyboard("{Alt>}{Enter}{/Alt}");
+      const panel = await screen.findByRole("dialog", {
+        name: "Actions for Spring launch",
+      });
+      expect(panel).toHaveTextContent("Copy link");
+      await waitFor(() =>
+        expect(
+          screen.getByRole("combobox", { name: "Actions for Spring launch" }),
+        ).toHaveFocus(),
+      );
+
+      await user.keyboard("2");
+      expect(rename).toHaveBeenCalledTimes(1);
+    });
+
+    it("should close the panel and send typed text to the search input", async () => {
+      const { user } = setupActions();
+
+      await screen.findByRole("combobox");
+      await user.keyboard("{Alt>}{Enter}{/Alt}");
+      await screen.findByRole("dialog", { name: "Actions for Spring launch" });
+      await user.keyboard("s");
+
+      await waitFor(() =>
+        expect(
+          screen.queryByRole("dialog", { name: "Actions for Spring launch" }),
+        ).not.toBeInTheDocument(),
+      );
+      const input = screen.getByRole("combobox");
+      expect(input).toHaveValue("s");
+      expect(input).toHaveFocus();
+    });
+
+    it("should close the panel with ArrowLeft", async () => {
+      const { user } = setupActions();
+
+      await screen.findByRole("combobox");
+      await user.keyboard("{Alt>}{Enter}{/Alt}");
+      await screen.findByRole("dialog", { name: "Actions for Spring launch" });
+      await user.keyboard("{ArrowLeft}");
+
+      await waitFor(() =>
+        expect(
+          screen.queryByRole("dialog", { name: "Actions for Spring launch" }),
+        ).not.toBeInTheDocument(),
+      );
+      expect(screen.getByRole("combobox")).toHaveFocus();
+    });
+  });
 });

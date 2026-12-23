@@ -29,6 +29,7 @@ export const MenuInput = forwardRef<HTMLInputElement, MenuInputProps>(
       inputRef,
       open,
       palette,
+      setActionKey,
       setActiveItemStack,
       setTab,
       size,
@@ -79,6 +80,20 @@ export const MenuInput = forwardRef<HTMLInputElement, MenuInputProps>(
 
             const input = event.target;
             if (!(input instanceof HTMLInputElement)) {
+              return;
+            }
+
+            if (
+              event.key === "Enter" &&
+              event.altKey &&
+              highlightedItem?.actions?.length
+            ) {
+              event.preventDefault();
+              Object.assign(event, { preventDownshiftDefault: true });
+              setActionKey(
+                highlightedItem.key ??
+                  resolveItemProperty(highlightedItem.label, { inputValue }),
+              );
               return;
             }
 

@@ -279,6 +279,13 @@ export function Menu({
     }
   }, [open, resetPath, size]);
 
+  const [actionKey, setActionKey] = useState<null | string>(null);
+  useEffect(() => {
+    if (!open) {
+      setActionKey(null);
+    }
+  }, [open]);
+
   const contentRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const itemRef = useRef<HTMLDivElement | null>(null);
@@ -337,6 +344,7 @@ export function Menu({
   return (
     <Comp onOpenChange={setOpen} open={open}>
       <MenuProvider
+        actionKey={actionKey}
         activeItemStack={activeItemStack}
         chips={chips}
         defaultInputValue={defaultInputValue}
@@ -361,6 +369,7 @@ export function Menu({
               )
             : (placeholder ?? messages["Filter..."])
         }
+        setActionKey={setActionKey}
         setActiveItemStack={setActiveItemStack}
         setFocusVisible={setFocusVisible}
         setOpen={setOpen}
