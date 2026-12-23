@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 
 import { useCommandContext } from "../command/internals";
+import { Group } from "../group";
 import { useTimeout } from "../hooks";
 import { useMessages } from "../locale";
+import { Separator } from "../separator";
 import { Tabs, TabsList, TabsTrigger } from "../tabs";
 import { VisuallyHidden } from "../visually-hidden";
 import { useMenuContext } from "./MenuContext";
@@ -16,7 +18,7 @@ export function MenuTabs({
   emptyText: null | string;
 }) {
   const messages = useMessages();
-  const { setTab, size, tab, tabs, tabsVisible } = useMenuContext(
+  const { setTab, size, tab, tabs, tabsAddon, tabsVisible } = useMenuContext(
     "@optiaxiom/react/MenuTabs",
   );
   const { setHighlightedIndex } = useCommandContext(
@@ -64,33 +66,48 @@ export function MenuTabs({
     <>
       {/* Manual activation: focusing a tab with the arrow keys doesn't
           replace the list until Enter or Space picks it. */}
-      <Tabs
-        activationMode="manual"
-        px={size === "lg" ? "16" : "4"}
-        value={String(tabs.indexOf(tab ?? "") + 1)}
-      >
-        <TabsList aria-label={messages["Filters"]} overflowX="auto">
-          {[null, ...tabs].map((item, index) => (
-            <TabsTrigger
-              /**
-               * The list below is the only panel, and it isn't a Radix
-               * `TabsContent`, so the generated panel id points at nothing.
-               */
-              aria-controls={undefined}
-              key={index}
-              /**
-               * Not `onValueChange`: `MenuContent` cancels `pointerdown` to keep
-               * focus in the input, which also stops the `mousedown` that Radix
-               * activates tabs on.
-               */
-              onClick={() => setTab(item)}
-              value={String(index)}
-            >
-              {item ?? messages["All"]}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </Tabs>
+      <Group alignItems="stretch" px={size === "lg" ? "16" : "4"}>
+        {tabsAddon && (
+          <Group
+            borderB="1"
+            borderColor="border.tertiary"
+            flex="none"
+            gap="8"
+            pr="8"
+          >
+            {tabsAddon}
+            <Separator orientation="vertical" />
+          </Group>
+        )}
+        <Tabs
+          activationMode="manual"
+          flex="1"
+          minW="0"
+          value={String(tabs.indexOf(tab ?? "") + 1)}
+        >
+          <TabsList aria-label={messages["Filters"]} overflowX="auto">
+            {[null, ...tabs].map((item, index) => (
+              <TabsTrigger
+                /**
+                 * The list below is the only panel, and it isn't a Radix
+                 * `TabsContent`, so the generated panel id points at nothing.
+                 */
+                aria-controls={undefined}
+                key={index}
+                /**
+                 * Not `onValueChange`: `MenuContent` cancels `pointerdown` to keep
+                 * focus in the input, which also stops the `mousedown` that Radix
+                 * activates tabs on.
+                 */
+                onClick={() => setTab(item)}
+                value={String(index)}
+              >
+                {item ?? messages["All"]}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
+      </Group>
       <VisuallyHidden role="status">
         {spoken && <span key={spoken.key}>{spoken.text}</span>}
       </VisuallyHidden>

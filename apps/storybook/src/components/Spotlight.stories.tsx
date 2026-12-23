@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Kbd, type MenuOption, toaster } from "@optiaxiom/react";
+import { Kbd, type MenuOption, toaster, ToggleButton } from "@optiaxiom/react";
 import {
   Spotlight,
   SpotlightContent,
@@ -277,5 +277,17 @@ export const Footer: Story = {
       tab: page.tag,
     })),
     tabs: ["Colors", "Names", "Numbers"],
+  },
+};
+
+export const TabsAddon: Story = {
+  args: {
+    children: <SpotlightContent />,
+    options: pages.map((page) => ({
+      label: page.title,
+      tab: page.category.label,
+    })),
+    tabs: Object.keys(categories),
+    tabsAddon: <ToggleButton appearance="subtle">Filter</ToggleButton>,
   },
 };

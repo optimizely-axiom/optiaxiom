@@ -3,6 +3,7 @@
 import type {
   ComponentPropsWithoutRef,
   Dispatch,
+  ReactNode,
   RefObject,
   SetStateAction,
 } from "react";
@@ -40,6 +41,7 @@ export const [MenuProvider, useMenuContext] = createContext<{
    */
   tab: null | string;
   tabs: string[];
+  tabsAddon: ReactNode;
   /**
    * Whether the tabs show: some are declared, and no sub-menu replaced the
    * list with its sub-options.

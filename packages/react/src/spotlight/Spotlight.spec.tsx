@@ -372,4 +372,17 @@ describe("Spotlight component", () => {
     await user.keyboard("{ArrowDown}");
     expect(screen.queryByText("actions")).not.toBeInTheDocument();
   });
+
+  it("should keep focus in the search input when the tabs addon is pressed", async () => {
+    const onClick = vi.fn();
+    const { user } = setup({
+      tabsAddon: <button onClick={onClick}>Filter</button>,
+    });
+
+    const input = await screen.findByRole("combobox");
+    await user.click(screen.getByRole("button", { name: "Filter" }));
+
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(input).toHaveFocus();
+  });
 });

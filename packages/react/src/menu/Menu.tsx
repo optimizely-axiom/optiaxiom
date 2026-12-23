@@ -116,6 +116,11 @@ export type MenuProps = ExcludeProps<
        * a tab narrows the list to the options whose `tab` matches its label.
        */
       tabs?: string[];
+      /**
+       * Content shown at the start of the tab row, such as a filter button.
+       * Pointer presses on it keep focus in the search input.
+       */
+      tabsAddon?: ReactNode;
     }
   >,
   "enabled" | "onHover" | "onSelect"
@@ -167,6 +172,7 @@ export function Menu({
   size: sizeProp,
   tab: tabProp,
   tabs = [],
+  tabsAddon,
   ...props
 }: MenuProps) {
   const messages = useMessages();
@@ -377,6 +383,7 @@ export function Menu({
         size={size}
         tab={tab}
         tabs={tabs}
+        tabsAddon={tabsAddon}
         tabsVisible={tabs.length > 0 && activeItemStack.length === 0}
         triggerRef={triggerRef}
       >
