@@ -20,7 +20,7 @@ export const MenuItem = forwardRef<HTMLDivElement, MenuItemProps>(
       "@optiaxiom/react/MenuItem",
     );
     const messages = useMessages();
-    const { focusVisible, setActionKey } = useMenuContext(
+    const { focusVisible, previewId, setActionKey } = useMenuContext(
       "@optiaxiom/react/MenuItem",
     );
 
@@ -58,6 +58,11 @@ export const MenuItem = forwardRef<HTMLDivElement, MenuItemProps>(
             )
           }
           addonBefore={resolveItemProperty(props.item.addon, { inputValue })}
+          aria-describedby={
+            props.item.preview && highlightedItem === props.item
+              ? previewId
+              : undefined
+          }
           asChild
           data-focus-visible={
             focusVisible && highlightedItem === props.item ? "" : undefined

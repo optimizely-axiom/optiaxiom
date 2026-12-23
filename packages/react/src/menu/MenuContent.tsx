@@ -22,6 +22,7 @@ import { MenuDialogContent } from "./MenuDialogContent";
 import { MenuInput } from "./MenuInput";
 import { MenuListbox } from "./MenuListbox";
 import { MenuPopoverContent } from "./MenuPopoverContent";
+import { MenuPreviewPanel } from "./MenuPreviewPanel";
 import { useMenuSubContext } from "./MenuSubContext";
 import { MenuTabs } from "./MenuTabs";
 
@@ -150,6 +151,7 @@ export const MenuContent = forwardRef<HTMLDivElement, MenuContentProps>(
         </MenuListbox>
         {footer}
         <MenuActionPanel />
+        <MenuPreviewPanel />
       </Comp>
     );
   },

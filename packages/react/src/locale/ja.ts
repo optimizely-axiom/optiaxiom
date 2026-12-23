@@ -76,6 +76,7 @@ const messages: Messages = {
   "Picked up {label}, item {position} of {count}.": (label, position, count) =>
     `${label}をつかみました（${count}件中${position}番目）。`,
   Prev: "前へ",
+  "Preview of {label}": (label) => `${label}のプレビュー`,
   "Previous page": "前のページ",
   "Quick search": "クイック検索",
   "Remove file": "ファイルを削除",

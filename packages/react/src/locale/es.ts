@@ -78,6 +78,7 @@ const messages: Messages = {
   "Picked up {label}, item {position} of {count}.": (label, position, count) =>
     `Se tomó ${label}, elemento ${position} de ${count}.`,
   Prev: "Anterior",
+  "Preview of {label}": (label) => `Vista previa de ${label}`,
   "Previous page": "Página anterior",
   "Quick search": "Búsqueda rápida",
   "Remove file": "Quitar archivo",

@@ -1,3 +1,4 @@
+import { useId } from "@radix-ui/react-id";
 import { useControllableState } from "@radix-ui/react-use-controllable-state";
 import {
   type ComponentPropsWithoutRef,
@@ -294,6 +295,7 @@ export function Menu({
 
   const contentRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const previewId = useId();
   const itemRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const options = useMemo(
@@ -375,6 +377,7 @@ export function Menu({
               )
             : (placeholder ?? messages["Filter..."])
         }
+        previewId={previewId}
         setActionKey={setActionKey}
         setActiveItemStack={setActiveItemStack}
         setFocusVisible={setFocusVisible}

@@ -1,6 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Kbd, type MenuOption, toaster, ToggleButton } from "@optiaxiom/react";
+import {
+  Kbd,
+  type MenuOption,
+  Text,
+  toaster,
+  ToggleButton,
+} from "@optiaxiom/react";
 import {
   Spotlight,
   SpotlightContent,
@@ -289,5 +295,34 @@ export const TabsAddon: Story = {
     })),
     tabs: Object.keys(categories),
     tabsAddon: <ToggleButton appearance="subtle">Filter</ToggleButton>,
+  },
+};
+
+export const Preview: Story = {
+  args: {
+    // Short enough that the list scrolls and shows its scrollbar.
+    children: <SpotlightContent maxH="xs" />,
+    options: pages.map((page) => ({
+      group: page.category,
+      label: page.title,
+      preview: <Text p="16">{page.description}</Text>,
+    })),
+  },
+  globals: {
+    viewport: { value: "desktop" },
+  },
+  play: async () => {
+    await expect(window.innerWidth).toBe(1440);
+    const preview = await screen.findByRole(
+      "region",
+      { name: "Preview of Gap" },
+      { timeout: 3000 },
+    );
+    const dialog = screen.getByRole("dialog");
+    await waitFor(() =>
+      expect(preview.getBoundingClientRect().left).toBeGreaterThanOrEqual(
+        dialog.getBoundingClientRect().right + 7.5,
+      ),
+    );
   },
 };
