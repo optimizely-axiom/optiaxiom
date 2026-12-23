@@ -206,3 +206,24 @@ export const WithTimePlaceholder: Story = {
     );
   },
 };
+
+export const LocaleFormats: Story = {
+  args: {
+    defaultValue: "2026-12-07T00:00",
+    type: "datetime-local",
+  },
+  parameters: {
+    useAxiomProvider: false,
+  },
+  render: (args) => (
+    <Group flexDirection="column" gap="16" w="224">
+      {["en-US", "en-GB", "de-DE", "ja-JP"].map((locale) => (
+        <AxiomProvider key={locale} locale={locale}>
+          <Field label={locale}>
+            <DateInput {...args} aria-label={undefined} />
+          </Field>
+        </AxiomProvider>
+      ))}
+    </Group>
+  ),
+};

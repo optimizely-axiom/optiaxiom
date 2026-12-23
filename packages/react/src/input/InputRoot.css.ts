@@ -31,20 +31,21 @@ export const root = recipe({
       },
 
       selectors: {
-        [`&:has(${marker}:focus)`]: {
+        [`&:has(${marker}:focus-within)`]: {
           zIndex: "1",
         },
-        [`&:has(${marker}:focus:is([data-invalid]))`]: {
+        [`&:has(${marker}:focus-within:is([data-invalid]))`]: {
           outline: `2px solid ${theme.colors["border.focus.error"]}`,
           outlineOffset: "2px",
         },
-        [`&:has(${marker}:focus:not([data-invalid]))`]: {
+        [`&:has(${marker}:focus-within:not([data-invalid]))`]: {
           outline: `2px solid ${theme.colors["border.focus"]}`,
           outlineOffset: "2px",
         },
-        [`&:has(${marker}:focus:not([data-invalid]):not([data-readonly]))`]: {
-          borderColor: theme.colors["border.control"],
-        },
+        [`&:has(${marker}:focus-within:not([data-invalid]):not([data-readonly]))`]:
+          {
+            borderColor: theme.colors["border.control"],
+          },
 
         [`&:has(${marker}:is([data-invalid]))`]: {
           borderColor: theme.colors["border.error"],
