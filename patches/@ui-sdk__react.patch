@@ -1,8 +1,43 @@
+diff --git a/dist/field-context.js b/dist/field-context.js
+index 003c8411378744b22637a1f740b29ff277c6a78b..4527ecc85a9f0fc4ac992bf5c582f469cceff40f 100644
+--- a/dist/field-context.js
++++ b/dist/field-context.js
+@@ -5,7 +5,8 @@ import * as React from "react";
+ import { resolveLazy } from "./render-element.js";
+ import {
+   renderElement,
+-  slotIn
++  slotIn,
++  useSyncExternalStore
+ } from "./use-primitive.js";
+ var FieldContext = React.createContext(null);
+ var noop = () => () => {
+@@ -16,7 +17,7 @@ function useFieldControl(own) {
+ }
+ function useJoinField(field, own) {
+   const version = field ? () => renderVersion(field.instance) : zero;
+-  React.useSyncExternalStore(
++  useSyncExternalStore(
+     field ? field.instance.subscribe : noop,
+     version,
+     version
 diff --git a/dist/render-element.js b/dist/render-element.js
-index 92e69a5..9ff035e 100644
+index 92e69a50534170e4c2ea880f8137055c19253045..5e519acefa487655c2e0edefb14da52e2d54817f 100644
 --- a/dist/render-element.js
 +++ b/dist/render-element.js
-@@ -113,7 +113,14 @@ function renderElement(tag, props, render, state = {}) {
+@@ -76,6 +76,11 @@ function mergeRefs(a, b) {
+   if (!merged) {
+     merged = (el) => {
+       const cleanups = [setRef(a, el), setRef(b, el)];
++      // React 18 and earlier warn on a returned cleanup and call the ref with
++      // null instead, which setRef passes on to both refs.
++      if (parseInt(React.version) < 19) {
++        return;
++      }
+       return () => cleanups.forEach(
+         (cleanup, index) => typeof cleanup === "function" ? cleanup() : setRef(index ? b : a, null)
+       );
+@@ -113,7 +118,14 @@ function renderElement(tag, props, render, state = {}) {
      }
      return React.cloneElement(
        element,
@@ -19,10 +54,10 @@ index 92e69a5..9ff035e 100644
    }
    return React.createElement(tag, props);
 diff --git a/dist/use-primitive.js b/dist/use-primitive.js
-index 7918676..c59a66c 100644
+index 7918676d000dba20d83cacb5e68120be65e66630..4d24b2de2b9b984b5ca5c9965b097a0e595d5cd9 100644
 --- a/dist/use-primitive.js
 +++ b/dist/use-primitive.js
-@@ -22,6 +22,21 @@ import {
+@@ -22,6 +22,54 @@ import {
    yieldToAuthor
  } from "@ui-sdk/core/renderer";
  import * as React from "react";
@@ -38,13 +73,46 @@ index 7918676..c59a66c 100644
 +  return ref.current;
 +}
 +var useId = React["useId".toString()] || useFallbackId;
++var legacyRefs = parseInt(React.version) < 19;
++// React 16/17 lack useSyncExternalStore. The fallback reads the snapshot each
++// render and re-renders when a subscription or layout effect finds it changed.
++function snapshotChanged(inst) {
++  try {
++    return !Object.is(inst.value, inst.getSnapshot());
++  } catch {
++    return true;
++  }
++}
++function useFallbackSyncExternalStore(subscribe, getSnapshot) {
++  const value = getSnapshot();
++  const [{ inst }, forceUpdate] = React.useState({ inst: { value, getSnapshot } });
++  React.useLayoutEffect(() => {
++    inst.value = value;
++    inst.getSnapshot = getSnapshot;
++    if (snapshotChanged(inst)) {
++      forceUpdate({ inst });
++    }
++  }, [subscribe, value, getSnapshot]);
++  React.useEffect(() => {
++    if (snapshotChanged(inst)) {
++      forceUpdate({ inst });
++    }
++    return subscribe(() => {
++      if (snapshotChanged(inst)) {
++        forceUpdate({ inst });
++      }
++    });
++  }, [subscribe]);
++  return value;
++}
++var useSyncExternalStore = React["useSyncExternalStore".toString()] || useFallbackSyncExternalStore;
 +// React 16/17 lack useInsertionEffect. A layout effect in its place still
 +// runs before the layout effects declared after it.
 +var useInsertionEffect = React["useInsertionEffect".toString()] || React.useLayoutEffect;
  import {
    mergeClassNames,
    mergeProps,
-@@ -92,7 +107,7 @@ var host = {
+@@ -92,7 +140,7 @@ var host = {
  };
  var initialOptions = /* @__PURE__ */ new WeakMap();
  function usePrimitive(primitive, options) {
@@ -53,7 +121,19 @@ index 7918676..c59a66c 100644
    const create = (from = {}) => unwatched(
      () => primitive({
        ...options,
-@@ -784,7 +799,7 @@ function usePart(handle, slot, slotProps, props = {}, tag = "div") {
+@@ -364,7 +412,10 @@ function heldRef(part) {
+         }
+         commit(part, props);
+       }
+-      return bindTo(el);
++      const cleanup = bindTo(el);
++      // React 18 and earlier warn on a returned cleanup and call the ref with
++      // null instead, which the branch below handles.
++      return legacyRefs ? void 0 : cleanup;
+     }
+     queueMicrotask(() => {
+       if (releasing) {
+@@ -784,7 +835,7 @@ function usePart(handle, slot, slotProps, props = {}, tag = "div") {
      },
      [part]
    );
@@ -62,7 +142,7 @@ index 7918676..c59a66c 100644
      if (part.props !== slotProps) {
        renderedProps.set(part, slotProps);
      }
-@@ -899,7 +914,7 @@ function createParts(primitive, tags) {
+@@ -899,7 +950,7 @@ function createParts(primitive, tags) {
          rest.id = props.id;
        }
        for (const idKey of ids) {
@@ -71,3 +151,11 @@ index 7918676..c59a66c 100644
          slotProps[idKey] ??= id;
        }
        if (needsScope) {
+@@ -958,5 +1009,6 @@ export {
+   useHandle,
+   useNearest,
+   usePart,
+-  usePrimitive
++  usePrimitive,
++  useSyncExternalStore
+ };
