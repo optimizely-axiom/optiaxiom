@@ -85,7 +85,11 @@ export function MenuTabs({
           minW="0"
           value={String(tabs.indexOf(tab ?? "") + 1)}
         >
-          <TabsList aria-label={messages["Filters"]} overflowX="auto">
+          <TabsList
+            aria-label={messages["Filters"]}
+            overflowX="auto"
+            overflowY="hidden"
+          >
             {[null, ...tabs].map((item, index) => (
               <TabsTrigger
                 /**
