@@ -190,4 +190,86 @@ describe("Spotlight component", () => {
       screen.getByRole("option", { name: "Switch instance" }),
     ).toBeVisible();
   });
+
+  it("should report and follow a controlled path", async () => {
+    const onPathChange = vi.fn();
+    const options = [
+      {
+        key: "instances",
+        label: "Switch instance",
+        subOptions: [{ execute: vi.fn(), label: "Production" }],
+      },
+    ];
+    const { rerender, user } = setup({ onPathChange, options, path: [] });
+
+    await screen.findByRole("combobox");
+    await user.keyboard("{Enter}");
+    expect(onPathChange).toHaveBeenLastCalledWith(["instances"]);
+
+    rerender(
+      <Spotlight defaultOpen options={options} path={["instances"]}>
+        <SpotlightContent />
+      </Spotlight>,
+    );
+    expect(
+      await screen.findByRole("option", { name: "Production" }),
+    ).toBeVisible();
+  });
+
+  it("should open a level with a controlled path", async () => {
+    function App() {
+      const [path, setPath] = useState<string[]>([]);
+
+      return (
+        <Spotlight
+          defaultOpen
+          onPathChange={setPath}
+          options={[
+            {
+              key: "instances",
+              label: "Switch instance",
+              subOptions: [{ execute: vi.fn(), label: "Production" }],
+            },
+          ]}
+          path={path}
+        >
+          <SpotlightContent />
+        </Spotlight>
+      );
+    }
+    const { user } = render(<App />);
+
+    await screen.findByRole("combobox");
+    await user.keyboard("{Enter}");
+    expect(
+      await screen.findByRole("option", { name: "Production" }),
+    ).toBeVisible();
+  });
+
+  it("should keep a parent row in the results when it does not flatten", async () => {
+    const { user } = setup({
+      defaultInputValue: "inst",
+      options: [
+        {
+          flattenInSearch: false,
+          label: "Switch instance",
+          subOptions: [{ execute: vi.fn(), label: "Production" }],
+        },
+      ],
+    });
+
+    expect(await screen.findByRole("combobox")).toHaveValue("inst");
+    expect(
+      screen.getByRole("option", { name: "Switch instance" }),
+    ).toBeVisible();
+    expect(
+      screen.queryByRole("option", { name: "Production" }),
+    ).not.toBeInTheDocument();
+
+    await user.keyboard("{Enter}");
+    expect(
+      await screen.findByRole("option", { name: "Production" }),
+    ).toBeVisible();
+    expect(screen.getByRole("combobox")).toHaveValue("");
+  });
 });

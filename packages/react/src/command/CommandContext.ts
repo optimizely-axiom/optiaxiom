@@ -47,6 +47,12 @@ export type CommandOption = {
    */
   external?: boolean;
   /**
+   * Set to `false` to keep the sub-options of this option out of the
+   * results while the user types. The option itself still matches by its
+   * label, and opening it clears the search text.
+   */
+  flattenInSearch?: boolean;
+  /**
    * Group item belongs to.
    */
   group?: CommandOptionGroup;

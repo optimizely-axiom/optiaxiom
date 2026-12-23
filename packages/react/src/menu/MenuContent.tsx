@@ -76,7 +76,7 @@ export const MenuContent = forwardRef<HTMLDivElement, MenuContentProps>(
           duration: 150,
         },
       );
-    }, [activeItemStack]);
+    }, [activeItemStack.length]);
 
     return (
       <Comp

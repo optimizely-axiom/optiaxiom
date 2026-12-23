@@ -16,6 +16,7 @@ import type { MenuChip } from "./Menu";
 export const [MenuProvider, useMenuContext] = createContext<{
   activeItemStack: CommandOption[];
   chips: MenuChip[] | undefined;
+  defaultInputValue: string | undefined;
   focusVisible: boolean;
   inputRef: RefObject<HTMLInputElement>;
   inputVisible: boolean;

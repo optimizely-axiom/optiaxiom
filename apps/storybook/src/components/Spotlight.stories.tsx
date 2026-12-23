@@ -178,6 +178,72 @@ export const Breadcrumb: Story = {
   },
 };
 
+const filters = { label: "Filters" } satisfies MenuOption["group"];
+
+const FilterStory: Story["render"] = function FilterStory(args) {
+  const [selected, setSelected] = useState(["Open", "In progress"]);
+
+  return (
+    <Spotlight
+      {...args}
+      options={[
+        ...pages.map((page) => ({
+          label: page.title,
+          tab: page.category.label,
+        })),
+        ...[
+          {
+            label: "Status",
+            values: ["Open", "In progress", "Done", "Archived"],
+          },
+          { label: "Tag", values: ["Colors", "Names", "Numbers"] },
+        ].map<MenuOption>((filter) => ({
+          description: `Filter by ${filter.label.toLowerCase()}`,
+          flattenInSearch: false,
+          group: filters,
+          label: `/${filter.label.toLowerCase()}`,
+          subOptions: filter.values.map((value) => ({
+            execute: () =>
+              setSelected((selected) =>
+                selected.includes(value)
+                  ? selected.filter((v) => v !== value)
+                  : [...selected, value],
+              ),
+            label: value,
+            multi: true,
+            selected: selected.includes(value),
+          })),
+          visible: ({ inputValue }) => !!inputValue?.startsWith("/"),
+        })),
+      ]}
+      tabs={Object.keys(categories)}
+    />
+  );
+};
+
+export const FilterFields: Story = {
+  args: {
+    children: <SpotlightContent />,
+    defaultInputValue: "/",
+  },
+  render: FilterStory,
+};
+
+export const FilterLevel: Story = {
+  args: {
+    children: <SpotlightContent />,
+    defaultInputValue: "/status",
+  },
+  play: async () => {
+    await waitFor(() => expect(screen.getByRole("combobox")).toHaveFocus());
+    await userEvent.keyboard("{Enter}");
+    await expect(
+      await screen.findByRole("option", { name: "Archived" }),
+    ).toBeInTheDocument();
+  },
+  render: FilterStory,
+};
+
 export const Chips: Story = {
   args: {
     children: <SpotlightContent />,

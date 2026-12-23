@@ -25,6 +25,7 @@ export const MenuInput = forwardRef<HTMLInputElement, MenuInputProps>(
     const {
       activeItemStack,
       chips,
+      defaultInputValue,
       inputRef,
       open,
       palette,
@@ -69,6 +70,7 @@ export const MenuInput = forwardRef<HTMLInputElement, MenuInputProps>(
                 )
               : props.placeholder
           }
+          initialValue={defaultInputValue}
           onKeyDown={(event) => {
             onKeyDown?.(event);
             if (event.defaultPrevented) {

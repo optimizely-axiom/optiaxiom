@@ -55,6 +55,14 @@ When `tabs` or `chips` are set, an open level shows as a breadcrumb in the input
 
 <Demo component="spotlight/chips-usage" />
 
+### Levels
+
+An option with `subOptions` opens a level. Use `path` and `onPathChange` to control the open levels: `path` holds the keys of the open options, from the root down. Spotlight resets the path each time it opens.
+
+While the user types, sub-options show in the results. Set `flattenInSearch: false` on an option to keep only the option itself in the results. Opening it clears the search text.
+
+Use `defaultInputValue` to start the search input with text each time Spotlight opens.
+
 ### Responsive trigger
 
 A `Spotlight` can have more than one `SpotlightTrigger`. Leave out `children` (and give it an `aria-label`) for an icon-only trigger, then use responsive `display` to show the icon on small screens and the full search button on larger ones. Resize the window to see the triggers swap.
