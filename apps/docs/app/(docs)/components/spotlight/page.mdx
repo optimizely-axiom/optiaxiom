@@ -47,6 +47,14 @@ Use the `visible` callback on options to show recent items while the search inpu
 
 <Demo component="spotlight/recent-usage" />
 
+### Chips
+
+Use `chips` to show applied filters before the search text. A chip with `onRemove` shows a remove button, and Backspace in an empty input removes the last chip.
+
+When `tabs` or `chips` are set, an open level shows as a breadcrumb in the input. Click a breadcrumb or press Backspace to go back.
+
+<Demo component="spotlight/chips-usage" />
+
 ### Responsive trigger
 
 A `Spotlight` can have more than one `SpotlightTrigger`. Leave out `children` (and give it an `aria-label`) for an icon-only trigger, then use responsive `display` to show the icon on small screens and the full search button on larger ones. Resize the window to see the triggers swap.

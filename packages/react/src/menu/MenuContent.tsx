@@ -70,9 +70,12 @@ export const MenuContent = forwardRef<HTMLDivElement, MenuContentProps>(
         : null;
 
     useEffect(() => {
-      innerRef.current?.animate([{ scale: 1 }, { scale: 0.97 }, { scale: 1 }], {
-        duration: 150,
-      });
+      innerRef.current?.animate?.(
+        [{ scale: 1 }, { scale: 0.97 }, { scale: 1 }],
+        {
+          duration: 150,
+        },
+      );
     }, [activeItemStack]);
 
     return (

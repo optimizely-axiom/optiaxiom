@@ -78,6 +78,7 @@ const messages = {
   "Previous page": "Previous page",
   "Quick search": "Quick search",
   "Remove file": "Remove file",
+  "Remove {label}": (label: string) => `Remove ${label}`,
   Required: "Required",
   "Rich text editor": "Rich text editor",
   "Search all": "Search all",

@@ -73,6 +73,7 @@ const messages: Messages = {
   "Previous page": "前のページ",
   "Quick search": "クイック検索",
   "Remove file": "ファイルを削除",
+  "Remove {label}": (label) => `${label}を削除`,
   Required: "必須",
   "Rich text editor": "リッチテキストエディター",
   "Search all": "すべてを検索",

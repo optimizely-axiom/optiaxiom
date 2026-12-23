@@ -69741,6 +69741,31 @@
       "name": "Menu",
       "props": {
         "children": { "tsType": "ReactNode" },
+        "chips": {
+          "description": "Chips shown before the search text, such as applied filters.\nBackspace in an empty input removes the last chip.",
+          "items": {
+            "properties": {
+              "addon": {
+                "description": "Images or icons to show before the chip label.",
+                "tsType": "ReactNode"
+              },
+              "key": { "type": "string" },
+              "label": { "type": "string" },
+              "onClick": {
+                "description": "Handler that is called when the chip is clicked.",
+                "tsType": "(() => void)"
+              },
+              "onRemove": {
+                "description": "Handler that is called when the chip is removed by a click or Backspace.",
+                "tsType": "(() => void)"
+              }
+            },
+            "required": ["key", "label"],
+            "title": "MenuChip",
+            "type": "object"
+          },
+          "type": "array"
+        },
         "defaultOpen": {
           "description": "The initial open state in uncontrolled mode.",
           "default": "false",
@@ -104544,6 +104569,31 @@
       "name": "Spotlight",
       "props": {
         "children": { "tsType": "ReactNode" },
+        "chips": {
+          "description": "Chips shown before the search text, such as applied filters.\nBackspace in an empty input removes the last chip.",
+          "items": {
+            "properties": {
+              "addon": {
+                "description": "Images or icons to show before the chip label.",
+                "tsType": "ReactNode"
+              },
+              "key": { "type": "string" },
+              "label": { "type": "string" },
+              "onClick": {
+                "description": "Handler that is called when the chip is clicked.",
+                "tsType": "(() => void)"
+              },
+              "onRemove": {
+                "description": "Handler that is called when the chip is removed by a click or Backspace.",
+                "tsType": "(() => void)"
+              }
+            },
+            "required": ["key", "label"],
+            "title": "MenuChip",
+            "type": "object"
+          },
+          "type": "array"
+        },
         "defaultOpen": {
           "description": "The initial open state in uncontrolled mode.",
           "type": "boolean"
@@ -104715,6 +104765,24 @@
       "category": ["navigation"],
       "docsUrl": "https://optimizely-axiom.github.io/optiaxiom/components/spotlight",
       "examples": [
+        {
+          "code": [
+            {
+              "content": "\"use client\";\n\nimport { type MenuOption, toaster } from \"@optiaxiom/react\";\nimport {\n  Spotlight,\n  SpotlightContent,\n  SpotlightTrigger,\n} from \"@optiaxiom/react/unstable\";\nimport { useMemo, useState } from \"react\";\n\nconst campaigns = [\n  { label: \"Spring launch\", status: \"Open\" },\n  { label: \"Summer sale\", status: \"Closed\" },\n  { label: \"Winter promo\", status: \"Open\" },\n];\n\nexport function App() {\n  const [openOnly, setOpenOnly] = useState(true);\n\n  return (\n    <Spotlight\n      chips={\n        openOnly\n          ? [\n              {\n                key: \"status\",\n                label: \"Status: Open\",\n                onRemove: () => setOpenOnly(false),\n              },\n            ]\n          : []\n      }\n      options={useMemo<MenuOption[]>(\n        () =>\n          campaigns\n            .filter((campaign) => !openOnly || campaign.status === \"Open\")\n            .map((campaign) => ({\n              execute: () => toaster.create(`Opened ${campaign.label}`),\n              label: campaign.label,\n            })),\n        [openOnly],\n      )}\n    >\n      <SpotlightTrigger onClick={() => setOpenOnly(true)}>\n        Search\n      </SpotlightTrigger>\n      <SpotlightContent />\n    </Spotlight>\n  );\n}\n",
+              "filename": "App.tsx"
+            }
+          ],
+          "components": [
+            "Spotlight",
+            "SpotlightContent",
+            "SpotlightTrigger",
+            "toaster",
+            "type MenuOption"
+          ],
+          "title": "chips-usage",
+          "description": "Use `chips` to show applied filters before the search text. A chip with `onRemove` shows a remove button, and Backspace in an empty input removes the last chip.\n\nWhen `tabs` or `chips` are set, an open level shows as a breadcrumb in the input. Click a breadcrumb or press Backspace to go back.",
+          "heading": "Chips"
+        },
         {
           "code": [
             {
@@ -132662,7 +132730,7 @@
     "Spotlight": {
       "components": ["Spotlight"],
       "name": "Spotlight",
-      "source": "import { type ComponentPropsWithoutRef, useState } from \"react\";\nimport { describe, expect, it, vi } from \"vitest\";\n\nimport { render, screen } from \"../../vitest.rtl\";\nimport { Spotlight } from \"./Spotlight\";\nimport { SpotlightContent } from \"./SpotlightContent\";\n\ndescribe(\"Spotlight component\", () => {\n  function setup(\n    overrides: Partial<ComponentPropsWithoutRef<typeof Spotlight>> = {},\n  ) {\n    return render(\n      <Spotlight\n        defaultOpen\n        options={[\n          { label: \"Home\", tab: \"Pages\" },\n          { label: \"Settings\", tab: \"Pages\" },\n          { label: \"Ada Lovelace\", tab: \"People\" },\n        ]}\n        tabs={[\"Pages\", \"People\"]}\n        {...overrides}\n      >\n        <SpotlightContent />\n      </Spotlight>,\n    );\n  }\n\n  it(\"should show only the options of the picked tab\", async () => {\n    const { user } = setup();\n\n    await user.click(await screen.findByRole(\"tab\", { name: \"People\" }));\n\n    expect(screen.getByRole(\"tab\", { name: \"People\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n    expect(\n      screen.getAllByRole(\"option\").map((option) => option.textContent),\n    ).toEqual([\"Ada Lovelace\"]);\n    expect(screen.getByRole(\"combobox\")).toHaveFocus();\n  });\n\n  it(\"should switch tabs with the arrow keys from the edge of the text\", async () => {\n    const { user } = setup();\n\n    await user.click(await screen.findByRole(\"combobox\"));\n    await user.keyboard(\"{ArrowRight}\");\n    expect(screen.getByRole(\"tab\", { name: \"Pages\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n\n    await user.keyboard(\"se{ArrowLeft}{ArrowLeft}\");\n    expect(screen.getByRole(\"tab\", { name: \"Pages\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n\n    await user.keyboard(\"{ArrowLeft}\");\n    expect(screen.getByRole(\"tab\", { name: \"All\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n  });\n\n  it(\"should run the first option of the new tab on Enter\", async () => {\n    const execute = vi.fn();\n    const { user } = setup({\n      options: [\n        { execute, label: \"Home\", tab: \"Pages\" },\n        { label: \"Settings\", tab: \"Pages\" },\n        { label: \"Ada Lovelace\", tab: \"People\" },\n      ],\n    });\n\n    await user.click(await screen.findByRole(\"combobox\"));\n    await user.keyboard(\"{ArrowDown}{ArrowDown}{ArrowRight}{Enter}\");\n\n    expect(execute).toHaveBeenCalledTimes(1);\n  });\n\n  it(\"should keep a picked tab that has no options and offer to search all\", async () => {\n    const { user } = setup({\n      options: [{ label: \"Home\", tab: \"Pages\" }],\n    });\n\n    await user.click(await screen.findByRole(\"tab\", { name: \"People\" }));\n\n    expect(screen.getByRole(\"tab\", { name: \"People\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n    expect(screen.getByText(\"No results in People.\")).toBeInTheDocument();\n\n    await user.click(\n      screen.getByRole(\"button\", { hidden: true, name: \"Search all\" }),\n    );\n\n    expect(screen.getByRole(\"tab\", { name: \"All\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n    expect(\n      screen.getAllByRole(\"option\").map((option) => option.textContent),\n    ).toEqual([\"Home\"]);\n  });\n\n  it(\"should load the options of the picked tab when controlled\", async () => {\n    function App() {\n      const [tab, setTab] = useState<null | string>(null);\n      return (\n        <Spotlight\n          defaultOpen\n          onTabChange={setTab}\n          options={\n            tab === \"People\"\n              ? [{ label: \"Ada Lovelace\", tab: \"People\" }]\n              : [{ label: \"Home\", tab: \"Pages\" }]\n          }\n          tab={tab}\n          tabs={[\"Pages\", \"People\"]}\n        >\n          <SpotlightContent />\n        </Spotlight>\n      );\n    }\n    const { user } = render(<App />);\n\n    await user.click(await screen.findByRole(\"tab\", { name: \"People\" }));\n\n    expect(\n      screen.getAllByRole(\"option\").map((option) => option.textContent),\n    ).toEqual([\"Ada Lovelace\"]);\n  });\n\n  it(\"should describe the arrow keys on the search input\", async () => {\n    setup();\n\n    expect(await screen.findByRole(\"combobox\")).toHaveAccessibleDescription(\n      \"Left and Right arrows switch tabs.\",\n    );\n  });\n});\n"
+      "source": "import { type ComponentPropsWithoutRef, useState } from \"react\";\nimport { describe, expect, it, vi } from \"vitest\";\n\nimport { render, screen, waitFor } from \"../../vitest.rtl\";\nimport { Spotlight } from \"./Spotlight\";\nimport { SpotlightContent } from \"./SpotlightContent\";\n\ndescribe(\"Spotlight component\", () => {\n  function setup(\n    overrides: Partial<ComponentPropsWithoutRef<typeof Spotlight>> = {},\n  ) {\n    return render(\n      <Spotlight\n        defaultOpen\n        options={[\n          { label: \"Home\", tab: \"Pages\" },\n          { label: \"Settings\", tab: \"Pages\" },\n          { label: \"Ada Lovelace\", tab: \"People\" },\n        ]}\n        tabs={[\"Pages\", \"People\"]}\n        {...overrides}\n      >\n        <SpotlightContent />\n      </Spotlight>,\n    );\n  }\n\n  it(\"should show only the options of the picked tab\", async () => {\n    const { user } = setup();\n\n    await user.click(await screen.findByRole(\"tab\", { name: \"People\" }));\n\n    expect(screen.getByRole(\"tab\", { name: \"People\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n    expect(\n      screen.getAllByRole(\"option\").map((option) => option.textContent),\n    ).toEqual([\"Ada Lovelace\"]);\n    expect(screen.getByRole(\"combobox\")).toHaveFocus();\n  });\n\n  it(\"should switch tabs with the arrow keys from the edge of the text\", async () => {\n    const { user } = setup();\n\n    await user.click(await screen.findByRole(\"combobox\"));\n    await user.keyboard(\"{ArrowRight}\");\n    expect(screen.getByRole(\"tab\", { name: \"Pages\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n\n    await user.keyboard(\"se{ArrowLeft}{ArrowLeft}\");\n    expect(screen.getByRole(\"tab\", { name: \"Pages\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n\n    await user.keyboard(\"{ArrowLeft}\");\n    expect(screen.getByRole(\"tab\", { name: \"All\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n  });\n\n  it(\"should run the first option of the new tab on Enter\", async () => {\n    const execute = vi.fn();\n    const { user } = setup({\n      options: [\n        { execute, label: \"Home\", tab: \"Pages\" },\n        { label: \"Settings\", tab: \"Pages\" },\n        { label: \"Ada Lovelace\", tab: \"People\" },\n      ],\n    });\n\n    await user.click(await screen.findByRole(\"combobox\"));\n    await user.keyboard(\"{ArrowDown}{ArrowDown}{ArrowRight}{Enter}\");\n\n    expect(execute).toHaveBeenCalledTimes(1);\n  });\n\n  it(\"should keep a picked tab that has no options and offer to search all\", async () => {\n    const { user } = setup({\n      options: [{ label: \"Home\", tab: \"Pages\" }],\n    });\n\n    await user.click(await screen.findByRole(\"tab\", { name: \"People\" }));\n\n    expect(screen.getByRole(\"tab\", { name: \"People\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n    expect(screen.getByText(\"No results in People.\")).toBeInTheDocument();\n\n    await user.click(\n      screen.getByRole(\"button\", { hidden: true, name: \"Search all\" }),\n    );\n\n    expect(screen.getByRole(\"tab\", { name: \"All\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n    expect(\n      screen.getAllByRole(\"option\").map((option) => option.textContent),\n    ).toEqual([\"Home\"]);\n  });\n\n  it(\"should load the options of the picked tab when controlled\", async () => {\n    function App() {\n      const [tab, setTab] = useState<null | string>(null);\n      return (\n        <Spotlight\n          defaultOpen\n          onTabChange={setTab}\n          options={\n            tab === \"People\"\n              ? [{ label: \"Ada Lovelace\", tab: \"People\" }]\n              : [{ label: \"Home\", tab: \"Pages\" }]\n          }\n          tab={tab}\n          tabs={[\"Pages\", \"People\"]}\n        >\n          <SpotlightContent />\n        </Spotlight>\n      );\n    }\n    const { user } = render(<App />);\n\n    await user.click(await screen.findByRole(\"tab\", { name: \"People\" }));\n\n    expect(\n      screen.getAllByRole(\"option\").map((option) => option.textContent),\n    ).toEqual([\"Ada Lovelace\"]);\n  });\n\n  it(\"should describe the arrow keys on the search input\", async () => {\n    setup();\n\n    expect(await screen.findByRole(\"combobox\")).toHaveAccessibleDescription(\n      \"Left and Right arrows switch tabs.\",\n    );\n  });\n\n  it(\"should remove the last chip with Backspace\", async () => {\n    const onRemove = vi.fn();\n    const { user } = setup({\n      chips: [\n        { key: \"owner\", label: \"Owner: Me\" },\n        { key: \"status\", label: \"Status: Open\", onRemove },\n      ],\n    });\n\n    await screen.findByRole(\"combobox\");\n    await user.keyboard(\"{Backspace}\");\n    expect(onRemove).toHaveBeenCalledTimes(1);\n\n    await user.click(\n      screen.getByRole(\"button\", { name: \"Remove Status: Open\" }),\n    );\n    expect(onRemove).toHaveBeenCalledTimes(2);\n  });\n\n  it(\"should show the open level as a breadcrumb\", async () => {\n    const { user } = setup({\n      options: [\n        {\n          label: \"Switch instance\",\n          subOptions: [{ execute: vi.fn(), label: \"Production\" }],\n          tab: \"Pages\",\n        },\n      ],\n    });\n\n    await screen.findByRole(\"combobox\");\n    await user.keyboard(\"{Enter}\");\n    expect(\n      await screen.findByRole(\"button\", { name: \"Switch instance\" }),\n    ).toBeVisible();\n    expect(\n      screen.getByRole(\"combobox\", { name: \"Switch instance\" }),\n    ).toHaveFocus();\n\n    await user.keyboard(\"{Backspace}\");\n    await waitFor(() =>\n      expect(\n        screen.queryByRole(\"button\", { name: \"Switch instance\" }),\n      ).not.toBeInTheDocument(),\n    );\n    expect(\n      screen.getByRole(\"option\", { name: \"Switch instance\" }),\n    ).toBeVisible();\n  });\n});\n"
     },
     "Tabs": {
       "components": ["Tabs"],

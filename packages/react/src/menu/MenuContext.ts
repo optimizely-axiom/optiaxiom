@@ -11,14 +11,21 @@ import { createContext } from "@radix-ui/react-context";
 
 import type { Command } from "../command";
 import type { CommandOption } from "../command/internals";
+import type { MenuChip } from "./Menu";
 
 export const [MenuProvider, useMenuContext] = createContext<{
   activeItemStack: CommandOption[];
+  chips: MenuChip[] | undefined;
   focusVisible: boolean;
   inputRef: RefObject<HTMLInputElement>;
   inputVisible: boolean;
   onSelect: NonNullable<ComponentPropsWithoutRef<typeof Command>["onSelect"]>;
   open?: boolean | undefined;
+  /**
+   * Whether the input shows chips and the open level as breadcrumbs: on the
+   * dialog, when tabs are declared or chips are set.
+   */
+  palette: boolean;
   placeholder: string | undefined;
   setActiveItemStack: Dispatch<SetStateAction<CommandOption[]>>;
   setFocusVisible: Dispatch<SetStateAction<boolean>>;

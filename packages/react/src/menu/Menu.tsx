@@ -20,6 +20,23 @@ import { MenuPopover } from "./MenuPopover";
 import { MenuSubProvider } from "./MenuSubContext";
 import { useMenuSurface } from "./useMenuSurface";
 
+export type MenuChip = {
+  /**
+   * Images or icons to show before the chip label.
+   */
+  addon?: ReactNode;
+  key: string;
+  label: string;
+  /**
+   * Handler that is called when the chip is clicked.
+   */
+  onClick?: () => void;
+  /**
+   * Handler that is called when the chip is removed by a click or Backspace.
+   */
+  onRemove?: () => void;
+};
+
 export type MenuOption = CommandOption;
 
 export type MenuProps = ExcludeProps<
@@ -27,6 +44,11 @@ export type MenuProps = ExcludeProps<
     ComponentPropsWithoutRef<typeof Command>,
     {
       children: ReactNode;
+      /**
+       * Chips shown before the search text, such as applied filters.
+       * Backspace in an empty input removes the last chip.
+       */
+      chips?: MenuChip[];
       /**
        * The initial open state in uncontrolled mode.
        */
@@ -113,6 +135,7 @@ export type MenuProps = ExcludeProps<
  */
 export function Menu({
   children,
+  chips,
   defaultOpen = false,
   defaultTab,
   inputValue: inputValueProp,
@@ -157,6 +180,8 @@ export function Menu({
     onChange: onTabChange,
     prop: tabProp,
   });
+  const palette = size === "lg" && (tabs.length > 0 || !!chips);
+
   const [subMenuOpen, setSubMenuOpen] = useState(false);
   useEffect(() => {
     if (inputValue && size === "sm") {
@@ -258,6 +283,7 @@ export function Menu({
     <Comp onOpenChange={setOpen} open={open}>
       <MenuProvider
         activeItemStack={activeItemStack}
+        chips={chips}
         focusVisible={focusVisible}
         inputRef={inputRef}
         inputVisible={inputVisible}
@@ -270,8 +296,9 @@ export function Menu({
           }
         }}
         open={open}
+        palette={palette}
         placeholder={
-          activeItemStack.length
+          activeItemStack.length && !palette
             ? resolveItemProperty(
                 activeItemStack[activeItemStack.length - 1].label,
                 { inputValue },

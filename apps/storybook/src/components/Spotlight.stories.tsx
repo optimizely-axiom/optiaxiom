@@ -7,6 +7,7 @@ import {
   SpotlightTrigger,
 } from "@optiaxiom/react/unstable";
 import { useState } from "react";
+import { expect, screen, userEvent, waitFor } from "storybook/test";
 
 export default {
   args: {
@@ -148,6 +149,42 @@ export const IconOnly: Story = {
       </>
     ),
     defaultOpen: false,
+    options: pages.map((page) => ({ group: page.category, label: page.title })),
+  },
+};
+
+export const Breadcrumb: Story = {
+  args: {
+    children: <SpotlightContent />,
+    options: [
+      {
+        label: "Switch instance",
+        subOptions: [
+          { description: "app.example.com", label: "Production" },
+          { description: "staging.example.com", label: "Staging" },
+        ],
+        tab: "Layout",
+      },
+      ...pages.map((page) => ({ label: page.title, tab: page.category.label })),
+    ],
+    tabs: Object.keys(categories),
+  },
+  play: async () => {
+    await waitFor(() => expect(screen.getByRole("combobox")).toHaveFocus());
+    await userEvent.keyboard("{Enter}");
+    await expect(
+      await screen.findByRole("button", { name: "Switch instance" }),
+    ).toBeInTheDocument();
+  },
+};
+
+export const Chips: Story = {
+  args: {
+    children: <SpotlightContent />,
+    chips: [
+      { key: "category", label: "Category: Layout" },
+      { key: "tag", label: "Tag: Numbers", onRemove: () => {} },
+    ],
     options: pages.map((page) => ({ group: page.category, label: page.title })),
   },
 };

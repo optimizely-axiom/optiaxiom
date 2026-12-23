@@ -1,7 +1,7 @@
 import { type ComponentPropsWithoutRef, useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 
-import { render, screen } from "../../vitest.rtl";
+import { render, screen, waitFor } from "../../vitest.rtl";
 import { Spotlight } from "./Spotlight";
 import { SpotlightContent } from "./SpotlightContent";
 
@@ -139,5 +139,55 @@ describe("Spotlight component", () => {
     expect(await screen.findByRole("combobox")).toHaveAccessibleDescription(
       "Left and Right arrows switch tabs.",
     );
+  });
+
+  it("should remove the last chip with Backspace", async () => {
+    const onRemove = vi.fn();
+    const { user } = setup({
+      chips: [
+        { key: "owner", label: "Owner: Me" },
+        { key: "status", label: "Status: Open", onRemove },
+      ],
+    });
+
+    await screen.findByRole("combobox");
+    await user.keyboard("{Backspace}");
+    expect(onRemove).toHaveBeenCalledTimes(1);
+
+    await user.click(
+      screen.getByRole("button", { name: "Remove Status: Open" }),
+    );
+    expect(onRemove).toHaveBeenCalledTimes(2);
+  });
+
+  it("should show the open level as a breadcrumb", async () => {
+    const { user } = setup({
+      options: [
+        {
+          label: "Switch instance",
+          subOptions: [{ execute: vi.fn(), label: "Production" }],
+          tab: "Pages",
+        },
+      ],
+    });
+
+    await screen.findByRole("combobox");
+    await user.keyboard("{Enter}");
+    expect(
+      await screen.findByRole("button", { name: "Switch instance" }),
+    ).toBeVisible();
+    expect(
+      screen.getByRole("combobox", { name: "Switch instance" }),
+    ).toHaveFocus();
+
+    await user.keyboard("{Backspace}");
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("button", { name: "Switch instance" }),
+      ).not.toBeInTheDocument(),
+    );
+    expect(
+      screen.getByRole("option", { name: "Switch instance" }),
+    ).toBeVisible();
   });
 });
