@@ -30,6 +30,7 @@ export const [MenuProvider, useMenuContext] = createContext<{
    */
   palette: boolean;
   placeholder: string | undefined;
+  previewId: string;
   setActionKey: Dispatch<SetStateAction<null | string>>;
   setActiveItemStack: Dispatch<SetStateAction<CommandOption[]>>;
   setFocusVisible: Dispatch<SetStateAction<boolean>>;

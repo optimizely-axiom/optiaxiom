@@ -95,6 +95,13 @@ export type CommandOption = {
    */
   parentOption?: CommandOption;
   /**
+   * Content shown in a panel next to the list while this item is
+   * highlighted. The panel never takes focus.
+   */
+  preview?:
+    | ((context: { inputValue: string | undefined }) => ReactNode)
+    | ReactNode;
+  /**
    * Return true if item needs to be marked as selected.
    */
   selected?: (() => boolean) | boolean;

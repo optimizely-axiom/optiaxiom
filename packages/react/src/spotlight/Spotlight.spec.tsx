@@ -1,7 +1,7 @@
 import { type ComponentPropsWithoutRef, useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 
-import { render, screen, waitFor } from "../../vitest.rtl";
+import { act, render, screen, waitFor } from "../../vitest.rtl";
 import { Spotlight } from "./Spotlight";
 import { SpotlightContent } from "./SpotlightContent";
 import { SpotlightFooter } from "./SpotlightFooter";
@@ -384,5 +384,77 @@ describe("Spotlight component", () => {
 
     expect(onClick).toHaveBeenCalledTimes(1);
     expect(input).toHaveFocus();
+  });
+
+  describe("preview", () => {
+    function setupPreview() {
+      return setup({
+        options: [
+          {
+            actions: [{ execute: vi.fn(), label: "Copy link" }],
+            execute: vi.fn(),
+            label: "Launch deck",
+            preview: <p>18 pages</p>,
+          },
+          { execute: vi.fn(), label: "Brand guide", preview: <p>Article</p> },
+          { execute: vi.fn(), label: "Settings" },
+        ],
+      });
+    }
+
+    it("should preview the highlighted option without taking focus", async () => {
+      const { user } = setupPreview();
+
+      expect(screen.queryByRole("region")).not.toBeInTheDocument();
+      const preview = await screen.findByRole("region", {
+        name: "Preview of Launch deck",
+      });
+      expect(preview).toHaveTextContent("18 pages");
+      expect(screen.getByRole("combobox")).toHaveFocus();
+      expect(
+        screen.getByRole("option", { name: /Launch deck/ }),
+      ).toHaveAttribute("aria-describedby", preview.id);
+
+      await user.keyboard("{ArrowDown}");
+      expect(
+        await screen.findByRole("region", { name: "Preview of Brand guide" }),
+      ).toHaveTextContent("Article");
+      expect(screen.getByRole("combobox")).toHaveFocus();
+    });
+
+    it("should hide the preview for options without one", async () => {
+      const { user } = setupPreview();
+
+      await screen.findByRole("region", { name: "Preview of Launch deck" });
+      await user.keyboard("{ArrowDown}{ArrowDown}");
+
+      await waitFor(() =>
+        expect(screen.queryByRole("region")).not.toBeInTheDocument(),
+      );
+    });
+
+    it("should hide the preview while the actions panel is open", async () => {
+      const { user } = setupPreview();
+
+      await screen.findByRole("region", { name: "Preview of Launch deck" });
+      await user.keyboard("{Alt>}{Enter}{/Alt}");
+
+      await waitFor(() =>
+        expect(screen.queryByRole("region")).not.toBeInTheDocument(),
+      );
+    });
+
+    it("should hide the preview when the window has no room for it", async () => {
+      const width = window.innerWidth;
+      window.innerWidth = 300;
+      try {
+        setupPreview();
+        await act(() => vi.advanceTimersByTimeAsync(700));
+        expect(screen.getAllByRole("option")).toHaveLength(3);
+        expect(screen.queryByRole("region")).not.toBeInTheDocument();
+      } finally {
+        window.innerWidth = width;
+      }
+    });
   });
 });

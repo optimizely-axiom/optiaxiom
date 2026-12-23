@@ -80,6 +80,12 @@ Pass `SpotlightFooter` to the `footer` prop of `SpotlightContent` to show key hi
 
 <Demo component="spotlight/footer-usage" />
 
+### Preview
+
+Use `preview` on an option to show content in a panel next to the highlighted option. The panel waits 500ms the first time, never takes focus, and hides when the window has no room for it. Screen readers read it as the description of the highlighted option.
+
+<Demo component="spotlight/preview-usage" />
+
 ### Responsive trigger
 
 A `Spotlight` can have more than one `SpotlightTrigger`. Leave out `children` (and give it an `aria-label`) for an icon-only trigger, then use responsive `display` to show the icon on small screens and the full search button on larger ones. Resize the window to see the triggers swap.

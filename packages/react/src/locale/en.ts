@@ -81,6 +81,7 @@ const messages = {
     count: number,
   ) => `Picked up ${label}, item ${position} of ${count}.`,
   Prev: "Prev",
+  "Preview of {label}": (label: string) => `Preview of ${label}`,
   "Previous page": "Previous page",
   "Quick search": "Quick search",
   "Remove file": "Remove file",

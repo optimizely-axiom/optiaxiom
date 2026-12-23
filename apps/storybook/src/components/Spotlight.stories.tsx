@@ -1,6 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Kbd, type MenuOption, toaster, ToggleButton } from "@optiaxiom/react";
+import {
+  Kbd,
+  type MenuOption,
+  Text,
+  toaster,
+  ToggleButton,
+} from "@optiaxiom/react";
 import {
   Spotlight,
   SpotlightContent,
@@ -289,5 +295,16 @@ export const TabsAddon: Story = {
     })),
     tabs: Object.keys(categories),
     tabsAddon: <ToggleButton appearance="subtle">Filter</ToggleButton>,
+  },
+};
+
+export const Preview: Story = {
+  args: {
+    children: <SpotlightContent />,
+    options: pages.map((page) => ({
+      group: page.category,
+      label: page.title,
+      preview: <Text p="16">{page.description}</Text>,
+    })),
   },
 };
