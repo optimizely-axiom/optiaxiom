@@ -1,5 +1,11 @@
 # @optiaxiom/mcp
 
+## 3.6.6
+
+### Patch Changes
+
+- e207c91: added `tabs` to `Menu` and `Spotlight` with option `tab`
+
 ## 3.6.5
 
 ### Patch Changes
