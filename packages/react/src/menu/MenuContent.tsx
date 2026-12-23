@@ -2,6 +2,7 @@ import { useComposedRefs } from "@radix-ui/react-compose-refs";
 import {
   type ComponentPropsWithoutRef,
   forwardRef,
+  type ReactNode,
   useEffect,
   useRef,
 } from "react";
@@ -28,7 +29,12 @@ export type MenuContentProps = ExcludeProps<
   ComponentPropsWithoutRef<typeof DialogContent> &
     ComponentPropsWithoutRef<typeof PopoverContent>,
   "size"
->;
+> & {
+  /**
+   * Content shown under the list, such as `SpotlightFooter`.
+   */
+  footer?: ReactNode;
+};
 
 /**
  * Menu content rendered in a portal with absolute positioning.
@@ -39,7 +45,7 @@ export type MenuContentProps = ExcludeProps<
  * @group Menu
  */
 export const MenuContent = forwardRef<HTMLDivElement, MenuContentProps>(
-  ({ children, onPointerDown, ...props }, outerRef) => {
+  ({ children, footer, onPointerDown, ...props }, outerRef) => {
     const innerRef = useRef<HTMLDivElement>(null);
     const ref = useComposedRefs(innerRef, outerRef);
 
@@ -142,6 +148,7 @@ export const MenuContent = forwardRef<HTMLDivElement, MenuContentProps>(
         >
           {children}
         </MenuListbox>
+        {footer}
         <MenuActionPanel />
       </Comp>
     );

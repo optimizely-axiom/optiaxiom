@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "../../vitest.rtl";
 import { Spotlight } from "./Spotlight";
 import { SpotlightContent } from "./SpotlightContent";
+import { SpotlightFooter } from "./SpotlightFooter";
 
 describe("Spotlight component", () => {
   function setup(
@@ -347,5 +348,28 @@ describe("Spotlight component", () => {
       );
       expect(screen.getByRole("combobox")).toHaveFocus();
     });
+  });
+
+  it("should show key hints for the highlighted option", async () => {
+    const { user } = render(
+      <Spotlight
+        defaultOpen
+        options={[
+          { actions: [{ label: "Copy link" }], label: "Home", tab: "Pages" },
+          { label: "Settings", tab: "Pages" },
+        ]}
+        tabs={["Pages"]}
+      >
+        <SpotlightContent footer={<SpotlightFooter>Hint</SpotlightFooter>} />
+      </Spotlight>,
+    );
+
+    await screen.findByRole("combobox");
+    expect(screen.getByText("Hint")).toBeVisible();
+    expect(screen.getByText("change tab")).toBeVisible();
+    expect(screen.getByText("actions")).toBeVisible();
+
+    await user.keyboard("{ArrowDown}");
+    expect(screen.queryByText("actions")).not.toBeInTheDocument();
   });
 });

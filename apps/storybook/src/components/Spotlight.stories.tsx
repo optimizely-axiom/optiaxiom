@@ -4,6 +4,7 @@ import { Kbd, type MenuOption, toaster } from "@optiaxiom/react";
 import {
   Spotlight,
   SpotlightContent,
+  SpotlightFooter,
   SpotlightTrigger,
 } from "@optiaxiom/react/unstable";
 import { useState } from "react";
@@ -231,7 +232,7 @@ export const FilterFields: Story = {
 
 export const FilterLevel: Story = {
   args: {
-    children: <SpotlightContent />,
+    children: <SpotlightContent footer={<SpotlightFooter />} />,
     defaultInputValue: "/status",
   },
   play: async () => {
@@ -264,5 +265,17 @@ export const Actions: Story = {
       group: page.category,
       label: page.title,
     })),
+  },
+};
+
+export const Footer: Story = {
+  args: {
+    children: <SpotlightContent footer={<SpotlightFooter />} />,
+    options: pages.map((page) => ({
+      actions: [{ label: "Copy link" }],
+      label: page.title,
+      tab: page.tag,
+    })),
+    tabs: ["Colors", "Names", "Numbers"],
   },
 };
