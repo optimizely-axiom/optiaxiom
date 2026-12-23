@@ -1,11 +1,15 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Avatar, AvatarGroup, Group, Text, Tooltip } from "@optiaxiom/react";
 import {
+  Avatar,
+  AvatarGroup,
+  Group,
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-} from "@optiaxiom/react/unstable";
+  Text,
+  Tooltip,
+} from "@optiaxiom/react";
 import { expect, screen, userEvent } from "storybook/test";
 
 const users = [

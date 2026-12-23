@@ -25206,7 +25206,7 @@
               "filename": "App.tsx"
             },
             {
-              "content": "import {\n  DataTableExpandableCell,\n  DataTableExpandableHeader,\n} from \"@optiaxiom/react/unstable\";\nimport { createColumnHelper } from \"@tanstack/react-table\";\n\ntype Data = {\n  amount: string;\n  id: string;\n  items: Array<Data>;\n  name: string;\n};\nconst columnHelper = createColumnHelper<Data>();\n\nexport const columns = [\n  columnHelper.accessor(\"id\", {\n    header: \"ID\",\n    size: 60,\n  }),\n  columnHelper.accessor(\"name\", {\n    cell: DataTableExpandableCell,\n    header: () => <DataTableExpandableHeader>Name</DataTableExpandableHeader>,\n    size: 200,\n  }),\n  columnHelper.accessor(\"amount\", {\n    cell: ({ getValue }) => `$${getValue()}`,\n    header: \"Amount\",\n  }),\n];\n",
+              "content": "import {\n  DataTableExpandableCell,\n  DataTableExpandableHeader,\n} from \"@optiaxiom/react\";\nimport { createColumnHelper } from \"@tanstack/react-table\";\n\ntype Data = {\n  amount: string;\n  id: string;\n  items: Array<Data>;\n  name: string;\n};\nconst columnHelper = createColumnHelper<Data>();\n\nexport const columns = [\n  columnHelper.accessor(\"id\", {\n    header: \"ID\",\n    size: 60,\n  }),\n  columnHelper.accessor(\"name\", {\n    cell: DataTableExpandableCell,\n    header: () => <DataTableExpandableHeader>Name</DataTableExpandableHeader>,\n    size: 200,\n  }),\n  columnHelper.accessor(\"amount\", {\n    cell: ({ getValue }) => `$${getValue()}`,\n    header: \"Amount\",\n  }),\n];\n",
               "filename": "columns.tsx"
             },
             {
@@ -25222,7 +25222,7 @@
           ],
           "title": "expanding-rows-usage",
           "description": "Follow the expanding guide to allow expanding and collapsing rows with `getExpandedRowModel` and `getSubRows`. On v9, register `rowExpandingFeature` with `expandedRowModel: createExpandedRowModel()`.\n\nUse the `DataTableExpandableHeader` and `DataTableExpandableCell` components to render columns with built-in buttons for toggling rows.\n\nFinally, combine it with the `loading` prop to show a loading state while expanded rows are being fetched. On v9, set `autoResetExpanded: false` when fetched rows go into `data`: v9 collapses every row whenever `data` changes.",
-          "heading": "Expanding rows ALPHA"
+          "heading": "Expanding rows"
         },
         {
           "code": [
@@ -25261,7 +25261,7 @@
               "filename": "App.tsx"
             },
             {
-              "content": "import {\n  DataTableAction,\n  DataTableLabel,\n  EllipsisMenuButton,\n  Menu,\n  MenuContent,\n  MenuTrigger,\n  toaster,\n} from \"@optiaxiom/react\";\nimport { VisuallyHidden } from \"@optiaxiom/react/unstable\";\nimport { createColumnHelper } from \"@tanstack/react-table\";\n\nimport type { Item } from \"./data\";\n\nconst columnHelper = createColumnHelper<Item>();\n\nexport const columns = [\n  columnHelper.accessor(\"name\", {\n    cell: ({ getValue }) => <DataTableLabel>{getValue()}</DataTableLabel>,\n    header: \"Name\",\n  }),\n  columnHelper.accessor(\"status\", {\n    enableGlobalFilter: false,\n    filterFn: \"equals\",\n    header: \"Status\",\n  }),\n  columnHelper.accessor(\"owner\", {\n    enableGlobalFilter: false,\n    filterFn: \"equals\",\n    header: \"Owner\",\n  }),\n  columnHelper.display({\n    cell: ({ row }) => (\n      <Menu\n        options={[\n          {\n            execute: () => toaster.create(`Edit ${row.original.name}`),\n            label: \"Edit\",\n          },\n          {\n            execute: () => toaster.create(`Delete ${row.original.name}`),\n            intent: \"danger\",\n            label: \"Delete\",\n          },\n        ]}\n      >\n        <DataTableAction>\n          <MenuTrigger asChild>\n            <EllipsisMenuButton\n              appearance=\"subtle\"\n              aria-label={`Actions for ${row.original.name}`}\n              size=\"sm\"\n            />\n          </MenuTrigger>\n        </DataTableAction>\n        <MenuContent />\n      </Menu>\n    ),\n    enableResizing: false,\n    header: () => <VisuallyHidden>Actions</VisuallyHidden>,\n    id: \"actions\",\n    size: 64,\n  }),\n];\n",
+              "content": "import {\n  DataTableAction,\n  DataTableLabel,\n  EllipsisMenuButton,\n  Menu,\n  MenuContent,\n  MenuTrigger,\n  toaster,\n  VisuallyHidden,\n} from \"@optiaxiom/react\";\nimport { createColumnHelper } from \"@tanstack/react-table\";\n\nimport type { Item } from \"./data\";\n\nconst columnHelper = createColumnHelper<Item>();\n\nexport const columns = [\n  columnHelper.accessor(\"name\", {\n    cell: ({ getValue }) => <DataTableLabel>{getValue()}</DataTableLabel>,\n    header: \"Name\",\n  }),\n  columnHelper.accessor(\"status\", {\n    enableGlobalFilter: false,\n    filterFn: \"equals\",\n    header: \"Status\",\n  }),\n  columnHelper.accessor(\"owner\", {\n    enableGlobalFilter: false,\n    filterFn: \"equals\",\n    header: \"Owner\",\n  }),\n  columnHelper.display({\n    cell: ({ row }) => (\n      <Menu\n        options={[\n          {\n            execute: () => toaster.create(`Edit ${row.original.name}`),\n            label: \"Edit\",\n          },\n          {\n            execute: () => toaster.create(`Delete ${row.original.name}`),\n            intent: \"danger\",\n            label: \"Delete\",\n          },\n        ]}\n      >\n        <DataTableAction>\n          <MenuTrigger asChild>\n            <EllipsisMenuButton\n              appearance=\"subtle\"\n              aria-label={`Actions for ${row.original.name}`}\n              size=\"sm\"\n            />\n          </MenuTrigger>\n        </DataTableAction>\n        <MenuContent />\n      </Menu>\n    ),\n    enableResizing: false,\n    header: () => <VisuallyHidden>Actions</VisuallyHidden>,\n    id: \"actions\",\n    size: 64,\n  }),\n];\n",
               "filename": "columns.tsx"
             },
             {
@@ -27943,7 +27943,8 @@
     },
     "DataTableExpandableCell": {
       "description": "Table cell component with expandable row functionality.",
-      "import": "import { DataTableExpandableCell } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/data-table",
+      "import": "import { DataTableExpandableCell } from '@optiaxiom/react';",
       "name": "DataTableExpandableCell",
       "props": {
         "children": { "tsType": "ReactNode" },
@@ -27968,18 +27969,19 @@
         }
       },
       "required": ["getValue", "row"],
+      "since": "1.7.0",
       "group": "DataTable",
-      "since": "1.4.0",
       "category": ["data-display"],
       "docsUrl": "https://optimizely-axiom.github.io/optiaxiom/components/data-table"
     },
     "DataTableExpandableHeader": {
       "description": "Table header component for expandable columns.",
-      "import": "import { DataTableExpandableHeader } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/data-table",
+      "import": "import { DataTableExpandableHeader } from '@optiaxiom/react';",
       "name": "DataTableExpandableHeader",
       "props": { "children": { "tsType": "ReactNode" } },
+      "since": "1.7.0",
       "group": "DataTable",
-      "since": "1.4.0",
       "category": ["data-display"],
       "docsUrl": "https://optimizely-axiom.github.io/optiaxiom/components/data-table"
     },
@@ -33072,7 +33074,8 @@
     },
     "DetailsPanel": {
       "description": "Side panel for showing additional content on the right side of the page. It\nsits in the page layout beside the main content; there is no overlay drawer.",
-      "import": "import { DetailsPanel } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/details-panel",
+      "import": "import { DetailsPanel } from '@optiaxiom/react';",
       "name": "DetailsPanel",
       "props": {
         "alignItems": {
@@ -33845,7 +33848,7 @@
         {
           "code": [
             {
-              "content": "import { Box, Button } from \"@optiaxiom/react\";\nimport {\n  DetailsPanel,\n  DetailsPanelBody,\n  DetailsPanelFooter,\n  DetailsPanelHeader,\n} from \"@optiaxiom/react/unstable\";\n\nexport function App() {\n  return (\n    <Box bg=\"bg.page\" p=\"24\" style={{ height: \"75vh\", width: \"300px\" }}>\n      <DetailsPanel>\n        <DetailsPanelHeader>Panel Title</DetailsPanelHeader>\n        <DetailsPanelBody>This is the details panel body</DetailsPanelBody>\n        <DetailsPanelFooter>\n          <Button>Share</Button>\n        </DetailsPanelFooter>\n      </DetailsPanel>\n    </Box>\n  );\n}\n",
+              "content": "import {\n  Box,\n  Button,\n  DetailsPanel,\n  DetailsPanelBody,\n  DetailsPanelFooter,\n  DetailsPanelHeader,\n} from \"@optiaxiom/react\";\n\nexport function App() {\n  return (\n    <Box bg=\"bg.page\" p=\"24\" style={{ height: \"75vh\", width: \"300px\" }}>\n      <DetailsPanel>\n        <DetailsPanelHeader>Panel Title</DetailsPanelHeader>\n        <DetailsPanelBody>This is the details panel body</DetailsPanelBody>\n        <DetailsPanelFooter>\n          <Button>Share</Button>\n        </DetailsPanelFooter>\n      </DetailsPanel>\n    </Box>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -33864,7 +33867,8 @@
     },
     "DetailsPanelBody": {
       "description": "DetailsPanelBody component from Axiom Design System",
-      "import": "import { DetailsPanelBody } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/details-panel",
+      "import": "import { DetailsPanelBody } from '@optiaxiom/react';",
       "name": "DetailsPanelBody",
       "props": {
         "alignItems": {
@@ -34630,7 +34634,8 @@
     },
     "DetailsPanelFooter": {
       "description": "DetailsPanelFooter component from Axiom Design System",
-      "import": "import { DetailsPanelFooter } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/details-panel",
+      "import": "import { DetailsPanelFooter } from '@optiaxiom/react';",
       "name": "DetailsPanelFooter",
       "props": {
         "alignItems": {
@@ -35396,7 +35401,8 @@
     },
     "DetailsPanelHeader": {
       "description": "DetailsPanelHeader component from Axiom Design System",
-      "import": "import { DetailsPanelHeader } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/details-panel",
+      "import": "import { DetailsPanelHeader } from '@optiaxiom/react';",
       "name": "DetailsPanelHeader",
       "props": {
         "addonAfter": {
@@ -54107,7 +54113,8 @@
     },
     "FileUpload": {
       "description": "Capture file input from users with drag and drop.",
-      "import": "import { FileUpload } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/file-upload",
+      "import": "import { FileUpload } from '@optiaxiom/react';",
       "name": "FileUpload",
       "props": {
         "accept": {
@@ -54886,7 +54893,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { toaster } from \"@optiaxiom/react\";\nimport { FileUpload, FileUploadDropzone } from \"@optiaxiom/react/unstable\";\n\nexport function App() {\n  return (\n    <FileUpload\n      accept={[\"image/*\"]}\n      onFilesDrop={(files) => {\n        toaster.create(`${files.length} files added!`);\n      }}\n      w=\"384\"\n    >\n      <FileUploadDropzone description=\"SVG, PNG, JPG or GIF (max. 2MB)\" />\n    </FileUpload>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { FileUpload, FileUploadDropzone, toaster } from \"@optiaxiom/react\";\n\nexport function App() {\n  return (\n    <FileUpload\n      accept={[\"image/*\"]}\n      onFilesDrop={(files) => {\n        toaster.create(`${files.length} files added!`);\n      }}\n      w=\"384\"\n    >\n      <FileUploadDropzone description=\"SVG, PNG, JPG or GIF (max. 2MB)\" />\n    </FileUpload>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -54898,7 +54905,8 @@
     },
     "FileUploadDropzone": {
       "description": "FileUploadDropzone component from Axiom Design System",
-      "import": "import { FileUploadDropzone } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/file-upload",
+      "import": "import { FileUploadDropzone } from '@optiaxiom/react';",
       "name": "FileUploadDropzone",
       "props": {
         "alignItems": {
@@ -55678,7 +55686,8 @@
     },
     "FileUploadList": {
       "description": "FileUploadList component from Axiom Design System",
-      "import": "import { FileUploadList } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/file-upload",
+      "import": "import { FileUploadList } from '@optiaxiom/react';",
       "name": "FileUploadList",
       "props": {
         "alignItems": {
@@ -56465,7 +56474,8 @@
     },
     "FileUploadTrigger": {
       "description": "FileUploadTrigger component from Axiom Design System",
-      "import": "import { FileUploadTrigger } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/file-upload",
+      "import": "import { FileUploadTrigger } from '@optiaxiom/react';",
       "name": "FileUploadTrigger",
       "props": {
         "addonAfter": {
@@ -61346,7 +61356,8 @@
     },
     "HoverCard": {
       "description": "Display helpful text or previews inside a dialog when hovering over a link or button.",
-      "import": "import { HoverCard } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/hover-card",
+      "import": "import { HoverCard } from '@optiaxiom/react';",
       "name": "HoverCard",
       "props": {
         "children": { "tsType": "ReactNode" },
@@ -61365,7 +61376,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Group, Text } from \"@optiaxiom/react\";\nimport {\n  HoverCard,\n  HoverCardContent,\n  HoverCardTrigger,\n} from \"@optiaxiom/react/unstable\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [open, setOpen] = useState(false);\n\n  return (\n    <Group gap=\"16\" w=\"224\">\n      <HoverCard onOpenChange={setOpen} open={open}>\n        <HoverCardTrigger\n          bg=\"bg.secondary\"\n          color=\"fg.default\"\n          cursor=\"pointer\"\n          fontSize=\"sm\"\n          px=\"12\"\n          py=\"4\"\n          rounded=\"full\"\n        >\n          Hover over me\n        </HoverCardTrigger>\n        <HoverCardContent aria-label=\"Card label\">\n          <Text>This is the hover card content</Text>\n        </HoverCardContent>\n      </HoverCard>\n      <Text fontSize=\"md\">State: {open ? \"open\" : \"closed\"}</Text>\n    </Group>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport {\n  Group,\n  HoverCard,\n  HoverCardContent,\n  HoverCardTrigger,\n  Text,\n} from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [open, setOpen] = useState(false);\n\n  return (\n    <Group gap=\"16\" w=\"224\">\n      <HoverCard onOpenChange={setOpen} open={open}>\n        <HoverCardTrigger\n          bg=\"bg.secondary\"\n          color=\"fg.default\"\n          cursor=\"pointer\"\n          fontSize=\"sm\"\n          px=\"12\"\n          py=\"4\"\n          rounded=\"full\"\n        >\n          Hover over me\n        </HoverCardTrigger>\n        <HoverCardContent aria-label=\"Card label\">\n          <Text>This is the hover card content</Text>\n        </HoverCardContent>\n      </HoverCard>\n      <Text fontSize=\"md\">State: {open ? \"open\" : \"closed\"}</Text>\n    </Group>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -61383,7 +61394,7 @@
         {
           "code": [
             {
-              "content": "import { IconEnvelope } from \"@optiaxiom/icons\";\nimport { Button, Text } from \"@optiaxiom/react\";\nimport {\n  HoverCard,\n  HoverCardContent,\n  HoverCardTrigger,\n} from \"@optiaxiom/react/unstable\";\n\nexport function App() {\n  return (\n    <HoverCard>\n      <HoverCardTrigger asChild>\n        <Button\n          appearance=\"subtle\"\n          aria-label=\"Notifications\"\n          icon={<IconEnvelope />}\n        />\n      </HoverCardTrigger>\n\n      <HoverCardContent>\n        <Text>Notification example content</Text>\n      </HoverCardContent>\n    </HoverCard>\n  );\n}\n",
+              "content": "import { IconEnvelope } from \"@optiaxiom/icons\";\nimport {\n  Button,\n  HoverCard,\n  HoverCardContent,\n  HoverCardTrigger,\n  Text,\n} from \"@optiaxiom/react\";\n\nexport function App() {\n  return (\n    <HoverCard>\n      <HoverCardTrigger asChild>\n        <Button\n          appearance=\"subtle\"\n          aria-label=\"Notifications\"\n          icon={<IconEnvelope />}\n        />\n      </HoverCardTrigger>\n\n      <HoverCardContent>\n        <Text>Notification example content</Text>\n      </HoverCardContent>\n    </HoverCard>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -61401,7 +61412,7 @@
         {
           "code": [
             {
-              "content": "import { Text } from \"@optiaxiom/react\";\nimport {\n  HoverCard,\n  HoverCardContent,\n  HoverCardTrigger,\n} from \"@optiaxiom/react/unstable\";\n\nexport function App() {\n  return (\n    <Text fontSize=\"md\">\n      Demo of{\" \"}\n      <HoverCard>\n        <HoverCardTrigger\n          bg=\"bg.secondary\"\n          color=\"fg.default\"\n          cursor=\"pointer\"\n          fontSize=\"sm\"\n          px=\"12\"\n          py=\"4\"\n          rounded=\"full\"\n        >\n          hover trigger\n        </HoverCardTrigger>\n        <HoverCardContent aria-label=\"Card label\">\n          <Text>This is the hover card content</Text>\n        </HoverCardContent>\n      </HoverCard>{\" \"}\n      inside a block of text.\n    </Text>\n  );\n}\n",
+              "content": "import {\n  HoverCard,\n  HoverCardContent,\n  HoverCardTrigger,\n  Text,\n} from \"@optiaxiom/react\";\n\nexport function App() {\n  return (\n    <Text fontSize=\"md\">\n      Demo of{\" \"}\n      <HoverCard>\n        <HoverCardTrigger\n          bg=\"bg.secondary\"\n          color=\"fg.default\"\n          cursor=\"pointer\"\n          fontSize=\"sm\"\n          px=\"12\"\n          py=\"4\"\n          rounded=\"full\"\n        >\n          hover trigger\n        </HoverCardTrigger>\n        <HoverCardContent aria-label=\"Card label\">\n          <Text>This is the hover card content</Text>\n        </HoverCardContent>\n      </HoverCard>{\" \"}\n      inside a block of text.\n    </Text>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -61418,7 +61429,8 @@
     },
     "HoverCardContent": {
       "description": "HoverCardContent component from Axiom Design System",
-      "import": "import { HoverCardContent } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/hover-card",
+      "import": "import { HoverCardContent } from '@optiaxiom/react';",
       "name": "HoverCardContent",
       "props": {
         "align": { "default": "start", "enum": ["center", "end", "start"] },
@@ -62204,7 +62216,8 @@
     },
     "HoverCardTrigger": {
       "description": "HoverCardTrigger component from Axiom Design System",
-      "import": "import { HoverCardTrigger } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/hover-card",
+      "import": "import { HoverCardTrigger } from '@optiaxiom/react';",
       "name": "HoverCardTrigger",
       "props": {
         "alignItems": {
@@ -63830,7 +63843,8 @@
     },
     "InlineInput": {
       "description": "Seamless textbox for capturing user input with completely customizable visual styles.",
-      "import": "import { InlineInput } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/inline-input",
+      "import": "import { InlineInput } from '@optiaxiom/react';",
       "name": "InlineInput",
       "props": {
         "alignItems": {
@@ -64626,7 +64640,7 @@
         {
           "code": [
             {
-              "content": "import { Heading } from \"@optiaxiom/react\";\nimport { InlineInput } from \"@optiaxiom/react/unstable\";\n\nexport function App() {\n  return (\n    <Heading\n      asChild\n      bg=\"bg.secondary\"\n      color=\"fg.default\"\n      level=\"4\"\n      px=\"12\"\n      py=\"8\"\n      rounded=\"md\"\n      w=\"224\"\n    >\n      <InlineInput label=\"Task title\" />\n    </Heading>\n  );\n}\n",
+              "content": "import { Heading, InlineInput } from \"@optiaxiom/react\";\n\nexport function App() {\n  return (\n    <Heading\n      asChild\n      bg=\"bg.secondary\"\n      color=\"fg.default\"\n      level=\"4\"\n      px=\"12\"\n      py=\"8\"\n      rounded=\"md\"\n      w=\"224\"\n    >\n      <InlineInput label=\"Task title\" />\n    </Heading>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -64638,7 +64652,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Group, Text } from \"@optiaxiom/react\";\nimport { InlineInput } from \"@optiaxiom/react/unstable\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [value, setValue] = useState(\"\");\n\n  return (\n    <Group color=\"fg.default\" flexDirection=\"column\" gap=\"16\">\n      <Text asChild w=\"224\">\n        <InlineInput label=\"Task title\" onValueChange={setValue} />\n      </Text>\n      <Text>\n        Typed: <strong>{value}</strong>\n      </Text>\n    </Group>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { Group, InlineInput, Text } from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [value, setValue] = useState(\"\");\n\n  return (\n    <Group color=\"fg.default\" flexDirection=\"column\" gap=\"16\">\n      <Text asChild w=\"224\">\n        <InlineInput label=\"Task title\" onValueChange={setValue} />\n      </Text>\n      <Text>\n        Typed: <strong>{value}</strong>\n      </Text>\n    </Group>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -64650,7 +64664,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Heading, toaster } from \"@optiaxiom/react\";\nimport { InlineInput } from \"@optiaxiom/react/unstable\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [serverValue, setServerValue] = useState(\"Sample title\");\n  const [value, setValue] = useState(serverValue);\n\n  function setTitle() {\n    setTimeout(() => {\n      if (!value.length) {\n        setValue(serverValue);\n        toaster.create(\"Title is a required field\", { intent: \"danger\" });\n      } else if (value !== serverValue) {\n        setServerValue(value);\n        toaster.create(\"Title updated\", { intent: \"success\" });\n      }\n    }, 300);\n  }\n\n  return (\n    <Heading asChild level=\"4\" w=\"224\">\n      <InlineInput\n        label=\"Task title\"\n        onBlur={setTitle}\n        onKeyDown={(event) => {\n          if (event.key === \"Enter\") {\n            setTitle();\n          }\n        }}\n        onValueChange={setValue}\n        value={value}\n      />\n    </Heading>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { Heading, InlineInput, toaster } from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [serverValue, setServerValue] = useState(\"Sample title\");\n  const [value, setValue] = useState(serverValue);\n\n  function setTitle() {\n    setTimeout(() => {\n      if (!value.length) {\n        setValue(serverValue);\n        toaster.create(\"Title is a required field\", { intent: \"danger\" });\n      } else if (value !== serverValue) {\n        setServerValue(value);\n        toaster.create(\"Title updated\", { intent: \"success\" });\n      }\n    }, 300);\n  }\n\n  return (\n    <Heading asChild level=\"4\" w=\"224\">\n      <InlineInput\n        label=\"Task title\"\n        onBlur={setTitle}\n        onKeyDown={(event) => {\n          if (event.key === \"Enter\") {\n            setTitle();\n          }\n        }}\n        onValueChange={setValue}\n        value={value}\n      />\n    </Heading>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -64662,7 +64676,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport type { ComponentPropsWithoutRef } from \"react\";\n\nimport { Text } from \"@optiaxiom/react\";\nimport { InlineInput } from \"@optiaxiom/react/unstable\";\n\nexport function App({\n  disabled = true,\n}: Pick<ComponentPropsWithoutRef<typeof InlineInput>, \"disabled\">) {\n  return (\n    <Text asChild color=\"fg.default\" w=\"224\">\n      <InlineInput\n        defaultValue=\"Sample task title\"\n        disabled={disabled}\n        label=\"Task title\"\n      />\n    </Text>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport type { ComponentPropsWithoutRef } from \"react\";\n\nimport { InlineInput, Text } from \"@optiaxiom/react\";\n\nexport function App({\n  disabled = true,\n}: Pick<ComponentPropsWithoutRef<typeof InlineInput>, \"disabled\">) {\n  return (\n    <Text asChild color=\"fg.default\" w=\"224\">\n      <InlineInput\n        defaultValue=\"Sample task title\"\n        disabled={disabled}\n        label=\"Task title\"\n      />\n    </Text>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -64674,7 +64688,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport type { ComponentPropsWithoutRef } from \"react\";\n\nimport { Text } from \"@optiaxiom/react\";\nimport { InlineInput } from \"@optiaxiom/react/unstable\";\n\nexport function App({\n  multiline = true,\n}: Pick<ComponentPropsWithoutRef<typeof InlineInput>, \"multiline\">) {\n  return (\n    <Text asChild color=\"fg.default\" w=\"224\">\n      <InlineInput label=\"Task description\" multiline={multiline} />\n    </Text>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport type { ComponentPropsWithoutRef } from \"react\";\n\nimport { InlineInput, Text } from \"@optiaxiom/react\";\n\nexport function App({\n  multiline = true,\n}: Pick<ComponentPropsWithoutRef<typeof InlineInput>, \"multiline\">) {\n  return (\n    <Text asChild color=\"fg.default\" w=\"224\">\n      <InlineInput label=\"Task description\" multiline={multiline} />\n    </Text>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -64686,7 +64700,7 @@
         {
           "code": [
             {
-              "content": "import { Text } from \"@optiaxiom/react\";\nimport { InlineInput } from \"@optiaxiom/react/unstable\";\n\nexport function App() {\n  return (\n    <Text asChild color=\"fg.default\" w=\"224\">\n      <InlineInput label=\"Task title\" placeholder=\"Enter a task title...\" />\n    </Text>\n  );\n}\n",
+              "content": "import { InlineInput, Text } from \"@optiaxiom/react\";\n\nexport function App() {\n  return (\n    <Text asChild color=\"fg.default\" w=\"224\">\n      <InlineInput label=\"Task title\" placeholder=\"Enter a task title...\" />\n    </Text>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -64698,7 +64712,7 @@
         {
           "code": [
             {
-              "content": "import { Text } from \"@optiaxiom/react\";\nimport { InlineInput } from \"@optiaxiom/react/unstable\";\n\nexport function App() {\n  return (\n    <Text asChild color=\"fg.default\" w=\"224\">\n      <InlineInput label=\"Task title\" />\n    </Text>\n  );\n}\n",
+              "content": "import { InlineInput, Text } from \"@optiaxiom/react\";\n\nexport function App() {\n  return (\n    <Text asChild color=\"fg.default\" w=\"224\">\n      <InlineInput label=\"Task title\" />\n    </Text>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -83614,7 +83628,8 @@
     },
     "PillMenu": {
       "description": "Multi-select dropdown menu that shows the selected items as pills, e.g. for\npicking tags.",
-      "import": "import { PillMenu } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/pill-menu",
+      "import": "import { PillMenu } from '@optiaxiom/react';",
       "name": "PillMenu",
       "props": {
         "alignItems": {
@@ -84634,7 +84649,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { type MenuOption } from \"@optiaxiom/react\";\nimport {\n  PillMenu,\n  PillMenuContent,\n  PillMenuTrigger,\n} from \"@optiaxiom/react/unstable\";\nimport { useMemo, useState } from \"react\";\n\nconst colors = [\"Ocean\", \"Blue\", \"Purple\", \"Red\", \"Orange\", \"Yellow\"];\n\nexport function App() {\n  const [selected, setSelected] = useState(\n    colors.filter((_, index) => index % 3 === 0),\n  );\n\n  const options = useMemo(\n    () =>\n      colors.map(\n        (color) =>\n          ({\n            execute: () =>\n              setSelected((values) =>\n                values.includes(color)\n                  ? values.filter((v) => v !== color)\n                  : [...values, color],\n              ),\n            label: color,\n            multi: true,\n            selected: () => selected.includes(color),\n          }) satisfies MenuOption,\n      ),\n    [selected],\n  );\n  const value = useMemo(\n    () => options.filter((option) => selected.includes(option.label)),\n    [options, selected],\n  );\n\n  return (\n    <PillMenu options={options} value={value}>\n      <PillMenuTrigger>Add color</PillMenuTrigger>\n      <PillMenuContent />\n    </PillMenu>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport {\n  type MenuOption,\n  PillMenu,\n  PillMenuContent,\n  PillMenuTrigger,\n} from \"@optiaxiom/react\";\nimport { useMemo, useState } from \"react\";\n\nconst colors = [\"Ocean\", \"Blue\", \"Purple\", \"Red\", \"Orange\", \"Yellow\"];\n\nexport function App() {\n  const [selected, setSelected] = useState(\n    colors.filter((_, index) => index % 3 === 0),\n  );\n\n  const options = useMemo(\n    () =>\n      colors.map(\n        (color) =>\n          ({\n            execute: () =>\n              setSelected((values) =>\n                values.includes(color)\n                  ? values.filter((v) => v !== color)\n                  : [...values, color],\n              ),\n            label: color,\n            multi: true,\n            selected: () => selected.includes(color),\n          }) satisfies MenuOption,\n      ),\n    [selected],\n  );\n  const value = useMemo(\n    () => options.filter((option) => selected.includes(option.label)),\n    [options, selected],\n  );\n\n  return (\n    <PillMenu options={options} value={value}>\n      <PillMenuTrigger>Add color</PillMenuTrigger>\n      <PillMenuContent />\n    </PillMenu>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -84651,7 +84666,8 @@
     },
     "PillMenuContent": {
       "description": "PillMenuContent component from Axiom Design System",
-      "import": "import { PillMenuContent } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/pill-menu",
+      "import": "import { PillMenuContent } from '@optiaxiom/react';",
       "name": "PillMenuContent",
       "props": {
         "align": { "enum": ["center", "end", "start"] },
@@ -85406,7 +85422,8 @@
     },
     "PillMenuTrigger": {
       "description": "PillMenuTrigger component from Axiom Design System",
-      "import": "import { PillMenuTrigger } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/pill-menu",
+      "import": "import { PillMenuTrigger } from '@optiaxiom/react';",
       "name": "PillMenuTrigger",
       "props": {
         "alignItems": {
@@ -91121,7 +91138,8 @@
     },
     "Range": {
       "description": "Allow users to select a numeric value within a range.",
-      "import": "import { Range } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/range",
+      "import": "import { Range } from '@optiaxiom/react';",
       "name": "Range",
       "props": {
         "alignItems": {
@@ -91920,7 +91938,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Box, Button, Group } from \"@optiaxiom/react\";\nimport { Range } from \"@optiaxiom/react/unstable\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [value, setValue] = useState(50);\n\n  return (\n    <Group flexDirection=\"column\" gap=\"16\" w=\"384\">\n      <Group gap=\"16\">\n        <Range onValueChange={setValue} value={value} />\n        <Box asChild fontSize=\"md\" w=\"56\">\n          <output>{value}</output>\n        </Box>\n      </Group>\n      <Button\n        alignSelf=\"start\"\n        disabled={value === 50}\n        onClick={() => setValue(50)}\n      >\n        Reset\n      </Button>\n    </Group>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { Box, Button, Group, Range } from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [value, setValue] = useState(50);\n\n  return (\n    <Group flexDirection=\"column\" gap=\"16\" w=\"384\">\n      <Group gap=\"16\">\n        <Range onValueChange={setValue} value={value} />\n        <Box asChild fontSize=\"md\" w=\"56\">\n          <output>{value}</output>\n        </Box>\n      </Group>\n      <Button\n        alignSelf=\"start\"\n        disabled={value === 50}\n        onClick={() => setValue(50)}\n      >\n        Reset\n      </Button>\n    </Group>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -91932,7 +91950,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Range } from \"@optiaxiom/react/unstable\";\n\nexport function App({ disabled = true }: { disabled?: boolean }) {\n  return <Range defaultValue={30} disabled={disabled} w=\"384\" />;\n}\n",
+              "content": "\"use client\";\n\nimport { Range } from \"@optiaxiom/react\";\n\nexport function App({ disabled = true }: { disabled?: boolean }) {\n  return <Range defaultValue={30} disabled={disabled} w=\"384\" />;\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -91944,7 +91962,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Range } from \"@optiaxiom/react/unstable\";\n\nexport function App({ showTooltip = true }: { showTooltip?: boolean }) {\n  return (\n    <Range\n      defaultValue={30}\n      getLabel={(value) => `${value}%`}\n      showTooltip={showTooltip}\n      w=\"384\"\n    />\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { Range } from \"@optiaxiom/react\";\n\nexport function App({ showTooltip = true }: { showTooltip?: boolean }) {\n  return (\n    <Range\n      defaultValue={30}\n      getLabel={(value) => `${value}%`}\n      showTooltip={showTooltip}\n      w=\"384\"\n    />\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -91956,7 +91974,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Group, Text } from \"@optiaxiom/react\";\nimport { Range } from \"@optiaxiom/react/unstable\";\n\nexport function App() {\n  return (\n    <Group flexDirection=\"column\" gap=\"16\">\n      <Text>Generate labels dynamically</Text>\n      <Range\n        defaultValue={20}\n        getLabel={(value) => `${value}%`}\n        marks={[20, 50, 80]}\n        w=\"384\"\n      />\n      <Text>Specify labels for each mark</Text>\n      <Range\n        defaultValue={20}\n        marks={[\n          { label: \"20%\", value: 20 },\n          { label: \"50%\", value: 50 },\n          { label: \"80%\", value: 80 },\n        ]}\n        w=\"384\"\n      />\n    </Group>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { Group, Range, Text } from \"@optiaxiom/react\";\n\nexport function App() {\n  return (\n    <Group flexDirection=\"column\" gap=\"16\">\n      <Text>Generate labels dynamically</Text>\n      <Range\n        defaultValue={20}\n        getLabel={(value) => `${value}%`}\n        marks={[20, 50, 80]}\n        w=\"384\"\n      />\n      <Text>Specify labels for each mark</Text>\n      <Range\n        defaultValue={20}\n        marks={[\n          { label: \"20%\", value: 20 },\n          { label: \"50%\", value: 50 },\n          { label: \"80%\", value: 80 },\n        ]}\n        w=\"384\"\n      />\n    </Group>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -91968,7 +91986,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport type { ComponentPropsWithRef } from \"react\";\n\nimport { Range } from \"@optiaxiom/react/unstable\";\n\nexport function App({\n  size,\n}: Pick<ComponentPropsWithRef<typeof Range>, \"size\">) {\n  return <Range defaultValue={20} marks={[20, 50, 80]} size={size} w=\"384\" />;\n}\n",
+              "content": "\"use client\";\n\nimport type { ComponentPropsWithRef } from \"react\";\n\nimport { Range } from \"@optiaxiom/react\";\n\nexport function App({\n  size,\n}: Pick<ComponentPropsWithRef<typeof Range>, \"size\">) {\n  return <Range defaultValue={20} marks={[20, 50, 80]} size={size} w=\"384\" />;\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -91980,7 +91998,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Range } from \"@optiaxiom/react/unstable\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [value, setValue] = useState(85);\n  return (\n    <Range\n      marks={[70, 80, 90, 100]}\n      max={100}\n      min={70}\n      onValueChange={setValue}\n      showTooltip\n      step={5}\n      value={value}\n      w=\"384\"\n    />\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { Range } from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [value, setValue] = useState(85);\n  return (\n    <Range\n      marks={[70, 80, 90, 100]}\n      max={100}\n      min={70}\n      onValueChange={setValue}\n      showTooltip\n      step={5}\n      value={value}\n      w=\"384\"\n    />\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -91992,7 +92010,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Range } from \"@optiaxiom/react/unstable\";\n\nexport function App({ showTooltip = true }: { showTooltip?: boolean }) {\n  return <Range defaultValue={30} showTooltip={showTooltip} w=\"384\" />;\n}\n",
+              "content": "\"use client\";\n\nimport { Range } from \"@optiaxiom/react\";\n\nexport function App({ showTooltip = true }: { showTooltip?: boolean }) {\n  return <Range defaultValue={30} showTooltip={showTooltip} w=\"384\" />;\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -92004,7 +92022,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport type { ComponentPropsWithoutRef } from \"react\";\n\nimport { Field } from \"@optiaxiom/react\";\nimport { Range } from \"@optiaxiom/react/unstable\";\n\nexport function App({\n  description,\n  error,\n  label = \"Significance Level\",\n  required = false,\n}: Pick<\n  ComponentPropsWithoutRef<typeof Field>,\n  \"description\" | \"error\" | \"label\" | \"required\"\n>) {\n  return (\n    <Field\n      description={description}\n      error={error}\n      label={label}\n      required={required}\n      w=\"384\"\n    >\n      <Range\n        defaultValue={95}\n        getLabel={(value) => `${value}%`}\n        marks={[85, 90, 95, 99]}\n        max={99}\n        min={85}\n        showTooltip\n      />\n    </Field>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport type { ComponentPropsWithoutRef } from \"react\";\n\nimport { Field, Range } from \"@optiaxiom/react\";\n\nexport function App({\n  description,\n  error,\n  label = \"Significance Level\",\n  required = false,\n}: Pick<\n  ComponentPropsWithoutRef<typeof Field>,\n  \"description\" | \"error\" | \"label\" | \"required\"\n>) {\n  return (\n    <Field\n      description={description}\n      error={error}\n      label={label}\n      required={required}\n      w=\"384\"\n    >\n      <Range\n        defaultValue={95}\n        getLabel={(value) => `${value}%`}\n        marks={[85, 90, 95, 99]}\n        max={99}\n        min={85}\n        showTooltip\n      />\n    </Field>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -100403,7 +100421,8 @@
     },
     "Sortable": {
       "description": "Basic building blocks for sortable interfaces.",
-      "import": "import { Sortable } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/sortable",
+      "import": "import { Sortable } from '@optiaxiom/react';",
       "name": "Sortable",
       "props": {
         "alignItems": {
@@ -101230,7 +101249,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Sortable, SortableItem } from \"@optiaxiom/react/unstable\";\n\nexport function App() {\n  return (\n    <Sortable items={[\"A\", \"B\", \"C\"]}>\n      {(items) =>\n        items.map((item, index) => (\n          <SortableItem border=\"1\" index={index} item={item} key={item}>\n            {index}. Item {item}\n          </SortableItem>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { Sortable, SortableItem } from \"@optiaxiom/react\";\n\nexport function App() {\n  return (\n    <Sortable items={[\"A\", \"B\", \"C\"]}>\n      {(items) =>\n        items.map((item, index) => (\n          <SortableItem border=\"1\" index={index} item={item} key={item}>\n            {index}. Item {item}\n          </SortableItem>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -101242,7 +101261,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { IconGrip } from \"@optiaxiom/icons\";\nimport {\n  Button,\n  Card,\n  CardHeader,\n  CardLink,\n  EllipsisMenuButton,\n  Group,\n  Menu,\n  MenuContent,\n  MenuTrigger,\n  Text,\n} from \"@optiaxiom/react\";\nimport {\n  Sortable,\n  SortableHandle,\n  SortableItem,\n} from \"@optiaxiom/react/unstable\";\nimport { useState } from \"react\";\n\nimport { data } from \"./data\";\n\nexport function App() {\n  const [items, setItems] = useState(() => Object.keys(data));\n\n  return (\n    <Sortable items={items} onItemsChange={setItems}>\n      {(items) =>\n        items.map((item, index) => (\n          <Group gap=\"16\" key={item}>\n            <Text color=\"fg.secondary\" fontSize=\"md\" w=\"20\">\n              {index + 1}\n            </Text>\n            <SortableItem asChild index={index} item={item}>\n              <Card flex=\"1\">\n                <CardHeader\n                  addonAfter={\n                    <Menu options={[{ label: \"Edit\" }]}>\n                      <MenuTrigger asChild>\n                        <EllipsisMenuButton\n                          appearance=\"subtle\"\n                          aria-label=\"actions\"\n                          ml=\"auto\"\n                        />\n                      </MenuTrigger>\n                      <MenuContent />\n                    </Menu>\n                  }\n                  addonBefore={\n                    <SortableHandle\n                      asChild\n                      color=\"fg.tertiary\"\n                      transition=\"colors\"\n                    >\n                      <Button appearance=\"subtle\" icon={<IconGrip />} />\n                    </SortableHandle>\n                  }\n                  description={data[item].description}\n                >\n                  <CardLink href=\"data:,\">{data[item].title}</CardLink>\n                </CardHeader>\n              </Card>\n            </SortableItem>\n          </Group>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { IconGrip } from \"@optiaxiom/icons\";\nimport {\n  Button,\n  Card,\n  CardHeader,\n  CardLink,\n  EllipsisMenuButton,\n  Group,\n  Menu,\n  MenuContent,\n  MenuTrigger,\n  Sortable,\n  SortableHandle,\n  SortableItem,\n  Text,\n} from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nimport { data } from \"./data\";\n\nexport function App() {\n  const [items, setItems] = useState(() => Object.keys(data));\n\n  return (\n    <Sortable items={items} onItemsChange={setItems}>\n      {(items) =>\n        items.map((item, index) => (\n          <Group gap=\"16\" key={item}>\n            <Text color=\"fg.secondary\" fontSize=\"md\" w=\"20\">\n              {index + 1}\n            </Text>\n            <SortableItem asChild index={index} item={item}>\n              <Card flex=\"1\">\n                <CardHeader\n                  addonAfter={\n                    <Menu options={[{ label: \"Edit\" }]}>\n                      <MenuTrigger asChild>\n                        <EllipsisMenuButton\n                          appearance=\"subtle\"\n                          aria-label=\"actions\"\n                          ml=\"auto\"\n                        />\n                      </MenuTrigger>\n                      <MenuContent />\n                    </Menu>\n                  }\n                  addonBefore={\n                    <SortableHandle\n                      asChild\n                      color=\"fg.tertiary\"\n                      transition=\"colors\"\n                    >\n                      <Button appearance=\"subtle\" icon={<IconGrip />} />\n                    </SortableHandle>\n                  }\n                  description={data[item].description}\n                >\n                  <CardLink href=\"data:,\">{data[item].title}</CardLink>\n                </CardHeader>\n              </Card>\n            </SortableItem>\n          </Group>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
               "filename": "App.tsx"
             },
             {
@@ -101272,7 +101291,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Sortable, SortableItem } from \"@optiaxiom/react/unstable\";\nimport { useState } from \"react\";\n\nimport { calculateRank } from \"./calculateRank\";\n\nexport function App() {\n  const [data, setData] = useState([\n    {\n      id: \"A\",\n      rank: 10_000,\n    },\n    {\n      id: \"B\",\n      rank: 20_000,\n    },\n    {\n      id: \"C\",\n      rank: 30_000,\n    },\n  ]);\n\n  return (\n    <Sortable\n      items={data.toSorted((a, b) => a.rank - b.rank).map((item) => item.id)}\n      onChange={({ items, source }) => {\n        setData(\n          data.map((item) =>\n            item.id === source\n              ? {\n                  ...item,\n                  rank: calculateRank(data, source, items),\n                }\n              : item,\n          ),\n        );\n      }}\n    >\n      {(items) =>\n        items.map((item, index) => (\n          <SortableItem border=\"1\" index={index} item={item} key={item}>\n            Item {item}\n          </SortableItem>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { Sortable, SortableItem } from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nimport { calculateRank } from \"./calculateRank\";\n\nexport function App() {\n  const [data, setData] = useState([\n    {\n      id: \"A\",\n      rank: 10_000,\n    },\n    {\n      id: \"B\",\n      rank: 20_000,\n    },\n    {\n      id: \"C\",\n      rank: 30_000,\n    },\n  ]);\n\n  return (\n    <Sortable\n      items={data.toSorted((a, b) => a.rank - b.rank).map((item) => item.id)}\n      onChange={({ items, source }) => {\n        setData(\n          data.map((item) =>\n            item.id === source\n              ? {\n                  ...item,\n                  rank: calculateRank(data, source, items),\n                }\n              : item,\n          ),\n        );\n      }}\n    >\n      {(items) =>\n        items.map((item, index) => (\n          <SortableItem border=\"1\" index={index} item={item} key={item}>\n            Item {item}\n          </SortableItem>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
               "filename": "App.tsx"
             },
             {
@@ -101288,7 +101307,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Sortable, SortableItem } from \"@optiaxiom/react/unstable\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [items, setItems] = useState([\"A\", \"B\", \"C\"]);\n\n  return (\n    <Sortable items={items} onItemsChange={setItems}>\n      {(items) =>\n        items.map((item, index) => (\n          <SortableItem border=\"1\" index={index} item={item} key={item}>\n            Item {item}\n          </SortableItem>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { Sortable, SortableItem } from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [items, setItems] = useState([\"A\", \"B\", \"C\"]);\n\n  return (\n    <Sortable items={items} onItemsChange={setItems}>\n      {(items) =>\n        items.map((item, index) => (\n          <SortableItem border=\"1\" index={index} item={item} key={item}>\n            Item {item}\n          </SortableItem>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -101300,7 +101319,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { IconGrip } from \"@optiaxiom/icons\";\nimport {\n  Sortable,\n  SortableHandle,\n  SortableItem,\n} from \"@optiaxiom/react/unstable\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [items, setItems] = useState([\"A\", \"B\", \"C\"]);\n\n  return (\n    <Sortable items={items} onItemsChange={setItems}>\n      {(items) =>\n        items.map((item, index) => (\n          <SortableItem\n            alignItems=\"center\"\n            border=\"1\"\n            display=\"flex\"\n            index={index}\n            item={item}\n            key={item}\n          >\n            <SortableHandle>\n              <IconGrip />\n            </SortableHandle>\n            Item {item}\n          </SortableItem>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { IconGrip } from \"@optiaxiom/icons\";\nimport { Sortable, SortableHandle, SortableItem } from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [items, setItems] = useState([\"A\", \"B\", \"C\"]);\n\n  return (\n    <Sortable items={items} onItemsChange={setItems}>\n      {(items) =>\n        items.map((item, index) => (\n          <SortableItem\n            alignItems=\"center\"\n            border=\"1\"\n            display=\"flex\"\n            index={index}\n            item={item}\n            key={item}\n          >\n            <SortableHandle>\n              <IconGrip />\n            </SortableHandle>\n            Item {item}\n          </SortableItem>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -101312,7 +101331,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { IconGrip } from \"@optiaxiom/icons\";\nimport {\n  Sortable,\n  SortableHandle,\n  SortableItem,\n} from \"@optiaxiom/react/unstable\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [items, setItems] = useState([\n    { id: \"task-1\", label: \"Planning\" },\n    { id: \"task-2\", label: \"Design\" },\n    { id: \"task-3\", label: \"Review\" },\n  ]);\n\n  return (\n    <Sortable items={items} onItemsChange={setItems}>\n      {(items) =>\n        items.map((item, index) => (\n          <SortableItem\n            alignItems=\"center\"\n            border=\"1\"\n            display=\"flex\"\n            index={index}\n            item={item}\n            key={item.id}\n          >\n            <SortableHandle>\n              <IconGrip />\n            </SortableHandle>\n            {item.label}\n          </SortableItem>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { IconGrip } from \"@optiaxiom/icons\";\nimport { Sortable, SortableHandle, SortableItem } from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [items, setItems] = useState([\n    { id: \"task-1\", label: \"Planning\" },\n    { id: \"task-2\", label: \"Design\" },\n    { id: \"task-3\", label: \"Review\" },\n  ]);\n\n  return (\n    <Sortable items={items} onItemsChange={setItems}>\n      {(items) =>\n        items.map((item, index) => (\n          <SortableItem\n            alignItems=\"center\"\n            border=\"1\"\n            display=\"flex\"\n            index={index}\n            item={item}\n            key={item.id}\n          >\n            <SortableHandle>\n              <IconGrip />\n            </SortableHandle>\n            {item.label}\n          </SortableItem>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -101324,7 +101343,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Box, Group } from \"@optiaxiom/react\";\nimport {\n  Sortable,\n  SortableGroup,\n  SortableItem,\n} from \"@optiaxiom/react/unstable\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [items, setItems] = useState({\n    A: [\"A1\", \"A2\", \"A3\"],\n    B: [\"B1\", \"B2\"],\n    C: [],\n  });\n\n  return (\n    <Sortable\n      alignItems=\"stretch\"\n      display=\"grid\"\n      flexDirection=\"row\"\n      fontFamily=\"mono\"\n      fontSize=\"md\"\n      fontWeight=\"600\"\n      gridTemplateColumns=\"3\"\n      h=\"384\"\n      items={items}\n      onItemsChange={setItems}\n    >\n      {(items) =>\n        Object.entries(items).map(([column, items], index) => (\n          <SortableGroup\n            asChild\n            gap=\"0\"\n            group={column}\n            index={index}\n            key={column}\n            overflow=\"hidden\"\n            rounded=\"sm\"\n          >\n            {(isDropTarget) => (\n              <Box\n                bg={isDropTarget ? \"bg.warning.subtle\" : \"bg.secondary\"}\n                transition=\"colors\"\n              >\n                <Box\n                  bg={isDropTarget ? \"bg.warning.light\" : \"bg.avatar.neutral\"}\n                  p=\"12\"\n                  transition=\"colors\"\n                >\n                  {column}\n                </Box>\n                <Group\n                  flex=\"1\"\n                  flexDirection=\"column\"\n                  gap=\"16\"\n                  justifyContent=\"flex-start\"\n                  p=\"12\"\n                >\n                  {items.map((item, index) => (\n                    <SortableItem\n                      bg=\"bg.default\"\n                      index={index}\n                      item={item}\n                      key={item}\n                      p=\"24\"\n                      rounded=\"sm\"\n                      textAlign=\"center\"\n                      w=\"224\"\n                    >\n                      Item {item}\n                    </SortableItem>\n                  ))}\n                </Group>\n              </Box>\n            )}\n          </SortableGroup>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport {\n  Box,\n  Group,\n  Sortable,\n  SortableGroup,\n  SortableItem,\n} from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [items, setItems] = useState({\n    A: [\"A1\", \"A2\", \"A3\"],\n    B: [\"B1\", \"B2\"],\n    C: [],\n  });\n\n  return (\n    <Sortable\n      alignItems=\"stretch\"\n      display=\"grid\"\n      flexDirection=\"row\"\n      fontFamily=\"mono\"\n      fontSize=\"md\"\n      fontWeight=\"600\"\n      gridTemplateColumns=\"3\"\n      h=\"384\"\n      items={items}\n      onItemsChange={setItems}\n    >\n      {(items) =>\n        Object.entries(items).map(([column, items], index) => (\n          <SortableGroup\n            asChild\n            gap=\"0\"\n            group={column}\n            index={index}\n            key={column}\n            overflow=\"hidden\"\n            rounded=\"sm\"\n          >\n            {(isDropTarget) => (\n              <Box\n                bg={isDropTarget ? \"bg.warning.subtle\" : \"bg.secondary\"}\n                transition=\"colors\"\n              >\n                <Box\n                  bg={isDropTarget ? \"bg.warning.light\" : \"bg.avatar.neutral\"}\n                  p=\"12\"\n                  transition=\"colors\"\n                >\n                  {column}\n                </Box>\n                <Group\n                  flex=\"1\"\n                  flexDirection=\"column\"\n                  gap=\"16\"\n                  justifyContent=\"flex-start\"\n                  p=\"12\"\n                >\n                  {items.map((item, index) => (\n                    <SortableItem\n                      bg=\"bg.default\"\n                      index={index}\n                      item={item}\n                      key={item}\n                      p=\"24\"\n                      rounded=\"sm\"\n                      textAlign=\"center\"\n                      w=\"224\"\n                    >\n                      Item {item}\n                    </SortableItem>\n                  ))}\n                </Group>\n              </Box>\n            )}\n          </SortableGroup>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -101342,7 +101361,7 @@
         {
           "code": [
             {
-              "content": "\"use client\";\n\nimport { Sortable, SortableItem } from \"@optiaxiom/react/unstable\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [items, setItems] = useState([\"A\", \"B\", \"C\"]);\n\n  return (\n    <Sortable\n      alignItems=\"center\"\n      fontFamily=\"mono\"\n      fontSize=\"md\"\n      fontWeight=\"600\"\n      items={items}\n      onItemsChange={setItems}\n    >\n      {(items) =>\n        items.map((item, index) => (\n          <SortableItem\n            bg=\"bg.avatar.neutral\"\n            index={index}\n            item={item}\n            key={item}\n            p=\"12\"\n            rounded=\"sm\"\n            textAlign=\"center\"\n            w=\"224\"\n          >\n            Item {item}\n          </SortableItem>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
+              "content": "\"use client\";\n\nimport { Sortable, SortableItem } from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [items, setItems] = useState([\"A\", \"B\", \"C\"]);\n\n  return (\n    <Sortable\n      alignItems=\"center\"\n      fontFamily=\"mono\"\n      fontSize=\"md\"\n      fontWeight=\"600\"\n      items={items}\n      onItemsChange={setItems}\n    >\n      {(items) =>\n        items.map((item, index) => (\n          <SortableItem\n            bg=\"bg.avatar.neutral\"\n            index={index}\n            item={item}\n            key={item}\n            p=\"12\"\n            rounded=\"sm\"\n            textAlign=\"center\"\n            w=\"224\"\n          >\n            Item {item}\n          </SortableItem>\n        ))\n      }\n    </Sortable>\n  );\n}\n",
               "filename": "App.tsx"
             }
           ],
@@ -101355,7 +101374,8 @@
     },
     "SortableGroup": {
       "description": "SortableGroup component from Axiom Design System",
-      "import": "import { SortableGroup } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/sortable",
+      "import": "import { SortableGroup } from '@optiaxiom/react';",
       "name": "SortableGroup",
       "props": {
         "alignItems": {
@@ -102132,7 +102152,8 @@
     },
     "SortableHandle": {
       "description": "SortableHandle component from Axiom Design System",
-      "import": "import { SortableHandle } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/sortable",
+      "import": "import { SortableHandle } from '@optiaxiom/react';",
       "name": "SortableHandle",
       "props": {
         "alignItems": {
@@ -102898,7 +102919,8 @@
     },
     "SortableItem": {
       "description": "SortableItem component from Axiom Design System",
-      "import": "import { SortableItem } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/sortable",
+      "import": "import { SortableItem } from '@optiaxiom/react';",
       "name": "SortableItem",
       "props": {
         "alignItems": {
@@ -119809,7 +119831,8 @@
     },
     "Time": {
       "description": "Displays a date, and optionally its time, formatted for the current locale\ninside a semantic `<time>` element.",
-      "import": "import { Time } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/time",
+      "import": "import { Time } from '@optiaxiom/react';",
       "name": "Time",
       "props": {
         "alignItems": {
@@ -120582,9 +120605,47 @@
         }
       },
       "required": ["date"],
+      "since": "1.9.11",
       "category": ["data-display"],
       "docsUrl": "https://optimizely-axiom.github.io/optiaxiom/components/time",
-      "examples": []
+      "examples": [
+        {
+          "code": [
+            {
+              "content": "import type { ComponentPropsWithRef } from \"react\";\n\nimport { Time } from \"@optiaxiom/react\";\n\nexport function App({\n  showTime = true,\n}: Pick<ComponentPropsWithRef<typeof Time>, \"showTime\">) {\n  return <Time date=\"2025-01-22T14:30:00Z\" showTime={showTime} />;\n}\n",
+              "filename": "App.tsx"
+            }
+          ],
+          "components": ["Time"],
+          "title": "show-time-usage",
+          "description": "Use the `showTime` prop to add the time of day after the date.",
+          "heading": "Show time"
+        },
+        {
+          "code": [
+            {
+              "content": "import { Time } from \"@optiaxiom/react\";\n\nexport function App() {\n  return <Time date=\"2025-01-22T14:30:00Z\" showDate={false} showTime />;\n}\n",
+              "filename": "App.tsx"
+            }
+          ],
+          "components": ["Time"],
+          "title": "time-only-usage",
+          "description": "Set `showDate` to `false` together with `showTime` to show only the time of day.",
+          "heading": "Time only"
+        },
+        {
+          "code": [
+            {
+              "content": "import { Time } from \"@optiaxiom/react\";\n\nexport function App() {\n  return <Time date=\"2025-01-22T14:30:00Z\" />;\n}\n",
+              "filename": "App.tsx"
+            }
+          ],
+          "components": ["Time"],
+          "title": "usage",
+          "description": "Pass a `Date` object or an ISO 8601 string to the `date` prop. Values that can't be parsed render nothing.",
+          "heading": "Usage"
+        }
+      ]
     },
     "ToastProvider": {
       "description": "Provider component for toast notifications. This is included in AxiomProvider\nby default - you only need to use this component directly for advanced\ncustomization. Use `toaster.create()` to display toast messages.\n\nA toast briefly confirms something that already happened, like \"Changes\nsaved\". It closes on its own, so nothing can depend on the user reading it or\nclicking its action, and whatever the action does must be reachable\nelsewhere too. Toasts with an action stay open 1.5× the provider's\n`duration`. Don't use a toast for:\n\n- Undo windows that hold a change back: apply the change right away and make\n  the action restore it, without a confirmation dialog beforehand.\n- Progress on running work: show it on the control that started it, with\n  `Button` `loading` or an inline `Spinner`.\n- Long or persistent messages: use `Banner` or `Alert`.",
@@ -124231,7 +124292,8 @@
     },
     "VisuallyHidden": {
       "description": "Hide content visually while keeping it available to screen readers, such as\nextra context for an icon or a status message.\n\nRenders a `span`, or its child with `asChild`. Other props such as `role`\nand `aria-live` land on that element. For a status message, keep the live\nregion mounted and change only its text: most screen readers don't announce\na region that mounts with its text already in it.",
-      "import": "import { VisuallyHidden } from '@optiaxiom/react/unstable';",
+      "entryPoint": "@optiaxiom/react/visually-hidden",
+      "import": "import { VisuallyHidden } from '@optiaxiom/react';",
       "name": "VisuallyHidden",
       "props": {
         "asChild": { "type": "boolean" },
@@ -124241,8 +124303,46 @@
           "type": "boolean"
         }
       },
+      "since": "1.9.18",
       "docsUrl": "https://optimizely-axiom.github.io/optiaxiom/components/visually-hidden",
-      "examples": []
+      "examples": [
+        {
+          "code": [
+            {
+              "content": "import type { ComponentPropsWithRef } from \"react\";\n\nimport { Button, VisuallyHidden } from \"@optiaxiom/react\";\n\nexport function App({\n  disabled = true,\n}: Pick<ComponentPropsWithRef<typeof VisuallyHidden>, \"disabled\">) {\n  return (\n    <Button>\n      Delete <VisuallyHidden disabled={disabled}>invoice INV001</VisuallyHidden>\n    </Button>\n  );\n}\n",
+              "filename": "App.tsx"
+            }
+          ],
+          "components": ["Button", "VisuallyHidden"],
+          "title": "disabled-usage",
+          "description": "Use the `disabled` prop to show the content visually instead of hiding it.",
+          "heading": "Disabled"
+        },
+        {
+          "code": [
+            {
+              "content": "\"use client\";\n\nimport { Button, VisuallyHidden } from \"@optiaxiom/react\";\nimport { useState } from \"react\";\n\nexport function App() {\n  const [status, setStatus] = useState(\"\");\n\n  return (\n    <>\n      <Button onClick={() => setStatus(\"Changes saved\")}>Save</Button>\n      <VisuallyHidden role=\"status\">{status}</VisuallyHidden>\n    </>\n  );\n}\n",
+              "filename": "App.tsx"
+            }
+          ],
+          "components": ["Button", "VisuallyHidden"],
+          "title": "status-usage",
+          "description": "Add `role=\"status\"` to announce a status message. Keep the element mounted and change only its text: most screen readers don't announce a region that mounts with its text already in it.",
+          "heading": "Status messages"
+        },
+        {
+          "code": [
+            {
+              "content": "import { Button, VisuallyHidden } from \"@optiaxiom/react\";\n\nexport function App() {\n  return (\n    <Button>\n      Delete <VisuallyHidden>invoice INV001</VisuallyHidden>\n    </Button>\n  );\n}\n",
+              "filename": "App.tsx"
+            }
+          ],
+          "components": ["Button", "VisuallyHidden"],
+          "title": "usage",
+          "description": "Wrap the text that only screen reader users need. The button below reads as \"Delete invoice INV001\" to a screen reader.",
+          "heading": "Usage"
+        }
+      ]
     }
   },
   "guides": {

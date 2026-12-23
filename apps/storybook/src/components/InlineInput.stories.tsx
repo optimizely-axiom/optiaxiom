@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Box, Group, Heading, Text } from "@optiaxiom/react";
-import { InlineInput } from "@optiaxiom/react/unstable";
+import { Box, Group, Heading, InlineInput, Text } from "@optiaxiom/react";
 
 export default {
   args: {

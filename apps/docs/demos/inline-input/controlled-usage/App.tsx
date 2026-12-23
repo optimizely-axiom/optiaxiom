@@ -1,7 +1,6 @@
 "use client";
 
-import { Heading, toaster } from "@optiaxiom/react";
-import { InlineInput } from "@optiaxiom/react/unstable";
+import { Heading, InlineInput, toaster } from "@optiaxiom/react";
 import { useState } from "react";
 
 export function App() {

@@ -1,6 +1,6 @@
 "use client";
 
-import { Sortable, SortableItem } from "@optiaxiom/react/unstable";
+import { Sortable, SortableItem } from "@optiaxiom/react";
 
 export function App() {
   return (

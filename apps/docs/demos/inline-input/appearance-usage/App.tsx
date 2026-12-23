@@ -1,5 +1,4 @@
-import { Heading } from "@optiaxiom/react";
-import { InlineInput } from "@optiaxiom/react/unstable";
+import { Heading, InlineInput } from "@optiaxiom/react";
 
 export function App() {
   return (

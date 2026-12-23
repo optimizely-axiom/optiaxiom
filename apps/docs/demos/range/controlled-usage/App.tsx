@@ -1,7 +1,6 @@
 "use client";
 
-import { Box, Button, Group } from "@optiaxiom/react";
-import { Range } from "@optiaxiom/react/unstable";
+import { Box, Button, Group, Range } from "@optiaxiom/react";
 import { useState } from "react";
 
 export function App() {

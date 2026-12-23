@@ -2,8 +2,7 @@
 
 import type { ComponentPropsWithoutRef } from "react";
 
-import { Field } from "@optiaxiom/react";
-import { Range } from "@optiaxiom/react/unstable";
+import { Field, Range } from "@optiaxiom/react";
 
 export function App({
   description,

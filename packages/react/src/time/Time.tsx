@@ -28,7 +28,7 @@ export type TimeProps = BoxProps<
  * inside a semantic `<time>` element.
  *
  * @category data-display
- * @experimental
+ * @since 1.9.11
  */
 export const Time = forwardRef<HTMLTimeElement, TimeProps>(
   ({ date, showDate = true, showTime, ...props }, ref) => {

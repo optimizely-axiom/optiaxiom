@@ -1,7 +1,6 @@
 "use client";
 
-import { toaster } from "@optiaxiom/react";
-import { FileUpload, FileUploadDropzone } from "@optiaxiom/react/unstable";
+import { FileUpload, FileUploadDropzone, toaster } from "@optiaxiom/react";
 
 export function App() {
   return (

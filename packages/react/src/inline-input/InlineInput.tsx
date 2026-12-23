@@ -49,7 +49,6 @@ export type InlineInputProps = BoxProps<
  *
  * @category form
  * @since 0.6.0
- * @experimental
  */
 export const InlineInput = forwardRef<HTMLDivElement, InlineInputProps>(
   (

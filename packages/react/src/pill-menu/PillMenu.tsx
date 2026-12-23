@@ -44,7 +44,6 @@ export type PillMenuProps = BoxProps<
  * picking tags.
  *
  * @since 1.6.2
- * @experimental
  * @category data-display
  * @category overlay
 

@@ -3,7 +3,7 @@ import {
   PillMenu,
   PillMenuContent,
   PillMenuTrigger,
-} from "@optiaxiom/react/unstable";
+} from "@optiaxiom/react/pill-menu";
 import { useMemo } from "react";
 
 import type { ProteusEventHandler } from "../proteus-document/schemas";

@@ -73,7 +73,6 @@ export type RangeProps = BoxProps<
  *
  * @category form
  * @since 1.7.12
- * @experimental
  */
 export const Range = forwardRef<HTMLInputElement, RangeProps>(
   (

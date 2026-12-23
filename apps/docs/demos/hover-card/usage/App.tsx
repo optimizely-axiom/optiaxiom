@@ -1,9 +1,9 @@
-import { Text } from "@optiaxiom/react";
 import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-} from "@optiaxiom/react/unstable";
+  Text,
+} from "@optiaxiom/react";
 
 export function App() {
   return (

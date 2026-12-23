@@ -9,8 +9,8 @@ import {
   DialogHeader,
   Pagination,
   Text,
+  VisuallyHidden,
 } from "@optiaxiom/react";
-import { VisuallyHidden } from "@optiaxiom/react/unstable";
 import { expect, screen } from "storybook/test";
 
 export default {
