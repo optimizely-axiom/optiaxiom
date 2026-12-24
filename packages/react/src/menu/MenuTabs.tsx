@@ -66,13 +66,14 @@ export function MenuTabs({
     <>
       {/* Manual activation: focusing a tab with the arrow keys doesn't
           replace the list until Enter or Space picks it. */}
-      <Group alignItems="stretch" px={size === "lg" ? "16" : "4"}>
+      <Group alignItems="stretch">
         {tabsAddon && (
           <Group
             borderB="1"
             borderColor="border.tertiary"
             flex="none"
             gap="8"
+            pl={size === "lg" ? "16" : "4"}
             pr="8"
           >
             {tabsAddon}
@@ -89,6 +90,8 @@ export function MenuTabs({
             aria-label={messages["Filters"]}
             overflowX="auto"
             overflowY="hidden"
+            pl={tabsAddon ? undefined : size === "lg" ? "16" : "4"}
+            pr={size === "lg" ? "16" : "4"}
           >
             {[null, ...tabs].map((item, index) => (
               <TabsTrigger
