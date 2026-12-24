@@ -69741,6 +69741,35 @@
       "name": "Menu",
       "props": {
         "children": { "tsType": "ReactNode" },
+        "chips": {
+          "description": "Chips shown before the search text, such as applied filters.\nBackspace in an empty input removes the last chip.",
+          "items": {
+            "properties": {
+              "addon": {
+                "description": "Images or icons to show before the chip label.",
+                "tsType": "ReactNode"
+              },
+              "key": { "type": "string" },
+              "label": { "type": "string" },
+              "onClick": {
+                "description": "Handler that is called when the chip is clicked.",
+                "tsType": "(() => void)"
+              },
+              "onRemove": {
+                "description": "Handler that is called when the chip is removed by a click or Backspace.",
+                "tsType": "(() => void)"
+              }
+            },
+            "required": ["key", "label"],
+            "title": "MenuChip",
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "defaultInputValue": {
+          "description": "The text the search input starts with each time it opens.",
+          "type": "string"
+        },
         "defaultOpen": {
           "description": "The initial open state in uncontrolled mode.",
           "default": "false",
@@ -69774,6 +69803,10 @@
           "description": "Handler that is called when the open state changes.",
           "tsType": "((open: boolean) => void)"
         },
+        "onPathChange": {
+          "description": "Handler that is called when the drill-in path changes.",
+          "tsType": "((path: string[]) => void)"
+        },
         "onTabChange": {
           "description": "Handler that is called when the user picks a tab, with `null` for\n\"All\".",
           "tsType": "((tab: string | null) => void)"
@@ -69786,6 +69819,11 @@
           "description": "The items we want to render.",
           "items": {
             "properties": {
+              "actions": {
+                "description": "Secondary actions for this option, shown in a panel that opens with\nAlt+Enter or the option's \"…\" button. An option cannot have both\n`actions` and `subOptions`.",
+                "type": "array",
+                "tsType": "CommandOption[]"
+              },
               "addon": {
                 "description": "Images, icons, or avatars to be displayed before the item label.",
                 "tsType": "((context: { inputValue: string | undefined; }) => ReactNode) | ReactNode"
@@ -69808,6 +69846,10 @@
               },
               "external": {
                 "description": "Shows an external link icon and sets the correct rel/target attributes if `href` is also passed.",
+                "type": "boolean"
+              },
+              "flattenInSearch": {
+                "description": "Set to `false` to keep the sub-options of this option out of the\nresults while the user types. The option itself still matches by its\nlabel, and opening it clears the search text.",
                 "type": "boolean"
               },
               "group": {
@@ -69862,6 +69904,10 @@
                 "description": "Return true if item needs to be marked as selected.",
                 "tsType": "boolean | (() => boolean)"
               },
+              "shortcut": {
+                "description": "Key hint shown at the end of the item.",
+                "type": "string"
+              },
               "skipFilterScoring": {
                 "description": "Exclude this item from match scoring. Menu sorts matching items by how\nclosely their label (or `keywords`) matches the typed text; set this on\nevery item whose order already means something, such as results ranked\nby a search API (together with `visible: true`). Group `priority` still\napplies.",
                 "type": "boolean"
@@ -69893,6 +69939,11 @@
           },
           "type": "array"
         },
+        "path": {
+          "description": "The drill-in path in controlled mode: the keys of the open options,\nfrom the root down. Each key is the option's `key`, or its label.\nMenu resets the path each time it opens.",
+          "items": { "type": "string" },
+          "type": "array"
+        },
         "placeholder": {
           "description": "The placeholder for the search input. The default is translated for\nthe `AxiomProvider` locale.",
           "default": "Filter...",
@@ -69911,6 +69962,10 @@
           "default": "[]",
           "items": { "type": "string" },
           "type": "array"
+        },
+        "tabsAddon": {
+          "description": "Content shown at the start of the tab row, such as a filter button.\nPointer presses on it keep focus in the search input.",
+          "tsType": "ReactNode"
         }
       },
       "required": ["children", "options"],
@@ -70609,6 +70664,10 @@
         "fontWeight": {
           "description": "Set the element's `font-weight` CSS property",
           "enum": ["400", "500", "600", "700", "900", "inherit"]
+        },
+        "footer": {
+          "description": "Content shown under the list, such as `SpotlightFooter`.",
+          "tsType": "ReactNode"
         },
         "gap": {
           "description": "Set the element's `gap` CSS property",
@@ -84160,6 +84219,11 @@
           "description": "The candidate options shown in the popup. Defaults to `value` when omitted.",
           "items": {
             "properties": {
+              "actions": {
+                "description": "Secondary actions for this option, shown in a panel that opens with\nAlt+Enter or the option's \"…\" button. An option cannot have both\n`actions` and `subOptions`.",
+                "type": "array",
+                "tsType": "CommandOption[]"
+              },
               "addon": {
                 "description": "Images, icons, or avatars to be displayed before the item label.",
                 "tsType": "((context: { inputValue: string | undefined; }) => ReactNode) | ReactNode"
@@ -84182,6 +84246,10 @@
               },
               "external": {
                 "description": "Shows an external link icon and sets the correct rel/target attributes if `href` is also passed.",
+                "type": "boolean"
+              },
+              "flattenInSearch": {
+                "description": "Set to `false` to keep the sub-options of this option out of the\nresults while the user types. The option itself still matches by its\nlabel, and opening it clears the search text.",
                 "type": "boolean"
               },
               "group": {
@@ -84235,6 +84303,10 @@
               "selected": {
                 "description": "Return true if item needs to be marked as selected.",
                 "tsType": "boolean | (() => boolean)"
+              },
+              "shortcut": {
+                "description": "Key hint shown at the end of the item.",
+                "type": "string"
               },
               "skipFilterScoring": {
                 "description": "Exclude this item from match scoring. Menu sorts matching items by how\nclosely their label (or `keywords`) matches the typed text; set this on\nevery item whose order already means something, such as results ranked\nby a search API (together with `visible: true`). Group `priority` still\napplies.",
@@ -84503,6 +84575,11 @@
           "description": "The currently selected options rendered as pills in the trigger.",
           "items": {
             "properties": {
+              "actions": {
+                "description": "Secondary actions for this option, shown in a panel that opens with\nAlt+Enter or the option's \"…\" button. An option cannot have both\n`actions` and `subOptions`.",
+                "type": "array",
+                "tsType": "CommandOption[]"
+              },
               "addon": {
                 "description": "Images, icons, or avatars to be displayed before the item label.",
                 "tsType": "((context: { inputValue: string | undefined; }) => ReactNode) | ReactNode"
@@ -84525,6 +84602,10 @@
               },
               "external": {
                 "description": "Shows an external link icon and sets the correct rel/target attributes if `href` is also passed.",
+                "type": "boolean"
+              },
+              "flattenInSearch": {
+                "description": "Set to `false` to keep the sub-options of this option out of the\nresults while the user types. The option itself still matches by its\nlabel, and opening it clears the search text.",
                 "type": "boolean"
               },
               "group": {
@@ -84578,6 +84659,10 @@
               "selected": {
                 "description": "Return true if item needs to be marked as selected.",
                 "tsType": "boolean | (() => boolean)"
+              },
+              "shortcut": {
+                "description": "Key hint shown at the end of the item.",
+                "type": "string"
               },
               "skipFilterScoring": {
                 "description": "Exclude this item from match scoring. Menu sorts matching items by how\nclosely their label (or `keywords`) matches the typed text; set this on\nevery item whose order already means something, such as results ranked\nby a search API (together with `visible: true`). Group `priority` still\napplies.",
@@ -84897,6 +84982,10 @@
         "fontWeight": {
           "description": "Set the element's `font-weight` CSS property",
           "enum": ["400", "500", "600", "700", "900", "inherit"]
+        },
+        "footer": {
+          "description": "Content shown under the list, such as `SpotlightFooter`.",
+          "tsType": "ReactNode"
         },
         "gap": {
           "description": "Set the element's `gap` CSS property",
@@ -104544,6 +104633,35 @@
       "name": "Spotlight",
       "props": {
         "children": { "tsType": "ReactNode" },
+        "chips": {
+          "description": "Chips shown before the search text, such as applied filters.\nBackspace in an empty input removes the last chip.",
+          "items": {
+            "properties": {
+              "addon": {
+                "description": "Images or icons to show before the chip label.",
+                "tsType": "ReactNode"
+              },
+              "key": { "type": "string" },
+              "label": { "type": "string" },
+              "onClick": {
+                "description": "Handler that is called when the chip is clicked.",
+                "tsType": "(() => void)"
+              },
+              "onRemove": {
+                "description": "Handler that is called when the chip is removed by a click or Backspace.",
+                "tsType": "(() => void)"
+              }
+            },
+            "required": ["key", "label"],
+            "title": "MenuChip",
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "defaultInputValue": {
+          "description": "The text the search input starts with each time it opens.",
+          "type": "string"
+        },
         "defaultOpen": {
           "description": "The initial open state in uncontrolled mode.",
           "type": "boolean"
@@ -104576,6 +104694,10 @@
           "description": "Handler that is called when the open state changes.",
           "tsType": "((open: boolean) => void)"
         },
+        "onPathChange": {
+          "description": "Handler that is called when the drill-in path changes.",
+          "tsType": "((path: string[]) => void)"
+        },
         "onTabChange": {
           "description": "Handler that is called when the user picks a tab, with `null` for\n\"All\".",
           "tsType": "((tab: string | null) => void)"
@@ -104588,6 +104710,11 @@
           "description": "The items we want to render.",
           "items": {
             "properties": {
+              "actions": {
+                "description": "Secondary actions for this option, shown in a panel that opens with\nAlt+Enter or the option's \"…\" button. An option cannot have both\n`actions` and `subOptions`.",
+                "type": "array",
+                "tsType": "CommandOption[]"
+              },
               "addon": {
                 "description": "Images, icons, or avatars to be displayed before the item label.",
                 "tsType": "((context: { inputValue: string | undefined; }) => ReactNode) | ReactNode"
@@ -104610,6 +104737,10 @@
               },
               "external": {
                 "description": "Shows an external link icon and sets the correct rel/target attributes if `href` is also passed.",
+                "type": "boolean"
+              },
+              "flattenInSearch": {
+                "description": "Set to `false` to keep the sub-options of this option out of the\nresults while the user types. The option itself still matches by its\nlabel, and opening it clears the search text.",
                 "type": "boolean"
               },
               "group": {
@@ -104664,6 +104795,10 @@
                 "description": "Return true if item needs to be marked as selected.",
                 "tsType": "boolean | (() => boolean)"
               },
+              "shortcut": {
+                "description": "Key hint shown at the end of the item.",
+                "type": "string"
+              },
               "skipFilterScoring": {
                 "description": "Exclude this item from match scoring. Menu sorts matching items by how\nclosely their label (or `keywords`) matches the typed text; set this on\nevery item whose order already means something, such as results ranked\nby a search API (together with `visible: true`). Group `priority` still\napplies.",
                 "type": "boolean"
@@ -104695,6 +104830,11 @@
           },
           "type": "array"
         },
+        "path": {
+          "description": "The drill-in path in controlled mode: the keys of the open options,\nfrom the root down. Each key is the option's `key`, or its label.\nMenu resets the path each time it opens.",
+          "items": { "type": "string" },
+          "type": "array"
+        },
         "placeholder": {
           "description": "The placeholder for the search input. The default is translated for\nthe `AxiomProvider` locale.",
           "default": "Filter...",
@@ -104708,6 +104848,10 @@
           "description": "Labels of the tabs to show above the list, after an \"All\" tab. Picking\na tab narrows the list to the options whose `tab` matches its label.",
           "items": { "type": "string" },
           "type": "array"
+        },
+        "tabsAddon": {
+          "description": "Content shown at the start of the tab row, such as a filter button.\nPointer presses on it keep focus in the search input.",
+          "tsType": "ReactNode"
         }
       },
       "required": ["children", "options"],
@@ -104715,6 +104859,61 @@
       "category": ["navigation"],
       "docsUrl": "https://optimizely-axiom.github.io/optiaxiom/components/spotlight",
       "examples": [
+        {
+          "code": [
+            {
+              "content": "\"use client\";\n\nimport { type MenuOption, toaster } from \"@optiaxiom/react\";\nimport {\n  Spotlight,\n  SpotlightContent,\n  SpotlightTrigger,\n} from \"@optiaxiom/react/unstable\";\nimport { useMemo } from \"react\";\n\nconst projects = [\"Atlas\", \"Beacon\", \"Comet\"];\n\nexport function App() {\n  return (\n    <Spotlight\n      options={useMemo<MenuOption[]>(\n        () =>\n          projects.map((name) => ({\n            actions: [\n              {\n                execute: () => toaster.create(`Copied a link to ${name}`),\n                label: \"Copy link\",\n              },\n              {\n                execute: () => toaster.create(`Renamed ${name}`),\n                label: \"Rename\",\n              },\n            ],\n            execute: () => toaster.create(`Opened ${name}`),\n            label: name,\n          })),\n        [],\n      )}\n    >\n      <SpotlightTrigger>Search projects</SpotlightTrigger>\n      <SpotlightContent />\n    </Spotlight>\n  );\n}\n",
+              "filename": "App.tsx"
+            }
+          ],
+          "components": [
+            "Spotlight",
+            "SpotlightContent",
+            "SpotlightTrigger",
+            "toaster",
+            "type MenuOption"
+          ],
+          "title": "actions-usage",
+          "description": "Use `actions` on an option to give it secondary actions. Alt+Enter or the option's \"…\" button opens the actions in a panel next to the option. In the panel, ↑ and ↓ move, Enter or `1`–`9` runs an action, and Esc or ← returns to the list.\n\nUse `shortcut` on an option to show a key hint at the end of the row.",
+          "heading": "Actions"
+        },
+        {
+          "code": [
+            {
+              "content": "\"use client\";\n\nimport { type MenuOption, toaster } from \"@optiaxiom/react\";\nimport {\n  Spotlight,\n  SpotlightContent,\n  SpotlightTrigger,\n} from \"@optiaxiom/react/unstable\";\nimport { useMemo, useState } from \"react\";\n\nconst campaigns = [\n  { label: \"Spring launch\", status: \"Open\" },\n  { label: \"Summer sale\", status: \"Closed\" },\n  { label: \"Winter promo\", status: \"Open\" },\n];\n\nexport function App() {\n  const [openOnly, setOpenOnly] = useState(true);\n\n  return (\n    <Spotlight\n      chips={\n        openOnly\n          ? [\n              {\n                key: \"status\",\n                label: \"Status: Open\",\n                onRemove: () => setOpenOnly(false),\n              },\n            ]\n          : []\n      }\n      options={useMemo<MenuOption[]>(\n        () =>\n          campaigns\n            .filter((campaign) => !openOnly || campaign.status === \"Open\")\n            .map((campaign) => ({\n              execute: () => toaster.create(`Opened ${campaign.label}`),\n              label: campaign.label,\n            })),\n        [openOnly],\n      )}\n    >\n      <SpotlightTrigger onClick={() => setOpenOnly(true)}>\n        Search\n      </SpotlightTrigger>\n      <SpotlightContent />\n    </Spotlight>\n  );\n}\n",
+              "filename": "App.tsx"
+            }
+          ],
+          "components": [
+            "Spotlight",
+            "SpotlightContent",
+            "SpotlightTrigger",
+            "toaster",
+            "type MenuOption"
+          ],
+          "title": "chips-usage",
+          "description": "Use `chips` to show applied filters before the search text. A chip with `onRemove` shows a remove button, and Backspace in an empty input removes the last chip.\n\nWhen `tabs` or `chips` are set, an open level shows as a breadcrumb in the input. Click a breadcrumb or press Backspace to go back.",
+          "heading": "Chips"
+        },
+        {
+          "code": [
+            {
+              "content": "\"use client\";\n\nimport { type MenuOption, toaster } from \"@optiaxiom/react\";\nimport {\n  Spotlight,\n  SpotlightContent,\n  SpotlightFooter,\n  SpotlightTrigger,\n} from \"@optiaxiom/react/unstable\";\nimport { useMemo } from \"react\";\n\nconst projects = [\"Atlas\", \"Beacon\", \"Comet\"];\n\nexport function App() {\n  return (\n    <Spotlight\n      options={useMemo<MenuOption[]>(\n        () =>\n          projects.map((name) => ({\n            actions: [\n              {\n                execute: () => toaster.create(`Copied a link to ${name}`),\n                label: \"Copy link\",\n              },\n            ],\n            execute: () => toaster.create(`Opened ${name}`),\n            label: name,\n          })),\n        [],\n      )}\n    >\n      <SpotlightTrigger>Search projects</SpotlightTrigger>\n      <SpotlightContent footer={<SpotlightFooter />} />\n    </Spotlight>\n  );\n}\n",
+              "filename": "App.tsx"
+            }
+          ],
+          "components": [
+            "Spotlight",
+            "SpotlightContent",
+            "SpotlightFooter",
+            "SpotlightTrigger",
+            "toaster",
+            "type MenuOption"
+          ],
+          "title": "footer-usage",
+          "description": "Pass `SpotlightFooter` to the `footer` prop of `SpotlightContent` to show key hints under the list. The hints change with the highlighted option, and children show before the built-in hints.",
+          "heading": "Footer"
+        },
         {
           "code": [
             {
@@ -105006,6 +105205,10 @@
         "fontWeight": {
           "description": "Set the element's `font-weight` CSS property",
           "enum": ["400", "500", "600", "700", "900", "inherit"]
+        },
+        "footer": {
+          "description": "Content shown under the list, such as `SpotlightFooter`.",
+          "tsType": "ReactNode"
         },
         "gap": {
           "description": "Set the element's `gap` CSS property",
@@ -105479,6 +105682,772 @@
         },
         "side": { "enum": ["bottom", "left", "right", "top"] },
         "sideOffset": { "type": "number" },
+        "textAlign": {
+          "description": "Set the element's `text-align` CSS property",
+          "enum": ["center", "end", "justify", "start"],
+          "responsive": true
+        },
+        "textTransform": {
+          "description": "Set the element's `text-transform` CSS property",
+          "enum": ["capitalize", "none", "uppercase"]
+        },
+        "transition": {
+          "description": "Control which CSS properties should transition. Each value is a preset:\n`colors` transitions color-related properties (background, border,\ncolor, fill, stroke, text-decoration); `opacity` and `transform`\ntransition just that property; `all` transitions everything; `none`\ndisables transitions.",
+          "enum": ["all", "colors", "none", "opacity", "transform"]
+        },
+        "w": {
+          "description": "Set the element's width. Only accepts predefined size tokens.",
+          "enum": [
+            "0",
+            "1/4",
+            "1/3",
+            "1/2",
+            "2/3",
+            "3/4",
+            "10",
+            "12",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "56",
+            "64",
+            "80",
+            "224",
+            "384",
+            "2xs",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "3xl",
+            "full",
+            "auto",
+            "fit",
+            "max",
+            "min"
+          ],
+          "responsive": true
+        },
+        "whiteSpace": {
+          "description": "Set the element's `white-space` CSS property",
+          "enum": ["nowrap"]
+        },
+        "z": {
+          "description": "Set the element's stacking order. Only accepts predefined zIndex tokens (e.g., popover, toast, tooltip) or numeric values (0, 10, 20, 30, auto).",
+          "enum": ["0", "10", "20", "30", "auto", "popover", "toast", "tooltip"]
+        }
+      },
+      "group": "Spotlight",
+      "since": "0.5.0",
+      "category": ["navigation"],
+      "docsUrl": "https://optimizely-axiom.github.io/optiaxiom/components/spotlight"
+    },
+    "SpotlightFooter": {
+      "description": "Key hints under the Spotlight list that change with the highlighted\noption. Pass it to the `footer` prop of `SpotlightContent`. Children show\nbefore the built-in hints.",
+      "import": "import { SpotlightFooter } from '@optiaxiom/react/unstable';",
+      "name": "SpotlightFooter",
+      "props": {
+        "alignItems": {
+          "description": "Set the element's `align-items` CSS property. Defaults to `center` when\n`flexDirection='row'`, and `stretch` when `flexDirection='column'`.",
+          "enum": ["center", "end", "normal", "start", "stretch"],
+          "responsive": true
+        },
+        "alignSelf": {
+          "description": "Set the element's `align-self` CSS property",
+          "enum": ["center", "end", "normal", "start", "stretch"],
+          "responsive": true
+        },
+        "animation": {
+          "description": "Animate element with CSS animations",
+          "enum": ["ping", "pulse", "spin"]
+        },
+        "asChild": {
+          "description": "Change the default rendered element for the one passed as a child, merging their props and behavior.\n\nRead the {@link https://optimizely-axiom.github.io/optiaxiom/components/#composition Composition guide} for more details.",
+          "type": "boolean"
+        },
+        "backgroundImage": {
+          "description": "Set the element's `background-image` CSS property",
+          "enum": ["gradient.opal"]
+        },
+        "bg": {
+          "description": "Set the element's background color. Only accepts predefined color tokens starting with `bg.` (e.g., `bg.default`, `bg.accent`, `bg.error`), or the special values `current` and `transparent`.",
+          "enum": [
+            "bg.accent",
+            "bg.accent.hovered",
+            "bg.accent.light",
+            "bg.accent.pressed",
+            "bg.accent.subtle",
+            "bg.avatar.neutral",
+            "bg.avatar.purple",
+            "bg.default",
+            "bg.default.hovered",
+            "bg.default.inverse",
+            "bg.default.inverse.hovered",
+            "bg.default.inverse.pressed",
+            "bg.default.pressed",
+            "bg.error",
+            "bg.error.hovered",
+            "bg.error.light",
+            "bg.error.pressed",
+            "bg.error.subtle",
+            "bg.error.subtlest",
+            "bg.information",
+            "bg.information.light",
+            "bg.information.subtle",
+            "bg.message.neutral",
+            "bg.overlay",
+            "bg.page",
+            "bg.pill.default",
+            "bg.pill.hovered",
+            "bg.secondary",
+            "bg.secondary.hovered",
+            "bg.spinner.default",
+            "bg.spinner.inverse",
+            "bg.success",
+            "bg.success.hovered",
+            "bg.success.light",
+            "bg.success.subtle",
+            "bg.tertiary",
+            "bg.tertiary.hovered",
+            "bg.warning",
+            "bg.warning.hovered",
+            "bg.warning.light",
+            "bg.warning.subtle",
+            "current",
+            "transparent"
+          ]
+        },
+        "border": {
+          "description": "Set the element's `border-width` CSS property",
+          "enum": ["0", "1", "2"]
+        },
+        "borderB": {
+          "description": "Set the element's `border-bottom-width` CSS property",
+          "enum": ["0", "1", "2"]
+        },
+        "borderColor": {
+          "description": "Set the element's border color. Only accepts predefined color tokens starting with `border.` (e.g., `border.default`, `border.accent`, `border.error`), or the special values `current` and `transparent`.",
+          "enum": [
+            "border.accent",
+            "border.control",
+            "border.control.hovered",
+            "border.default",
+            "border.disabled",
+            "border.error",
+            "border.focus",
+            "border.focus.error",
+            "border.secondary",
+            "border.success",
+            "border.tertiary",
+            "border.warning",
+            "current",
+            "transparent"
+          ]
+        },
+        "borderL": {
+          "description": "Set the element's `border-left-width` CSS property",
+          "enum": ["0", "1", "2"]
+        },
+        "borderR": {
+          "description": "Set the element's `border-right-width` CSS property",
+          "enum": ["0", "1", "2"]
+        },
+        "borderT": {
+          "description": "Set the element's `border-top-width` CSS property",
+          "enum": ["0", "1", "2"]
+        },
+        "children": { "tsType": "ReactNode" },
+        "className": { "type": "string" },
+        "color": {
+          "description": "Set the element's text color. Only accepts predefined color tokens starting with `fg.` (e.g., `fg.default`, `fg.accent`, `fg.error`), or the special values `current` and `transparent`.",
+          "enum": [
+            "current",
+            "fg.accent",
+            "fg.accent.hovered",
+            "fg.accent.strong",
+            "fg.avatar.neutral",
+            "fg.avatar.purple",
+            "fg.black",
+            "fg.default",
+            "fg.default.inverse",
+            "fg.disabled",
+            "fg.error",
+            "fg.error.hovered",
+            "fg.error.light",
+            "fg.error.strong",
+            "fg.information",
+            "fg.information.light",
+            "fg.information.strong",
+            "fg.link.default",
+            "fg.link.default.hovered",
+            "fg.link.inverse",
+            "fg.link.subtle",
+            "fg.link.visited",
+            "fg.secondary",
+            "fg.spinner.default",
+            "fg.spinner.inverse",
+            "fg.success",
+            "fg.success.hovered",
+            "fg.success.light",
+            "fg.success.strong",
+            "fg.tertiary",
+            "fg.warning",
+            "fg.warning.hovered",
+            "fg.warning.inverse",
+            "fg.warning.light",
+            "fg.warning.strong",
+            "fg.white",
+            "transparent"
+          ]
+        },
+        "cursor": {
+          "description": "Set the element's `cursor` CSS property",
+          "enum": ["default", "pointer", "text"]
+        },
+        "display": {
+          "description": "Set the element's `display` CSS property",
+          "enum": [
+            "block",
+            "flex",
+            "grid",
+            "inline",
+            "inline-block",
+            "inline-flex",
+            "none",
+            "table",
+            "table-cell",
+            "table-row"
+          ],
+          "responsive": true
+        },
+        "flex": {
+          "description": "Set the element's `flex` CSS property. `1` grows to fill available\nspace; `auto` grows and shrinks to fit content; `initial` shrinks but\ndoes not grow; `none` neither grows nor shrinks (use this instead of\n`flex-shrink: 0`).",
+          "enum": ["1", "auto", "initial", "none"],
+          "responsive": true
+        },
+        "flexDirection": {
+          "description": "Set the element's `flex-direction` CSS property.\n\nDefault: 'row' (CSS standard)",
+          "enum": ["column", "column-reverse", "row", "row-reverse"],
+          "responsive": true
+        },
+        "flexWrap": {
+          "description": "Set the element's `flex-wrap` CSS property",
+          "enum": ["nowrap", "wrap"],
+          "responsive": true
+        },
+        "fontFamily": {
+          "description": "Set the element's font family. Only accepts predefined fontFamily tokens.",
+          "enum": ["heading", "mono", "sans"]
+        },
+        "fontSize": {
+          "description": "Set the element's font size and line height (both properties are set together). Only accepts predefined fontSize tokens.",
+          "enum": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "2xl",
+            "3xl",
+            "4xl",
+            "inherit"
+          ],
+          "responsive": true
+        },
+        "fontWeight": {
+          "description": "Set the element's `font-weight` CSS property",
+          "enum": ["400", "500", "600", "700", "900", "inherit"]
+        },
+        "gap": {
+          "description": "Set the element's `gap` CSS property",
+          "enum": [
+            "0",
+            "2",
+            "4",
+            "6",
+            "8",
+            "10",
+            "12",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64",
+            "80"
+          ],
+          "responsive": true
+        },
+        "gridAutoRows": {
+          "description": "Set the element's `grid-auto-rows` CSS property. The only value `fr`\nsizes implicit rows to `minmax(0, 1fr)` (equal-height rows that can\nshrink below their content).",
+          "enum": ["fr"],
+          "responsive": true
+        },
+        "gridColumn": {
+          "description": "Set how many columns the element spans in a grid (`grid-column`). The\nvalue is the span count, e.g. `2` spans 2 columns — NOT the column it\nstarts at.",
+          "enum": ["1", "2", "3", "4"],
+          "responsive": true
+        },
+        "gridTemplateColumns": {
+          "description": "Control number of columns in a grid layout (`grid-template-columns`).\nThe value is the number of equal columns, e.g. `2` creates two equal\ncolumns (`repeat(2, minmax(0, 1fr))`) — use this instead of a raw\n`style={{ gridTemplateColumns: \"1fr 1fr\" }}`.",
+          "enum": ["1", "2", "3", "4"],
+          "responsive": true
+        },
+        "h": {
+          "description": "Set the element's height. Only accepts predefined size tokens.",
+          "enum": [
+            "0",
+            "1/4",
+            "1/3",
+            "1/2",
+            "2/3",
+            "3/4",
+            "10",
+            "12",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "56",
+            "64",
+            "80",
+            "224",
+            "384",
+            "2xs",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "3xl",
+            "full",
+            "auto",
+            "fit",
+            "max",
+            "min"
+          ],
+          "responsive": true
+        },
+        "justifyContent": {
+          "description": "Set the element's `justify-content` CSS property",
+          "enum": [
+            "center",
+            "end",
+            "flex-end",
+            "flex-start",
+            "normal",
+            "space-around",
+            "space-between",
+            "space-evenly",
+            "start",
+            "stretch"
+          ],
+          "responsive": true
+        },
+        "justifyItems": {
+          "description": "Set the element's `justify-items` CSS property",
+          "enum": ["center", "end", "normal", "start", "stretch"],
+          "responsive": true
+        },
+        "m": {
+          "description": "Set the element's margin on all sides. Only accepts predefined spacing tokens.",
+          "enum": [
+            "0",
+            "2",
+            "4",
+            "6",
+            "8",
+            "10",
+            "12",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64",
+            "80",
+            "auto"
+          ],
+          "responsive": true
+        },
+        "maxH": {
+          "description": "Set the element's maximum height. Only accepts predefined maxSize tokens.",
+          "enum": ["xs", "sm", "md", "lg", "full"],
+          "responsive": true
+        },
+        "maxW": {
+          "description": "Set the element's maximum width. Only accepts predefined maxSize tokens.",
+          "enum": ["xs", "sm", "md", "lg", "full"],
+          "responsive": true
+        },
+        "mb": {
+          "description": "Set the element's bottom margin. Only accepts predefined spacing tokens.",
+          "enum": [
+            "0",
+            "2",
+            "4",
+            "6",
+            "8",
+            "10",
+            "12",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64",
+            "80",
+            "auto"
+          ],
+          "responsive": true
+        },
+        "minH": {
+          "description": "Set the element's minimum height. `0` lets a flex item shrink below its\ncontent, e.g. so a flex column wrapping a scrolling list stays within its\nparent and the list scrolls; `auto` restores the default.",
+          "enum": ["0", "auto"],
+          "responsive": true
+        },
+        "minW": {
+          "description": "Set the element's minimum width. `0` lets a flex item shrink below its\ncontent, e.g. so a `Text` with `truncate` inside it can truncate; `auto`\nrestores the default.",
+          "enum": ["0", "auto"],
+          "responsive": true
+        },
+        "ml": {
+          "description": "Set the element's left margin. Only accepts predefined spacing tokens.",
+          "enum": [
+            "0",
+            "2",
+            "4",
+            "6",
+            "8",
+            "10",
+            "12",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64",
+            "80",
+            "auto"
+          ],
+          "responsive": true
+        },
+        "mr": {
+          "description": "Set the element's right margin. Only accepts predefined spacing tokens.",
+          "enum": [
+            "0",
+            "2",
+            "4",
+            "6",
+            "8",
+            "10",
+            "12",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64",
+            "80",
+            "auto"
+          ],
+          "responsive": true
+        },
+        "mt": {
+          "description": "Set the element's top margin. Only accepts predefined spacing tokens.",
+          "enum": [
+            "0",
+            "2",
+            "4",
+            "6",
+            "8",
+            "10",
+            "12",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64",
+            "80",
+            "auto"
+          ],
+          "responsive": true
+        },
+        "mx": {
+          "description": "Set the element's left and right margin. Only accepts predefined spacing tokens.",
+          "enum": [
+            "0",
+            "2",
+            "4",
+            "6",
+            "8",
+            "10",
+            "12",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64",
+            "80",
+            "auto"
+          ],
+          "responsive": true
+        },
+        "my": {
+          "description": "Set the element's top and bottom margin. Only accepts predefined spacing tokens.",
+          "enum": [
+            "0",
+            "2",
+            "4",
+            "6",
+            "8",
+            "10",
+            "12",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64",
+            "80",
+            "auto"
+          ],
+          "responsive": true
+        },
+        "objectFit": {
+          "description": "Set the element's `object-fit` CSS property",
+          "enum": ["contain", "cover", "fill", "none"]
+        },
+        "overflow": {
+          "description": "Set the element's `overflow` CSS property\n\nInside nested flex columns, every flex item between the scroll container\nand the fixed-height ancestor also needs `minH=\"0\"`, or it grows to fit\nthe content and nothing scrolls.",
+          "enum": ["auto", "hidden", "visible"]
+        },
+        "overflowX": {
+          "description": "Set the element's `overflow-x` CSS property",
+          "enum": ["auto", "hidden", "visible"]
+        },
+        "overflowY": {
+          "description": "Set the element's `overflow-y` CSS property",
+          "enum": ["auto", "hidden", "visible"]
+        },
+        "p": {
+          "description": "Set the element's padding on all sides. Only accepts predefined spacing tokens.",
+          "enum": [
+            "0",
+            "2",
+            "4",
+            "6",
+            "8",
+            "10",
+            "12",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64",
+            "80"
+          ],
+          "responsive": true
+        },
+        "pb": {
+          "description": "Set the element's bottom padding. Only accepts predefined spacing tokens.",
+          "enum": [
+            "0",
+            "2",
+            "4",
+            "6",
+            "8",
+            "10",
+            "12",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64",
+            "80"
+          ],
+          "responsive": true
+        },
+        "pl": {
+          "description": "Set the element's left padding. Only accepts predefined spacing tokens.",
+          "enum": [
+            "0",
+            "2",
+            "4",
+            "6",
+            "8",
+            "10",
+            "12",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64",
+            "80"
+          ],
+          "responsive": true
+        },
+        "placeItems": {
+          "description": "Set the element's `place-items` CSS property",
+          "enum": ["center"],
+          "responsive": true
+        },
+        "pointerEvents": {
+          "description": "Set the element's `pointer-events` CSS property",
+          "enum": ["auto", "none"]
+        },
+        "pr": {
+          "description": "Set the element's right padding. Only accepts predefined spacing tokens.",
+          "enum": [
+            "0",
+            "2",
+            "4",
+            "6",
+            "8",
+            "10",
+            "12",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64",
+            "80"
+          ],
+          "responsive": true
+        },
+        "pt": {
+          "description": "Set the element's top padding. Only accepts predefined spacing tokens.",
+          "enum": [
+            "0",
+            "2",
+            "4",
+            "6",
+            "8",
+            "10",
+            "12",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64",
+            "80"
+          ],
+          "responsive": true
+        },
+        "px": {
+          "description": "Set the element's left and right padding. Only accepts predefined spacing tokens.",
+          "enum": [
+            "0",
+            "2",
+            "4",
+            "6",
+            "8",
+            "10",
+            "12",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64",
+            "80"
+          ],
+          "responsive": true
+        },
+        "py": {
+          "description": "Set the element's top and bottom padding. Only accepts predefined spacing tokens.",
+          "enum": [
+            "0",
+            "2",
+            "4",
+            "6",
+            "8",
+            "10",
+            "12",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64",
+            "80"
+          ],
+          "responsive": true
+        },
+        "rounded": {
+          "description": "Set the element's border radius. Only accepts predefined borderRadius tokens.",
+          "enum": ["xs", "sm", "md", "lg", "xl", "full", "inherit", "none"],
+          "responsive": true
+        },
+        "shadow": {
+          "description": "Set the element's box shadow. Only accepts predefined boxShadow tokens.",
+          "enum": ["sm", "md", "lg", "xl", "none"]
+        },
+        "size": {
+          "description": "Set the element's width and height. Only accepts predefined size tokens.\n\nWhen width and height are the same, use `size` instead of setting both\n`w` and `h` separately (e.g., prefer `size=\"24\"` over `w=\"24\" h=\"24\"`).",
+          "enum": [
+            "0",
+            "1/4",
+            "1/3",
+            "1/2",
+            "2/3",
+            "3/4",
+            "10",
+            "12",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "56",
+            "64",
+            "80",
+            "224",
+            "384",
+            "2xs",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "3xl",
+            "full",
+            "auto",
+            "fit",
+            "max",
+            "min"
+          ],
+          "responsive": true
+        },
         "textAlign": {
           "description": "Set the element's `text-align` CSS property",
           "enum": ["center", "end", "justify", "start"],
@@ -123862,7 +124831,7 @@
             "properties": {
               "actions": {
                 "description": "The actions in the item's context menu, opened from its \"…\" button,\nShift+F10, the Menu key, a right-click or a long press. Takes the same\noptions as `Menu`.\nPass a function to get `rename`, which starts editing the item's label.\nDisabled items don't open their actions.",
-                "tsType": "{ addon?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; description?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; detail?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; disabledReason?: string | (() => string); execute?: ((context: { dismiss: boolean; inputValue: string; }) => void) | undefined; external?: boolean; group?: { hidden?: boolean; label: string; priority?: number; separator?: boolean }; href?: string; intent?: \"danger\" | \"neutral\"; key?: string; keywords?: string; label: string | ((context: { inputValue: string | undefined; }) => string); multi?: boolean; selected?: boolean | (() => boolean); skipFilterScoring?: boolean; subOptions?: CommandOption[] | ((context: { inputValue: string; }) => CommandOption[]) | undefined; subOptionsInputVisible?: boolean; switch?: boolean; tab?: string; visible?: boolean | ((context: { inputValue: string; }) => boolean | undefined) | undefined }[] | ((context: { rename: () => void; }) => { addon?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; description?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; detail?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; disabledReason?: string | (() => string); execute?: ((context: { dismiss: boolean; inputValue: string; }) => void) | undefined; external?: boolean; group?: { hidden?: boolean; label: string; priority?: number; separator?: boolean }; href?: string; intent?: \"danger\" | \"neutral\"; key?: string; keywords?: string; label: string | ((context: { inputValue: string | undefined; }) => string); multi?: boolean; selected?: boolean | (() => boolean); skipFilterScoring?: boolean; subOptions?: CommandOption[] | ((context: { inputValue: string; }) => CommandOption[]) | undefined; subOptionsInputVisible?: boolean; switch?: boolean; tab?: string; visible?: boolean | ((context: { inputValue: string; }) => boolean | undefined) | undefined }[])"
+                "tsType": "{ actions?: CommandOption[]; addon?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; description?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; detail?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; disabledReason?: string | (() => string); execute?: ((context: { dismiss: boolean; inputValue: string; }) => void) | undefined; external?: boolean; flattenInSearch?: boolean; group?: { hidden?: boolean; label: string; priority?: number; separator?: boolean }; href?: string; intent?: \"danger\" | \"neutral\"; key?: string; keywords?: string; label: string | ((context: { inputValue: string | undefined; }) => string); multi?: boolean; selected?: boolean | (() => boolean); shortcut?: string; skipFilterScoring?: boolean; subOptions?: CommandOption[] | ((context: { inputValue: string; }) => CommandOption[]) | undefined; subOptionsInputVisible?: boolean; switch?: boolean; tab?: string; visible?: boolean | ((context: { inputValue: string; }) => boolean | undefined) | undefined }[] | ((context: { rename: () => void; }) => { actions?: CommandOption[]; addon?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; description?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; detail?: ((context: { inputValue: string; }) => ReactNode) | ReactNode; disabledReason?: string | (() => string); execute?: ((context: { dismiss: boolean; inputValue: string; }) => void) | undefined; external?: boolean; flattenInSearch?: boolean; group?: { hidden?: boolean; label: string; priority?: number; separator?: boolean }; href?: string; intent?: \"danger\" | \"neutral\"; key?: string; keywords?: string; label: string | ((context: { inputValue: string | undefined; }) => string); multi?: boolean; selected?: boolean | (() => boolean); shortcut?: string; skipFilterScoring?: boolean; subOptions?: CommandOption[] | ((context: { inputValue: string; }) => CommandOption[]) | undefined; subOptionsInputVisible?: boolean; switch?: boolean; tab?: string; visible?: boolean | ((context: { inputValue: string; }) => boolean | undefined) | undefined }[])"
               },
               "addonAfter": {
                 "description": "Status items such as counts or indicators to show at the end of the row,\nbefore the actions button. A `HoverCard` placed here opens beside the\nwhole row.",
@@ -132662,7 +133631,7 @@
     "Spotlight": {
       "components": ["Spotlight"],
       "name": "Spotlight",
-      "source": "import { type ComponentPropsWithoutRef, useState } from \"react\";\nimport { describe, expect, it, vi } from \"vitest\";\n\nimport { render, screen } from \"../../vitest.rtl\";\nimport { Spotlight } from \"./Spotlight\";\nimport { SpotlightContent } from \"./SpotlightContent\";\n\ndescribe(\"Spotlight component\", () => {\n  function setup(\n    overrides: Partial<ComponentPropsWithoutRef<typeof Spotlight>> = {},\n  ) {\n    return render(\n      <Spotlight\n        defaultOpen\n        options={[\n          { label: \"Home\", tab: \"Pages\" },\n          { label: \"Settings\", tab: \"Pages\" },\n          { label: \"Ada Lovelace\", tab: \"People\" },\n        ]}\n        tabs={[\"Pages\", \"People\"]}\n        {...overrides}\n      >\n        <SpotlightContent />\n      </Spotlight>,\n    );\n  }\n\n  it(\"should show only the options of the picked tab\", async () => {\n    const { user } = setup();\n\n    await user.click(await screen.findByRole(\"tab\", { name: \"People\" }));\n\n    expect(screen.getByRole(\"tab\", { name: \"People\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n    expect(\n      screen.getAllByRole(\"option\").map((option) => option.textContent),\n    ).toEqual([\"Ada Lovelace\"]);\n    expect(screen.getByRole(\"combobox\")).toHaveFocus();\n  });\n\n  it(\"should switch tabs with the arrow keys from the edge of the text\", async () => {\n    const { user } = setup();\n\n    await user.click(await screen.findByRole(\"combobox\"));\n    await user.keyboard(\"{ArrowRight}\");\n    expect(screen.getByRole(\"tab\", { name: \"Pages\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n\n    await user.keyboard(\"se{ArrowLeft}{ArrowLeft}\");\n    expect(screen.getByRole(\"tab\", { name: \"Pages\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n\n    await user.keyboard(\"{ArrowLeft}\");\n    expect(screen.getByRole(\"tab\", { name: \"All\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n  });\n\n  it(\"should run the first option of the new tab on Enter\", async () => {\n    const execute = vi.fn();\n    const { user } = setup({\n      options: [\n        { execute, label: \"Home\", tab: \"Pages\" },\n        { label: \"Settings\", tab: \"Pages\" },\n        { label: \"Ada Lovelace\", tab: \"People\" },\n      ],\n    });\n\n    await user.click(await screen.findByRole(\"combobox\"));\n    await user.keyboard(\"{ArrowDown}{ArrowDown}{ArrowRight}{Enter}\");\n\n    expect(execute).toHaveBeenCalledTimes(1);\n  });\n\n  it(\"should keep a picked tab that has no options and offer to search all\", async () => {\n    const { user } = setup({\n      options: [{ label: \"Home\", tab: \"Pages\" }],\n    });\n\n    await user.click(await screen.findByRole(\"tab\", { name: \"People\" }));\n\n    expect(screen.getByRole(\"tab\", { name: \"People\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n    expect(screen.getByText(\"No results in People.\")).toBeInTheDocument();\n\n    await user.click(\n      screen.getByRole(\"button\", { hidden: true, name: \"Search all\" }),\n    );\n\n    expect(screen.getByRole(\"tab\", { name: \"All\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n    expect(\n      screen.getAllByRole(\"option\").map((option) => option.textContent),\n    ).toEqual([\"Home\"]);\n  });\n\n  it(\"should load the options of the picked tab when controlled\", async () => {\n    function App() {\n      const [tab, setTab] = useState<null | string>(null);\n      return (\n        <Spotlight\n          defaultOpen\n          onTabChange={setTab}\n          options={\n            tab === \"People\"\n              ? [{ label: \"Ada Lovelace\", tab: \"People\" }]\n              : [{ label: \"Home\", tab: \"Pages\" }]\n          }\n          tab={tab}\n          tabs={[\"Pages\", \"People\"]}\n        >\n          <SpotlightContent />\n        </Spotlight>\n      );\n    }\n    const { user } = render(<App />);\n\n    await user.click(await screen.findByRole(\"tab\", { name: \"People\" }));\n\n    expect(\n      screen.getAllByRole(\"option\").map((option) => option.textContent),\n    ).toEqual([\"Ada Lovelace\"]);\n  });\n\n  it(\"should describe the arrow keys on the search input\", async () => {\n    setup();\n\n    expect(await screen.findByRole(\"combobox\")).toHaveAccessibleDescription(\n      \"Left and Right arrows switch tabs.\",\n    );\n  });\n});\n"
+      "source": "import { type ComponentPropsWithoutRef, useState } from \"react\";\nimport { describe, expect, it, vi } from \"vitest\";\n\nimport { render, screen, waitFor } from \"../../vitest.rtl\";\nimport { Spotlight } from \"./Spotlight\";\nimport { SpotlightContent } from \"./SpotlightContent\";\nimport { SpotlightFooter } from \"./SpotlightFooter\";\n\ndescribe(\"Spotlight component\", () => {\n  function setup(\n    overrides: Partial<ComponentPropsWithoutRef<typeof Spotlight>> = {},\n  ) {\n    return render(\n      <Spotlight\n        defaultOpen\n        options={[\n          { label: \"Home\", tab: \"Pages\" },\n          { label: \"Settings\", tab: \"Pages\" },\n          { label: \"Ada Lovelace\", tab: \"People\" },\n        ]}\n        tabs={[\"Pages\", \"People\"]}\n        {...overrides}\n      >\n        <SpotlightContent />\n      </Spotlight>,\n    );\n  }\n\n  it(\"should show only the options of the picked tab\", async () => {\n    const { user } = setup();\n\n    await user.click(await screen.findByRole(\"tab\", { name: \"People\" }));\n\n    expect(screen.getByRole(\"tab\", { name: \"People\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n    expect(\n      screen.getAllByRole(\"option\").map((option) => option.textContent),\n    ).toEqual([\"Ada Lovelace\"]);\n    expect(screen.getByRole(\"combobox\")).toHaveFocus();\n  });\n\n  it(\"should switch tabs with the arrow keys from the edge of the text\", async () => {\n    const { user } = setup();\n\n    await user.click(await screen.findByRole(\"combobox\"));\n    await user.keyboard(\"{ArrowRight}\");\n    expect(screen.getByRole(\"tab\", { name: \"Pages\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n\n    await user.keyboard(\"se{ArrowLeft}{ArrowLeft}\");\n    expect(screen.getByRole(\"tab\", { name: \"Pages\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n\n    await user.keyboard(\"{ArrowLeft}\");\n    expect(screen.getByRole(\"tab\", { name: \"All\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n  });\n\n  it(\"should run the first option of the new tab on Enter\", async () => {\n    const execute = vi.fn();\n    const { user } = setup({\n      options: [\n        { execute, label: \"Home\", tab: \"Pages\" },\n        { label: \"Settings\", tab: \"Pages\" },\n        { label: \"Ada Lovelace\", tab: \"People\" },\n      ],\n    });\n\n    await user.click(await screen.findByRole(\"combobox\"));\n    await user.keyboard(\"{ArrowDown}{ArrowDown}{ArrowRight}{Enter}\");\n\n    expect(execute).toHaveBeenCalledTimes(1);\n  });\n\n  it(\"should keep a picked tab that has no options and offer to search all\", async () => {\n    const { user } = setup({\n      options: [{ label: \"Home\", tab: \"Pages\" }],\n    });\n\n    await user.click(await screen.findByRole(\"tab\", { name: \"People\" }));\n\n    expect(screen.getByRole(\"tab\", { name: \"People\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n    expect(screen.getByText(\"No results in People.\")).toBeInTheDocument();\n\n    await user.click(\n      screen.getByRole(\"button\", { hidden: true, name: \"Search all\" }),\n    );\n\n    expect(screen.getByRole(\"tab\", { name: \"All\" })).toHaveAttribute(\n      \"aria-selected\",\n      \"true\",\n    );\n    expect(\n      screen.getAllByRole(\"option\").map((option) => option.textContent),\n    ).toEqual([\"Home\"]);\n  });\n\n  it(\"should load the options of the picked tab when controlled\", async () => {\n    function App() {\n      const [tab, setTab] = useState<null | string>(null);\n      return (\n        <Spotlight\n          defaultOpen\n          onTabChange={setTab}\n          options={\n            tab === \"People\"\n              ? [{ label: \"Ada Lovelace\", tab: \"People\" }]\n              : [{ label: \"Home\", tab: \"Pages\" }]\n          }\n          tab={tab}\n          tabs={[\"Pages\", \"People\"]}\n        >\n          <SpotlightContent />\n        </Spotlight>\n      );\n    }\n    const { user } = render(<App />);\n\n    await user.click(await screen.findByRole(\"tab\", { name: \"People\" }));\n\n    expect(\n      screen.getAllByRole(\"option\").map((option) => option.textContent),\n    ).toEqual([\"Ada Lovelace\"]);\n  });\n\n  it(\"should describe the arrow keys on the search input\", async () => {\n    setup();\n\n    expect(await screen.findByRole(\"combobox\")).toHaveAccessibleDescription(\n      \"Left and Right arrows switch tabs.\",\n    );\n  });\n\n  it(\"should remove the last chip with Backspace\", async () => {\n    const onRemove = vi.fn();\n    const { user } = setup({\n      chips: [\n        { key: \"owner\", label: \"Owner: Me\" },\n        { key: \"status\", label: \"Status: Open\", onRemove },\n      ],\n    });\n\n    await screen.findByRole(\"combobox\");\n    await user.keyboard(\"{Backspace}\");\n    expect(onRemove).toHaveBeenCalledTimes(1);\n\n    await user.click(\n      screen.getByRole(\"button\", { name: \"Remove Status: Open\" }),\n    );\n    expect(onRemove).toHaveBeenCalledTimes(2);\n  });\n\n  it(\"should show the open level as a breadcrumb\", async () => {\n    const { user } = setup({\n      options: [\n        {\n          label: \"Switch instance\",\n          subOptions: [{ execute: vi.fn(), label: \"Production\" }],\n          tab: \"Pages\",\n        },\n      ],\n    });\n\n    await screen.findByRole(\"combobox\");\n    await user.keyboard(\"{Enter}\");\n    expect(\n      await screen.findByRole(\"button\", { name: \"Switch instance\" }),\n    ).toBeVisible();\n    expect(\n      screen.getByRole(\"combobox\", { name: \"Switch instance\" }),\n    ).toHaveFocus();\n\n    await user.keyboard(\"{Backspace}\");\n    await waitFor(() =>\n      expect(\n        screen.queryByRole(\"button\", { name: \"Switch instance\" }),\n      ).not.toBeInTheDocument(),\n    );\n    expect(\n      screen.getByRole(\"option\", { name: \"Switch instance\" }),\n    ).toBeVisible();\n  });\n\n  it(\"should report and follow a controlled path\", async () => {\n    const onPathChange = vi.fn();\n    const options = [\n      {\n        key: \"instances\",\n        label: \"Switch instance\",\n        subOptions: [{ execute: vi.fn(), label: \"Production\" }],\n      },\n    ];\n    const { rerender, user } = setup({ onPathChange, options, path: [] });\n\n    await screen.findByRole(\"combobox\");\n    await user.keyboard(\"{Enter}\");\n    expect(onPathChange).toHaveBeenLastCalledWith([\"instances\"]);\n\n    rerender(\n      <Spotlight defaultOpen options={options} path={[\"instances\"]}>\n        <SpotlightContent />\n      </Spotlight>,\n    );\n    expect(\n      await screen.findByRole(\"option\", { name: \"Production\" }),\n    ).toBeVisible();\n  });\n\n  it(\"should open a level with a controlled path\", async () => {\n    function App() {\n      const [path, setPath] = useState<string[]>([]);\n\n      return (\n        <Spotlight\n          defaultOpen\n          onPathChange={setPath}\n          options={[\n            {\n              key: \"instances\",\n              label: \"Switch instance\",\n              subOptions: [{ execute: vi.fn(), label: \"Production\" }],\n            },\n          ]}\n          path={path}\n        >\n          <SpotlightContent />\n        </Spotlight>\n      );\n    }\n    const { user } = render(<App />);\n\n    await screen.findByRole(\"combobox\");\n    await user.keyboard(\"{Enter}\");\n    expect(\n      await screen.findByRole(\"option\", { name: \"Production\" }),\n    ).toBeVisible();\n  });\n\n  it(\"should keep a parent row in the results when it does not flatten\", async () => {\n    const { user } = setup({\n      defaultInputValue: \"inst\",\n      options: [\n        {\n          flattenInSearch: false,\n          label: \"Switch instance\",\n          subOptions: [{ execute: vi.fn(), label: \"Production\" }],\n        },\n      ],\n    });\n\n    expect(await screen.findByRole(\"combobox\")).toHaveValue(\"inst\");\n    expect(\n      screen.getByRole(\"option\", { name: \"Switch instance\" }),\n    ).toBeVisible();\n    expect(\n      screen.queryByRole(\"option\", { name: \"Production\" }),\n    ).not.toBeInTheDocument();\n\n    await user.keyboard(\"{Enter}\");\n    expect(\n      await screen.findByRole(\"option\", { name: \"Production\" }),\n    ).toBeVisible();\n    expect(screen.getByRole(\"combobox\")).toHaveValue(\"\");\n  });\n\n  describe(\"actions\", () => {\n    function setupActions() {\n      const copy = vi.fn();\n      const rename = vi.fn();\n      return {\n        copy,\n        rename,\n        ...setup({\n          options: [\n            {\n              actions: [\n                { execute: copy, label: \"Copy link\" },\n                { execute: rename, label: \"Rename\" },\n              ],\n              execute: vi.fn(),\n              label: \"Spring launch\",\n            },\n          ],\n        }),\n      };\n    }\n\n    it(\"should open the actions panel with Alt+Enter and run an action by number\", async () => {\n      const { rename, user } = setupActions();\n\n      await screen.findByRole(\"combobox\");\n      await user.keyboard(\"{Alt>}{Enter}{/Alt}\");\n      const panel = await screen.findByRole(\"dialog\", {\n        name: \"Actions for Spring launch\",\n      });\n      expect(panel).toHaveTextContent(\"Copy link\");\n      await waitFor(() =>\n        expect(\n          screen.getByRole(\"combobox\", { name: \"Actions for Spring launch\" }),\n        ).toHaveFocus(),\n      );\n\n      await user.keyboard(\"2\");\n      expect(rename).toHaveBeenCalledTimes(1);\n    });\n\n    it(\"should close the panel and send typed text to the search input\", async () => {\n      const { user } = setupActions();\n\n      await screen.findByRole(\"combobox\");\n      await user.keyboard(\"{Alt>}{Enter}{/Alt}\");\n      await screen.findByRole(\"dialog\", { name: \"Actions for Spring launch\" });\n      await user.keyboard(\"s\");\n\n      await waitFor(() =>\n        expect(\n          screen.queryByRole(\"dialog\", { name: \"Actions for Spring launch\" }),\n        ).not.toBeInTheDocument(),\n      );\n      const input = screen.getByRole(\"combobox\");\n      expect(input).toHaveValue(\"s\");\n      expect(input).toHaveFocus();\n    });\n\n    it(\"should close the panel with ArrowLeft\", async () => {\n      const { user } = setupActions();\n\n      await screen.findByRole(\"combobox\");\n      await user.keyboard(\"{Alt>}{Enter}{/Alt}\");\n      await screen.findByRole(\"dialog\", { name: \"Actions for Spring launch\" });\n      await user.keyboard(\"{ArrowLeft}\");\n\n      await waitFor(() =>\n        expect(\n          screen.queryByRole(\"dialog\", { name: \"Actions for Spring launch\" }),\n        ).not.toBeInTheDocument(),\n      );\n      expect(screen.getByRole(\"combobox\")).toHaveFocus();\n    });\n  });\n\n  it(\"should show key hints for the highlighted option\", async () => {\n    const { user } = render(\n      <Spotlight\n        defaultOpen\n        options={[\n          { actions: [{ label: \"Copy link\" }], label: \"Home\", tab: \"Pages\" },\n          { label: \"Settings\", tab: \"Pages\" },\n        ]}\n        tabs={[\"Pages\"]}\n      >\n        <SpotlightContent footer={<SpotlightFooter>Hint</SpotlightFooter>} />\n      </Spotlight>,\n    );\n\n    await screen.findByRole(\"combobox\");\n    expect(screen.getByText(\"Hint\")).toBeVisible();\n    expect(screen.getByText(\"change tab\")).toBeVisible();\n    expect(screen.getByText(\"actions\")).toBeVisible();\n\n    await user.keyboard(\"{ArrowDown}\");\n    expect(screen.queryByText(\"actions\")).not.toBeInTheDocument();\n  });\n\n  it(\"should keep focus in the search input when the tabs addon is pressed\", async () => {\n    const onClick = vi.fn();\n    const { user } = setup({\n      tabsAddon: <button onClick={onClick}>Filter</button>,\n    });\n\n    const input = await screen.findByRole(\"combobox\");\n    await user.click(screen.getByRole(\"button\", { name: \"Filter\" }));\n\n    expect(onClick).toHaveBeenCalledTimes(1);\n    expect(input).toHaveFocus();\n  });\n});\n"
     },
     "Tabs": {
       "components": ["Tabs"],

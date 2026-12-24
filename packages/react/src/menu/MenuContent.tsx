@@ -2,6 +2,7 @@ import { useComposedRefs } from "@radix-ui/react-compose-refs";
 import {
   type ComponentPropsWithoutRef,
   forwardRef,
+  type ReactNode,
   useEffect,
   useRef,
 } from "react";
@@ -15,6 +16,7 @@ import { useCommandContext } from "../command/internals";
 import { useMessages } from "../locale";
 import { Spinner } from "../spinner";
 import { VisuallyHidden } from "../visually-hidden";
+import { MenuActionPanel } from "./MenuActionPanel";
 import { useMenuContext } from "./MenuContext";
 import { MenuDialogContent } from "./MenuDialogContent";
 import { MenuInput } from "./MenuInput";
@@ -27,7 +29,12 @@ export type MenuContentProps = ExcludeProps<
   ComponentPropsWithoutRef<typeof DialogContent> &
     ComponentPropsWithoutRef<typeof PopoverContent>,
   "size"
->;
+> & {
+  /**
+   * Content shown under the list, such as `SpotlightFooter`.
+   */
+  footer?: ReactNode;
+};
 
 /**
  * Menu content rendered in a portal with absolute positioning.
@@ -38,7 +45,7 @@ export type MenuContentProps = ExcludeProps<
  * @group Menu
  */
 export const MenuContent = forwardRef<HTMLDivElement, MenuContentProps>(
-  ({ children, onPointerDown, ...props }, outerRef) => {
+  ({ children, footer, onPointerDown, ...props }, outerRef) => {
     const innerRef = useRef<HTMLDivElement>(null);
     const ref = useComposedRefs(innerRef, outerRef);
 
@@ -70,10 +77,13 @@ export const MenuContent = forwardRef<HTMLDivElement, MenuContentProps>(
         : null;
 
     useEffect(() => {
-      innerRef.current?.animate([{ scale: 1 }, { scale: 0.97 }, { scale: 1 }], {
-        duration: 150,
-      });
-    }, [activeItemStack]);
+      innerRef.current?.animate?.(
+        [{ scale: 1 }, { scale: 0.97 }, { scale: 1 }],
+        {
+          duration: 150,
+        },
+      );
+    }, [activeItemStack.length]);
 
     return (
       <Comp
@@ -138,6 +148,8 @@ export const MenuContent = forwardRef<HTMLDivElement, MenuContentProps>(
         >
           {children}
         </MenuListbox>
+        {footer}
+        <MenuActionPanel />
       </Comp>
     );
   },

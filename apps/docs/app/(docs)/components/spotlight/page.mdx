@@ -22,13 +22,14 @@ Use `Spotlight` for a global search or command palette. It opens with Cmd/Ctrl+K
 import {
   Spotlight,
   SpotlightContent,
+  SpotlightFooter,
   SpotlightTrigger,
 } from "@optiaxiom/react/unstable";
 
 export default () => (
   <Spotlight>
     <SpotlightTrigger />
-    <SpotlightContent />
+    <SpotlightContent footer={<SpotlightFooter />} />
   </Spotlight>
 );
 ```
@@ -41,11 +42,43 @@ To load results for the picked tab yourself, such as from a server that searches
 
 <Demo component="spotlight/tabs-usage" />
 
+Use `tabsAddon` to show content at the start of the tab row, such as a filter button. Pressing it keeps focus in the search input.
+
 ### Recent items
 
 Use the `visible` callback on options to show recent items while the search input is empty, and search results once the user types.
 
 <Demo component="spotlight/recent-usage" />
+
+### Chips
+
+Use `chips` to show applied filters before the search text. A chip with `onRemove` shows a remove button, and Backspace in an empty input removes the last chip.
+
+When `tabs` or `chips` are set, an open level shows as a breadcrumb in the input. Click a breadcrumb or press Backspace to go back.
+
+<Demo component="spotlight/chips-usage" />
+
+### Levels
+
+An option with `subOptions` opens a level. Use `path` and `onPathChange` to control the open levels: `path` holds the keys of the open options, from the root down. Spotlight resets the path each time it opens.
+
+While the user types, sub-options show in the results. Set `flattenInSearch: false` on an option to keep only the option itself in the results. Opening it clears the search text.
+
+Use `defaultInputValue` to start the search input with text each time Spotlight opens.
+
+### Actions
+
+Use `actions` on an option to give it secondary actions. Alt+Enter or the option's "…" button opens the actions in a panel next to the option. In the panel, ↑ and ↓ move, Enter or `1`–`9` runs an action, and Esc or ← returns to the list.
+
+Use `shortcut` on an option to show a key hint at the end of the row.
+
+<Demo component="spotlight/actions-usage" />
+
+### Footer
+
+Pass `SpotlightFooter` to the `footer` prop of `SpotlightContent` to show key hints under the list. The hints change with the highlighted option, and children show before the built-in hints.
+
+<Demo component="spotlight/footer-usage" />
 
 ### Responsive trigger
 
@@ -70,6 +103,10 @@ A `Spotlight` can have more than one `SpotlightTrigger`. Leave out `children` (a
 ### SpotlightContent
 
 <PropsTable component="SpotlightContent" />
+
+### SpotlightFooter
+
+<PropsTable component="SpotlightFooter" />
 
 ## Changelog
 

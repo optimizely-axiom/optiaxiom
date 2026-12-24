@@ -9,6 +9,12 @@ import type { useTimeout } from "../hooks";
 
 export type CommandOption = {
   /**
+   * Secondary actions for this option, shown in a panel that opens with
+   * Alt+Enter or the option's "…" button. An option cannot have both
+   * `actions` and `subOptions`.
+   */
+  actions?: CommandOption[];
+  /**
    * Images, icons, or avatars to be displayed before the item label.
    */
   addon?:
@@ -46,6 +52,12 @@ export type CommandOption = {
    * Shows an external link icon and sets the correct rel/target attributes if `href` is also passed.
    */
   external?: boolean;
+  /**
+   * Set to `false` to keep the sub-options of this option out of the
+   * results while the user types. The option itself still matches by its
+   * label, and opening it clears the search text.
+   */
+  flattenInSearch?: boolean;
   /**
    * Group item belongs to.
    */
@@ -86,6 +98,10 @@ export type CommandOption = {
    * Return true if item needs to be marked as selected.
    */
   selected?: (() => boolean) | boolean;
+  /**
+   * Key hint shown at the end of the item.
+   */
+  shortcut?: string;
   /**
    * Exclude this item from match scoring. Menu sorts matching items by how
    * closely their label (or `keywords`) matches the typed text; set this on
