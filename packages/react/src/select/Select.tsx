@@ -21,7 +21,6 @@ import { useSurface } from "../surface";
 import { useSuggestions } from "../surface/internals";
 import { type SelectOption, SelectProvider } from "./SelectContext";
 import { SelectHiddenSelect } from "./SelectHiddenSelect";
-import { useObserveReset } from "./useObserveReset";
 
 export type SelectProps = {
   children?: ReactNode;
@@ -140,7 +139,6 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
       },
       prop: value,
     });
-    useObserveReset(innerRef, setShadowValue);
     const [ref, forceValueChange] = useObserveValue(
       innerRef,
       outerRef,

@@ -1,5 +1,11 @@
 import { useComposedRefs } from "@radix-ui/react-compose-refs";
-import { type Ref, type RefObject, useCallback, useRef } from "react";
+import {
+  type Ref,
+  type RefObject,
+  useCallback,
+  useEffect,
+  useRef,
+} from "react";
 
 import { useEvent } from "./useEvent";
 
@@ -11,6 +17,9 @@ import { useEvent } from "./useEvent";
  * the element attaches, ahead of the consumer's ref. An effect would start too
  * late: react-hook-form writes `defaultValues` from its own ref callback,
  * before effects run.
+ *
+ * A form reset restores the element's default without calling its value
+ * setter, so the hook sets that default too.
  */
 export const useObserveValue = <T extends HTMLInputElement | HTMLSelectElement>(
   innerRef: RefObject<T>,
@@ -33,6 +42,22 @@ export const useObserveValue = <T extends HTMLInputElement | HTMLSelectElement>(
   );
   const ref = useComposedRefs(innerRef, observeRef, outerRef);
 
+  useEffect(() => {
+    const owner = innerRef.current?.ownerDocument ?? globalThis.document;
+    // At the document, not the form: the element can remount or change forms
+    // without this effect running again.
+    const onReset = (event: Event) => {
+      const element = innerRef.current;
+      if (element && !event.defaultPrevented && element.form === event.target) {
+        // `reset` fires before the form restores its values, so read the
+        // default it restores.
+        onValue(defaultValueOf(element));
+      }
+    };
+    owner.addEventListener("reset", onReset);
+    return () => owner.removeEventListener("reset", onReset);
+  }, [innerRef, onValue]);
+
   const forceValueChange = (value: string) => {
     if (!innerRef.current) {
       return;
@@ -44,6 +69,12 @@ export const useObserveValue = <T extends HTMLInputElement | HTMLSelectElement>(
 
   return [ref, forceValueChange] as const;
 };
+
+const defaultValueOf = (element: HTMLInputElement | HTMLSelectElement) =>
+  "options" in element
+    ? (Array.from(element.options).find((option) => option.defaultSelected)
+        ?.value ?? "")
+    : element.defaultValue;
 
 const observe = (
   input: HTMLInputElement | HTMLSelectElement,
