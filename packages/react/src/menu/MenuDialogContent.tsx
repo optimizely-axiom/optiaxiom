@@ -4,11 +4,14 @@ import { type ComponentPropsWithoutRef, forwardRef } from "react";
 
 import type { MenuContent } from "./MenuContent";
 
+import { Box } from "../box";
+import { useCommandContext } from "../command/internals";
 import { DialogContent } from "../dialog";
 import { useFieldContext } from "../field/internals";
 import { useMessages } from "../locale";
 import { VisuallyHidden } from "../visually-hidden";
-import { useMenuContext } from "./MenuContext";
+import { hasItemActions, useMenuContext } from "./MenuContext";
+import { useMenuSubContext } from "./MenuSubContext";
 
 import * as styles from "./MenuDialogContent.css";
 
@@ -37,7 +40,16 @@ export const MenuDialogContent = forwardRef<
     const { labelId: fieldLabelId } = useFieldContext(
       "@optiaxiom/react/MenuDialogContent",
     );
-    const { triggerRef } = useMenuContext("@optiaxiom/react/MenuDialogContent");
+    const { size, triggerRef } = useMenuContext(
+      "@optiaxiom/react/MenuDialogContent",
+    );
+    const { highlightedItem } = useCommandContext(
+      "@optiaxiom/react/MenuDialogContent",
+    );
+    const { open } = useMenuSubContext("@optiaxiom/react/MenuDialogContent");
+    // The only popover the dialog opens is a row's actions, and MenuListbox
+    // unmounts it once the highlighted row has none.
+    const actionsOpen = open && hasItemActions(highlightedItem, size);
     const labelId = useId();
     const messages = useMessages();
 
@@ -48,10 +60,11 @@ export const MenuDialogContent = forwardRef<
           // Allow light dismiss of menu by passing an empty method
         }}
         ref={ref}
-        {...styles.content({}, className)}
+        {...styles.content({ receded: actionsOpen }, className)}
         {...props}
       >
         {children}
+        <Box {...styles.scrim({ visible: actionsOpen })} />
 
         <VisuallyHidden asChild>
           <h2 id={labelId}>{ariaLabel || messages["Menu"]}</h2>

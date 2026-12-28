@@ -18,6 +18,8 @@ import { MenuListbox } from "./MenuListbox";
 import { MenuSubProvider, useMenuSubContext } from "./MenuSubContext";
 import { MenuSubInput } from "./MenuSubInput";
 
+import * as styles from "./MenuDialogContent.css";
+
 export type MenuSubContentProps = ExcludeProps<
   BoxProps<typeof PopoverContent>,
   "alignOffset" | "maxH" | "maxW" | "minW" | "sideOffset"
@@ -29,6 +31,7 @@ export const MenuSubContent = forwardRef<HTMLDivElement, MenuSubContentProps>(
       onSelect,
       setFocusVisible,
       setOpen: setRootMenuOpen,
+      size,
     } = useMenuContext("@optiaxiom/react/MenuSubContent");
     const {
       highlightedItem: item,
@@ -39,6 +42,7 @@ export const MenuSubContent = forwardRef<HTMLDivElement, MenuSubContentProps>(
       contentRef: parentContentRef,
       inputRef: parentInputRef,
       itemRef: parentItemRef,
+      setOpen,
     } = useMenuSubContext("@optiaxiom/react/MenuSubContent");
     const { open, presence } = usePopoverContext(
       "@optiaxiom/react/MenuSubContent",
@@ -77,13 +81,54 @@ export const MenuSubContent = forwardRef<HTMLDivElement, MenuSubContentProps>(
       };
     }, [itemKey]);
 
+    // In the dialog, actions anchor to the row's …: the row spans the
+    // dialog, so beside it neither side fits and the card can't flip.
+    //
+    // The dialog recedes while the actions are open, so report where the
+    // button ends up: the card lands in place on its first frame and picks its
+    // side from the final geometry.
+    const anchorRef = useMemo(
+      () => ({
+        current: {
+          getBoundingClientRect: () => {
+            const button =
+              size === "lg" &&
+              parentItemRef.current?.querySelector("[data-row-actions]");
+            const dialog =
+              button && button.closest<HTMLElement>('[role="dialog"]');
+            if (!button || !dialog) {
+              return (
+                parentItemRef.current?.getBoundingClientRect() ?? new DOMRect()
+              );
+            }
+
+            // Scaling about the dialog's top center leaves that point fixed,
+            // so it can be read at any point in the transition.
+            const rect = button.getBoundingClientRect();
+            const frame = dialog.getBoundingClientRect();
+            const originX = frame.left + frame.width / 2;
+            const originY = frame.top;
+            const current = Number(getComputedStyle(dialog).scale) || 1;
+            const ratio = styles.recedeScale / current;
+            return new DOMRect(
+              originX + (rect.left - originX) * ratio,
+              originY + (rect.top - originY) * ratio,
+              rect.width * ratio,
+              rect.height * ratio,
+            );
+          },
+        },
+      }),
+      [parentItemRef, size],
+    );
+
     if (!item || !(open || presence)) {
       return null;
     }
 
     return (
       <>
-        <PopoverAnchor virtualRef={parentItemRef} />
+        <PopoverAnchor virtualRef={anchorRef} />
         <PopoverContent
           align={align}
           alignOffset={item.subOptionsInputVisible ? -46 : -4}
@@ -94,7 +139,15 @@ export const MenuSubContent = forwardRef<HTMLDivElement, MenuSubContentProps>(
             event.preventDefault();
             parentInputRef.current?.focus();
           }}
-          onEscapeKeyDown={() => setRootMenuOpen(false)}
+          onEscapeKeyDown={(event) => {
+            // In the dialog, Escape closes only the actions.
+            if (size === "lg") {
+              event.preventDefault();
+              setOpen(false);
+              return;
+            }
+            setRootMenuOpen(false);
+          }}
           onPointerDown={(event) => {
             if (event.defaultPrevented) {
               return;
@@ -126,7 +179,9 @@ export const MenuSubContent = forwardRef<HTMLDivElement, MenuSubContentProps>(
           p="4"
           ref={ref}
           side={side}
-          sideOffset={0}
+          // In the dialog the card covers the row's … (size sm, 24px) on
+          // whichever side it opens.
+          sideOffset={size === "lg" ? -24 : 0}
           {...props}
         >
           <VisuallyHidden asChild>
@@ -152,6 +207,10 @@ export const MenuSubContent = forwardRef<HTMLDivElement, MenuSubContentProps>(
                 return;
               }
 
+              // Typing searches the parent list, which closes a row's actions.
+              if (size === "lg") {
+                setOpen(false);
+              }
               parentInputRef.current?.focus();
               setParentInputValue(inputValue);
             }}

@@ -6,6 +6,7 @@ const messages: Messages = {
   "(last page)": "(última página)",
   Accept: "Aceptar",
   All: "Todo",
+  "Alt+Enter shows more actions.": "Use Alt+Intro para ver más acciones.",
   "App companion suggestion": "Sugerencia del asistente de la aplicación",
   Away: "Ausente",
   Bold: "Negrita",

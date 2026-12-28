@@ -37,3 +37,20 @@ export const [MenuProvider, useMenuContext] = createContext<{
   tabsVisible: boolean;
   triggerRef: RefObject<HTMLButtonElement>;
 }>("@optiaxiom/react/Menu");
+
+/**
+ * Whether a row shows its sub-options as actions beside it. In the dialog, a
+ * row that runs or links somewhere keeps doing that on Enter, so its
+ * sub-options open as actions instead of a sub-menu.
+ */
+export function hasItemActions(
+  item: CommandOption | undefined,
+  size: ReturnType<typeof useMenuContext>["size"],
+) {
+  return (
+    size === "lg" &&
+    !!item &&
+    !!(item.execute || item.href) &&
+    (typeof item.subOptions === "function" || !!item.subOptions?.length)
+  );
+}
