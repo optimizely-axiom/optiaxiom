@@ -44,6 +44,10 @@ export default {
     viewport: {
       options: {
         ...MINIMAL_VIEWPORTS,
+        desktop: {
+          name: "Desktop (1440px)",
+          styles: { height: "900px", width: "1440px" },
+        },
         // WCAG 1.4.10 Reflow: a 1280px window at 400% zoom.
         reflow: {
           name: "Reflow (320px)",

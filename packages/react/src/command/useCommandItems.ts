@@ -70,7 +70,7 @@ export const useCommandItems = ({
     const callback =
       (parentOption?: CommandOption) =>
       (item: CommandOption): CommandOption[] => {
-        return item.subOptions && substring
+        return item.subOptions && substring && item.flattenInSearch !== false
           ? resolveItemProperty(item.subOptions, { inputValue }).flatMap(
               callback(item),
             )

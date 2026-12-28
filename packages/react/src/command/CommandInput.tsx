@@ -11,16 +11,21 @@ import { Input } from "../input";
 import { SurfaceProvider } from "../surface";
 import { resolveItemProperty, useCommandContext } from "./CommandContext";
 
-export type CommandInputProps = ComponentPropsWithoutRef<typeof Input>;
+export type CommandInputProps = ComponentPropsWithoutRef<typeof Input> & {
+  /**
+   * The text the input starts with when it mounts.
+   */
+  initialValue?: string;
+};
 
 export const CommandInput = forwardRef<HTMLInputElement, CommandInputProps>(
-  ({ onBlur, onKeyDown, size, ...props }, ref) => {
+  ({ initialValue = "", onBlur, onKeyDown, size, ...props }, ref) => {
     const { downshift, highlightedItem, highlightedItemRef, setInputValue } =
       useCommandContext("@optiaxiom/react/CommandInput");
-    const setInputValueStable = useEvent(setInputValue);
+    const resetInputValue = useEvent(() => setInputValue(initialValue));
     useEffect(() => {
-      setInputValueStable("");
-    }, [setInputValueStable]);
+      resetInputValue();
+    }, [resetInputValue]);
 
     const preventDownshiftBlurRef = useRef(false);
 
