@@ -34,6 +34,8 @@ incomplete. This is the most commonly missed step — check for it on every revi
   `@optiaxiom/globals`, `@optiaxiom/icons`, `@optiaxiom/proteus`, `@optiaxiom/mcp`,
   `@optiaxiom/codemod`. (`@optiaxiom/shared` is private — no changeset.)
 - A change to a component often needs entries for **both** `react` and `web-components`.
+- A change to `packages/mcp/src/data.json` needs an `@optiaxiom/mcp` changeset in the same commit:
+  the MCP does not depend on `react`, so nothing else republishes it.
 - Semver (the repo is past v1): `patch` = fixes, `minor` = backwards-compatible features,
   `major` = breaking changes.
 - Write the summary for **consumers**, present tense and specific ("added `X` to `Y` via `prop`"),
