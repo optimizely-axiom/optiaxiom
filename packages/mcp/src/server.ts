@@ -26,7 +26,7 @@ const testHelperNote = `These tests use the repo's custom render helper, importe
 1. \`render()\` automatically wraps the tree in \`AxiomProvider\` — Axiom components rely on this context, so never wrap them yourself.
 2. \`render()\` returns \`{ user }\` (a configured \`userEvent\` instance) in addition to the usual RTL result — use \`const { user } = render(...)\` for interactions instead of calling \`userEvent.setup()\`.
 Everything else (\`screen\`, \`waitFor\`, queries, matchers) is re-exported from @testing-library/react. Prefer role/name queries (getByRole("alert"), getByRole("button", { name: "close" })) to assert accessibility, mirroring these examples.
-To set up tests in an app that uses Axiom (Jest or Vitest, jsdom or happy-dom), call get_guides({ names: "test-environments" }): it covers wrapping in AxiomProvider, turning off animations, \`cleanup\` from @optiaxiom/react/testing between tests, and the stubs jsdom needs. Don't mock Axiom components: render them and query by role as these tests do.`;
+To set up tests in an app that uses Axiom (Jest or Vitest, jsdom or happy-dom), call get_guides({ names: "testing" }): it covers wrapping in AxiomProvider, turning off animations, \`cleanup\` from @optiaxiom/react/testing between tests, and the stubs jsdom needs. Don't mock Axiom components: render them and query by role as these tests do.`;
 
 const reactVersion = process.env.REACT_VERSION;
 
@@ -250,7 +250,7 @@ Examples:
     {
       description: `Get vetted reference test files for Axiom components. When the user asks to write, generate, add, or fix a test / spec / *.spec.tsx / *.test.tsx for any Axiom component, refer to this to follow the repo's established conventions instead of generic React Testing Library habits.
 
-These reference tests show how this repo renders components, queries them by role and accessible name, and asserts accessibility (ARIA roles, labels) and interactions. The response also includes a note explaining the custom \`vitest.rtl\` render helper the tests rely on (auto-wraps in AxiomProvider and returns a \`user\` for interactions) — match it when writing new tests. For test setup in an app (providers, animations, cleanup, jsdom stubs) or locating components in Playwright tests, use get_guides({ names: "test-environments" }).
+These reference tests show how this repo renders components, queries them by role and accessible name, and asserts accessibility (ARIA roles, labels) and interactions. The response also includes a note explaining the custom \`vitest.rtl\` render helper the tests rely on (auto-wraps in AxiomProvider and returns a \`user\` for interactions) — match it when writing new tests. For test setup in an app (providers, animations, cleanup, jsdom stubs) or locating components in Playwright tests, use get_guides({ names: "testing" }).
 
 Examples:
   get_tests({ components: "Menu" }) → the Menu spec: open, pick by click or keyboard, filter

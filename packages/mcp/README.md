@@ -214,7 +214,7 @@ Search for icons from the `@optiaxiom/icons` package.
 
 ### `get_tests`
 
-Get vetted reference test files showing the repo's testing conventions (the custom `vitest.rtl` render helper, role/name queries, accessibility assertions). For end-to-end (Playwright) locators, the description points callers at `get_guides({ names: "test-environments" })`.
+Get vetted reference test files showing the repo's testing conventions (the custom `vitest.rtl` render helper, role/name queries, accessibility assertions). For end-to-end (Playwright) locators, the description points callers at `get_guides({ names: "testing" })`.
 
 **Parameters:**
 
@@ -233,7 +233,7 @@ Get setup, configuration, and integration guides for the Axiom Design System.
 
 **Returns:** When `names` is omitted, the list of available guides (name + title). When `names` is provided, the markdown content for each requested guide, plus the full list of available guide names so an invalid name self-corrects.
 
-The available guides are derived at build time from the `guides` section of the docs nav manifest (`apps/docs/app/_meta.global.tsx`) — every page listed there is surfaced automatically (separators, hidden pages, and a small exclusion list are skipped). At time of writing: `getting-started`, `css-imports`, `colors`, `design-tokens`, `typography`, `fonts`, `icons`, `responsive-styles`, `css-layers`, `nested-overlays`, `module-federation`, `test-environments`, `group-migration`. Run `get_guides()` for the current list.
+The available guides are derived at build time from the `guides` section of the docs nav manifest (`apps/docs/app/_meta.global.tsx`) — every page listed there is surfaced automatically (separators, hidden pages, and a small exclusion list are skipped). At time of writing: `getting-started`, `css-imports`, `colors`, `design-tokens`, `typography`, `fonts`, `icons`, `responsive-styles`, `css-layers`, `nested-overlays`, `module-federation`, `testing`, `group-migration`. Run `get_guides()` for the current list.
 
 The docs **`props/`** section (one page per style prop) is not surfaced — resolved values are served by `get_tokens` instead. When a guide is surfaced, its `<Demo>` examples are inlined as fenced code blocks and its `<Scale>` value tables are dropped.
 
