@@ -2,4 +2,4 @@
 "@optiaxiom/mcp": patch
 ---
 
-renamed the Test Environments guide to Testing
+renamed the `test-environments` guide to `testing`
