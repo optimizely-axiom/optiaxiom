@@ -13,15 +13,9 @@ import {
 import { Button } from "../button";
 import { Calendar } from "../calendar";
 import { useFieldContext } from "../field/internals";
-import { useObserveValue } from "../hooks";
+import { useObserveValue, useResponsiveMatches } from "../hooks";
 import { Input } from "../input";
 import { useMessages } from "../locale";
-import {
-  Popover,
-  PopoverAnchor,
-  PopoverContent,
-  PopoverTrigger,
-} from "../popover";
 import {
   type ExcludeProps,
   type ExtendProps,
@@ -30,6 +24,13 @@ import {
   toPlainDateTime,
 } from "../utils";
 import { VisuallyHidden } from "../visually-hidden";
+import { DateInputAnchor } from "./DateInputAnchor";
+import { DateInputBody } from "./DateInputBody";
+import { DateInputContent } from "./DateInputContent";
+import { DateInputProvider } from "./DateInputContext";
+import { DateInputFooter } from "./DateInputFooter";
+import { DateInputPopover } from "./DateInputPopover";
+import { DateInputTrigger } from "./DateInputTrigger";
 
 import * as styles from "./DateInput.css";
 
@@ -112,6 +113,9 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
     );
     const labelId = useId();
     const messages = useMessages();
+    // Phones get the calendar in a dialog: a popover under the field leaves
+    // little room for it.
+    const popover = useResponsiveMatches({ base: false, sm: true });
 
     const [open, setOpen] = useState(false);
     const hasInteractedOutsideRef = useRef(false);
@@ -141,139 +145,154 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
     const minDate = min ? toInstant(min) : undefined;
 
     return (
-      <Popover onOpenChange={setOpen} open={!disabled && open}>
-        <PopoverAnchor>
-          <Input
-            addonAfter={
-              value &&
-              !props.readOnly &&
-              !props.required && (
-                <Button
-                  appearance="subtle"
-                  aria-label={messages["Clear"]}
-                  icon={<IconXmark />}
-                  onPointerDown={(event) => {
-                    event.preventDefault();
-                    forceValueChange("");
+      <DateInputProvider popover={popover}>
+        <DateInputPopover onOpenChange={setOpen} open={!disabled && open}>
+          <DateInputAnchor>
+            <Input
+              addonAfter={
+                value &&
+                !props.readOnly &&
+                !props.required && (
+                  <Button
+                    appearance="subtle"
+                    aria-label={messages["Clear"]}
+                    icon={<IconXmark />}
+                    onPointerDown={(event) => {
+                      event.preventDefault();
+                      forceValueChange("");
+                    }}
+                    tabIndex={-1}
+                    {...styles.clear()}
+                  />
+                )
+              }
+              addonBefore={
+                <DateInputTrigger
+                  aria-label={messages["Show date picker"]}
+                  asChild
+                  onClick={(event) => {
+                    if (props.readOnly) {
+                      event.preventDefault();
+                    }
                   }}
-                  tabIndex={-1}
-                  {...styles.clear()}
-                />
-              )
-            }
-            addonBefore={
-              <PopoverTrigger
-                aria-label={messages["Show date picker"]}
-                asChild
-                onClick={(event) => {
-                  if (props.readOnly) {
-                    event.preventDefault();
-                  }
-                }}
-                ref={pickerRef}
-                role="img"
-                {...styles.picker()}
-              >
-                <IconCalendar />
-              </PopoverTrigger>
-            }
-            asChild
-            disabled={disabled}
-            max={max}
-            min={min}
-            onChange={(event) => {
-              onChange?.(event);
-              setValue(event.target.value);
-            }}
-            onClick={(e) => {
-              if (
-                globalThis.CSS?.supports?.("selector(::-webkit-datetime-edit)")
-              ) {
-                e.preventDefault();
+                  ref={pickerRef}
+                  role="img"
+                  {...styles.picker()}
+                >
+                  <IconCalendar />
+                </DateInputTrigger>
               }
-            }}
-            onKeyDown={(e) => {
-              if (
-                globalThis.CSS?.supports?.("selector(::-webkit-datetime-edit)")
-              ) {
-                if (e.key === " ") {
+              asChild
+              disabled={disabled}
+              max={max}
+              min={min}
+              onChange={(event) => {
+                onChange?.(event);
+                setValue(event.target.value);
+              }}
+              onClick={(e) => {
+                if (
+                  globalThis.CSS?.supports?.(
+                    "selector(::-webkit-datetime-edit)",
+                  )
+                ) {
                   e.preventDefault();
-                  if (!props.readOnly) {
-                    setOpen(true);
-                  }
-                } else if (e.key === "Escape") {
-                  e.preventDefault();
-                  setOpen(false);
                 }
-              }
-            }}
-            ref={ref}
-            step={step}
-            type={type}
-            {...styles.date({}, className)}
-            {...props}
-          >
-            <input {...styles.input()} />
-          </Input>
-        </PopoverAnchor>
-        <PopoverContent
-          aria-labelledby={clsx(labelId, fieldLabelId)}
-          gap="8"
-          onCloseAutoFocus={(event) => {
-            if (hasInteractedOutsideRef.current) {
+              }}
+              onKeyDown={(e) => {
+                if (
+                  globalThis.CSS?.supports?.(
+                    "selector(::-webkit-datetime-edit)",
+                  )
+                ) {
+                  if (e.key === " ") {
+                    e.preventDefault();
+                    if (!props.readOnly) {
+                      setOpen(true);
+                    }
+                  } else if (e.key === "Escape") {
+                    e.preventDefault();
+                    setOpen(false);
+                  }
+                }
+              }}
+              ref={ref}
+              step={step}
+              type={type}
+              {...styles.date({}, className)}
+              {...props}
+            >
+              <input {...styles.input()} />
+            </Input>
+          </DateInputAnchor>
+          <DateInputContent
+            aria-labelledby={clsx(labelId, fieldLabelId)}
+            onCloseAutoFocus={(event) => {
+              // Read and cleared on every close, so a click outside a popover
+              // never carries over to a dialog after the breakpoint flips.
+              const interactedOutside = hasInteractedOutsideRef.current;
               hasInteractedOutsideRef.current = false;
-            } else {
-              event.preventDefault();
-              innerRef.current?.focus();
-            }
-          }}
-          onInteractOutside={(event) => {
-            if (!(
-              event.target instanceof Node &&
-              pickerRef.current?.contains(event.target)
-            )) {
-              hasInteractedOutsideRef.current = true;
-            }
-          }}
-        >
-          <VisuallyHidden asChild id={labelId}>
-            <h2>{messages["Calendar"]}</h2>
-          </VisuallyHidden>
-          <Calendar
-            holiday={holiday}
-            max={maxDate}
-            min={minDate}
-            onValueChange={(date) => {
-              if (!date) {
+              if (popover && interactedOutside) {
                 return;
               }
 
-              forceValueChange(
-                type === "datetime-local"
-                  ? toPlainDateTime(date)
-                  : toPlainDate(date),
-              );
-              if (type === "date") {
-                setOpen(false);
+              event.preventDefault();
+              innerRef.current?.focus();
+            }}
+            onInteractOutside={(event) => {
+              if (!(
+                event.target instanceof Node &&
+                pickerRef.current?.contains(event.target)
+              )) {
+                hasInteractedOutsideRef.current = true;
               }
             }}
-            placeholder={placeholder}
-            step={step}
-            type={type}
-            value={instant}
-            weekend={weekend}
-          />
-          {type === "datetime-local" && (
-            <Button
-              flex="none"
-              justifyContent="center"
-              onClick={() => setOpen(false)}
-            >
-              {messages["Done"]}
-            </Button>
-          )}
-        </PopoverContent>
-      </Popover>
+          >
+            <VisuallyHidden asChild id={labelId}>
+              <h2>{messages["Calendar"]}</h2>
+            </VisuallyHidden>
+            <DateInputBody>
+              <Calendar
+                holiday={holiday}
+                max={maxDate}
+                min={minDate}
+                onValueChange={(date) => {
+                  if (!date) {
+                    return;
+                  }
+
+                  forceValueChange(
+                    type === "datetime-local"
+                      ? toPlainDateTime(date)
+                      : toPlainDate(date),
+                  );
+                  if (type === "date") {
+                    setOpen(false);
+                  }
+                }}
+                placeholder={placeholder}
+                step={step}
+                type={type}
+                value={instant}
+                weekend={weekend}
+              />
+            </DateInputBody>
+            {/* The dialog always gets one: a modal needs a visible way out. */}
+            {(type === "datetime-local" || !popover) && (
+              <DateInputFooter>
+                <Button
+                  appearance={popover ? "default" : "primary"}
+                  flex="none"
+                  justifyContent="center"
+                  onClick={() => setOpen(false)}
+                >
+                  {messages["Done"]}
+                </Button>
+              </DateInputFooter>
+            )}
+          </DateInputContent>
+        </DateInputPopover>
+      </DateInputProvider>
     );
   },
 );
