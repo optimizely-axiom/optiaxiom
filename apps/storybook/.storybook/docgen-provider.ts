@@ -38,22 +38,27 @@ export const createDocgenProvider: DocgenWorkerModule["createDocgenProvider"] =
         : component;
     };
 
-    return (next) => async (input) => {
-      const payload = await next(input);
-      return (
-        payload && {
-          ...filter(payload),
-          ...(payload.subcomponents && {
-            subcomponents: Object.fromEntries(
-              Object.entries(payload.subcomponents).map(([key, sub]) => [
-                key,
-                filter(sub),
-              ]),
-            ),
-          }),
+    return (next) => async (inputs) =>
+      (await next(inputs)).map((result) => {
+        if (result.status === "rejected" || !result.value) {
+          return result;
         }
-      );
-    };
+        const payload = result.value;
+        return {
+          ...result,
+          value: {
+            ...filter(payload),
+            ...(payload.subcomponents && {
+              subcomponents: Object.fromEntries(
+                Object.entries(payload.subcomponents).map(([key, sub]) => [
+                  key,
+                  filter(sub),
+                ]),
+              ),
+            }),
+          },
+        };
+      });
   };
 
 /**
