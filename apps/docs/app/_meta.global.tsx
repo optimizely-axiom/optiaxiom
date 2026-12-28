@@ -50,7 +50,7 @@ export default {
       "css-imports": "CSS Imports",
       fonts: "Fonts",
       mcp: "MCP Server",
-      "test-environments": "Test Environments",
+      "test-environments": "Testing",
 
       "-- Foundations": {
         title: "Foundations",
