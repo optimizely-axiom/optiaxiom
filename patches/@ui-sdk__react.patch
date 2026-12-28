@@ -53,6 +53,30 @@ index 92e69a50534170e4c2ea880f8137055c19253045..5e519acefa487655c2e0edefb14da52e
      );
    }
    return React.createElement(tag, props);
+diff --git a/dist/segmented-input.js b/dist/segmented-input.js
+index 1c0416662a03f3e936709243067ec96608372f1b..fe4f29d3ccbac1a3302cf8e460db9da2ea6f2a50 100644
+--- a/dist/segmented-input.js
++++ b/dist/segmented-input.js
+@@ -29,8 +29,7 @@ function useSegment(primitive, { segment, render, children, ...props }) {
+ }
+ function useSegmentedRoot(primitive, instance, field, { render, children, ...props }, Segment) {
+   const content = (state) => /* @__PURE__ */ jsxs(Fragment, { children: [
+-    children === void 0 ? state.segments.map((segment) => /* @__PURE__ */ jsx(Segment, { segment }, segment.key)) : typeof children === "function" ? children(state) : children,
+-    /* @__PURE__ */ jsx(HiddenInput, { primitive })
++    children === void 0 ? state.segments.map((segment) => /* @__PURE__ */ jsx(Segment, { segment }, segment.key)) : typeof children === "function" ? children(state) : children
+   ] });
+   return usePart(
+     instance,
+@@ -39,9 +38,6 @@ function useSegmentedRoot(primitive, instance, field, { render, children, ...pro
+     { ...props, children: content, render: controlRender(field, "div", render) }
+   );
+ }
+-function HiddenInput({ primitive }) {
+-  return usePart(primitive, "hidden-input", {}, {}, "input");
+-}
+ export {
+   useSegment,
+   useSegmentedRoot
 diff --git a/dist/use-primitive.js b/dist/use-primitive.js
 index 7918676d000dba20d83cacb5e68120be65e66630..4d24b2de2b9b984b5ca5c9965b097a0e595d5cd9 100644
 --- a/dist/use-primitive.js

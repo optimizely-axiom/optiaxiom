@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { render, screen } from "../../vitest.rtl";
+import { render, screen, within } from "../../vitest.rtl";
 import { Field } from "../field";
 import { DateInput } from "./DateInput";
 
@@ -29,7 +29,9 @@ describe("DateInput component", () => {
   it("should submit the typed date with its form", async () => {
     const { onSubmit, user } = setup();
 
-    await user.type(screen.getByLabelText("Due date"), "2025-01-15");
+    const field = screen.getByRole("group", { name: "Due date" });
+    await user.click(within(field).getByRole("spinbutton", { name: "month" }));
+    await user.keyboard("01152025");
     await user.click(screen.getByRole("button", { name: "Save" }));
 
     expect(onSubmit).toHaveBeenCalledWith({ due: "2025-01-15" });
@@ -43,6 +45,15 @@ describe("DateInput component", () => {
       await screen.findByRole("button", { name: /January 15th, 2025/ }),
     );
 
-    expect(screen.getByLabelText("Due date")).toHaveValue("2025-01-15");
+    const field = screen.getByRole("group", { name: "Due date" });
+    expect(
+      within(field).getByRole("spinbutton", { name: "month" }),
+    ).toHaveValue("01");
+    expect(within(field).getByRole("spinbutton", { name: "day" })).toHaveValue(
+      "15",
+    );
+    expect(within(field).getByRole("spinbutton", { name: "year" })).toHaveValue(
+      "2025",
+    );
   });
 });

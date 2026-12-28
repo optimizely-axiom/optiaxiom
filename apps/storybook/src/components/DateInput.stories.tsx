@@ -9,7 +9,7 @@ import {
   Text,
 } from "@optiaxiom/react";
 import { useState } from "react";
-import { expect, screen, userEvent, waitFor } from "storybook/test";
+import { expect, screen, userEvent, waitFor, within } from "storybook/test";
 
 export default {
   args: {
@@ -43,16 +43,18 @@ export const WithLabel: Story = {
     );
     (await screen.findByText("15")).click();
     const date = new Date();
-    await expect(canvas.getByLabelText("Label")).toHaveValue(
-      date.getFullYear() +
-        "-" +
-        (date.getMonth() + 1).toString().padStart(2, "0") +
-        "-15",
+    const field = canvas.getByRole("group", { name: "Label" });
+    const segment = (name: string) =>
+      within(field).getByRole("spinbutton", { name });
+    await expect(segment("month")).toHaveValue(
+      (date.getMonth() + 1).toString().padStart(2, "0"),
     );
+    await expect(segment("day")).toHaveValue("15");
+    await expect(segment("year")).toHaveValue(date.getFullYear().toString());
 
-    await userEvent.click(canvas.getByLabelText("Label"));
+    await userEvent.click(segment("day"));
     await userEvent.click(await screen.findByRole("button", { name: "Clear" }));
-    await expect(canvas.getByLabelText("Label")).toHaveValue("");
+    await expect(segment("day")).toHaveValue("");
   },
 };
 
@@ -141,7 +143,7 @@ export const Required: Story = {
   },
 };
 
-export const Locale: Story = {
+export const LocaleCalendar: Story = {
   args: {
     defaultValue: "2025-01-22T10:10",
     step: "300",
@@ -205,4 +207,25 @@ export const WithTimePlaceholder: Story = {
         ).toBeVisible(),
     );
   },
+};
+
+export const LocaleInput: Story = {
+  args: {
+    defaultValue: "2026-12-07T00:00",
+    type: "datetime-local",
+  },
+  parameters: {
+    useAxiomProvider: false,
+  },
+  render: (args) => (
+    <Group flexDirection="column" gap="16" w="224">
+      {["en-US", "en-GB", "de-DE", "ja-JP"].map((locale) => (
+        <AxiomProvider key={locale} locale={locale}>
+          <Field label={locale}>
+            <DateInput {...args} aria-label={undefined} />
+          </Field>
+        </AxiomProvider>
+      ))}
+    </Group>
+  ),
 };
