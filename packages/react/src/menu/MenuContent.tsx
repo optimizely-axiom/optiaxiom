@@ -17,6 +17,7 @@ import { Spinner } from "../spinner";
 import { VisuallyHidden } from "../visually-hidden";
 import { useMenuContext } from "./MenuContext";
 import { MenuDialogContent } from "./MenuDialogContent";
+import { MenuFooter } from "./MenuFooter";
 import { MenuInput } from "./MenuInput";
 import { MenuListbox } from "./MenuListbox";
 import { MenuPopoverContent } from "./MenuPopoverContent";
@@ -138,6 +139,7 @@ export const MenuContent = forwardRef<HTMLDivElement, MenuContentProps>(
         >
           {children}
         </MenuListbox>
+        <MenuFooter />
       </Comp>
     );
   },

@@ -7,6 +7,7 @@ const messages = {
   "(first page)": "(first page)",
   "(last page)": "(last page)",
   Accept: "Accept",
+  Actions: "Actions",
   All: "All",
   "Alt+Enter shows more actions.": "Alt+Enter shows more actions.",
   "App companion suggestion": "App companion suggestion",
@@ -18,6 +19,7 @@ const messages = {
   Calendar: "Calendar",
   Cancel: "Cancel",
   "change month": "change month",
+  "Change type": "Change type",
   "change year": "change year",
   "Character limit reached": "Character limit reached",
   "Check to select": "Check to select",
@@ -35,6 +37,7 @@ const messages = {
     (label: string, position: number, count: number) =>
       `Dragging was cancelled. ${label} returned to position ${position} of ${count}.`,
   Error: "Error",
+  Esc: "Esc",
   Expand: "Expand",
   Expanded: "Expanded",
   "Filter...": "Filter...",

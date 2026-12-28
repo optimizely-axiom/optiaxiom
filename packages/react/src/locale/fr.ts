@@ -5,6 +5,7 @@ const messages: Messages = {
   "(first page)": "(première page)",
   "(last page)": "(dernière page)",
   Accept: "Accepter",
+  Actions: "Actions",
   All: "Tout",
   "Alt+Enter shows more actions.":
     "Utilisez Alt+Entrée pour afficher plus d’actions.",
@@ -17,6 +18,7 @@ const messages: Messages = {
   Calendar: "Calendrier",
   Cancel: "Annuler",
   "change month": "changer de mois",
+  "Change type": "Changer de type",
   "change year": "changer d’année",
   "Character limit reached": "Limite de caractères atteinte",
   "Check to select": "Cocher pour sélectionner",
@@ -34,6 +36,7 @@ const messages: Messages = {
     (label, position, count) =>
       `Déplacement annulé. Élément ${label} remis à la position ${position} sur ${count}.`,
   Error: "Erreur",
+  Esc: "Échap",
   Expand: "Développer",
   Expanded: "Développé",
   "Filter...": "Filtrer...",

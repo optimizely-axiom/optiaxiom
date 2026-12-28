@@ -5,6 +5,7 @@ const messages: Messages = {
   "(first page)": "(erste Seite)",
   "(last page)": "(letzte Seite)",
   Accept: "Annehmen",
+  Actions: "Aktionen",
   All: "Alle",
   "Alt+Enter shows more actions.":
     "Mit Alt+Eingabe zeigen Sie weitere Aktionen an.",
@@ -17,6 +18,7 @@ const messages: Messages = {
   Calendar: "Kalender",
   Cancel: "Abbrechen",
   "change month": "Monat ändern",
+  "Change type": "Typ wechseln",
   "change year": "Jahr ändern",
   "Character limit reached": "Zeichenlimit erreicht",
   "Check to select": "Zum Auswählen aktivieren",
@@ -34,6 +36,7 @@ const messages: Messages = {
     (label, position, count) =>
       `Ziehen abgebrochen. ${label} an Position ${position} von ${count} zurückgesetzt.`,
   Error: "Fehler",
+  Esc: "Esc",
   Expand: "Ausklappen",
   Expanded: "Ausgeklappt",
   "Filter...": "Filtern...",

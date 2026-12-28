@@ -5,6 +5,7 @@ const messages: Messages = {
   "(first page)": "(primera página)",
   "(last page)": "(última página)",
   Accept: "Aceptar",
+  Actions: "Acciones",
   All: "Todo",
   "Alt+Enter shows more actions.": "Use Alt+Intro para ver más acciones.",
   "App companion suggestion": "Sugerencia del asistente de la aplicación",
@@ -16,6 +17,7 @@ const messages: Messages = {
   Calendar: "Calendario",
   Cancel: "Cancelar",
   "change month": "cambiar mes",
+  "Change type": "Cambiar tipo",
   "change year": "cambiar año",
   "Character limit reached": "Límite de caracteres alcanzado",
   "Check to select": "Marcar para seleccionar",
@@ -33,6 +35,7 @@ const messages: Messages = {
     (label, position, count) =>
       `Arrastre cancelado. ${label} volvió a la posición ${position} de ${count}.`,
   Error: "Error",
+  Esc: "Esc",
   Expand: "Expandir",
   Expanded: "Expandido",
   "Filter...": "Filtrar...",
