@@ -107,6 +107,12 @@ export const MinMaxDates: Story = {
   },
 };
 
+export const OutOfRange: Story = {
+  args: {
+    defaultValue: "2200-01-22",
+  },
+};
+
 export const Disabled: Story = {
   args: {
     defaultValue: "2025-01-22",

@@ -244,8 +244,8 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
                 }}
                 labelId={fieldLabelId}
                 locale={locale}
-                max={maxProp?.toString()}
-                min={minProp?.toString()}
+                max={max.toString()}
+                min={min.toString()}
                 onValueChange={(next) => forceValueChange(next ?? "")}
                 value={value || null}
               />
