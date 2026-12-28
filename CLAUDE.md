@@ -115,6 +115,9 @@ exactly one thing without dragging unrelated changes with it.
 - Tokens come through `theme` (from `@optiaxiom/globals`) inside `.css.ts` — never a bare token string
   in `style()`. In `.tsx`, use native sprinkle props, not `sprinkles()` + `className`.
 - If styles are just sprinkles, inline them in the `.tsx` — no `.css.ts` file.
+- A component's styles live in its own `.css.ts`, named after it (`TreeItem.tsx` → `TreeItem.css.ts`).
+  A `.tsx` never imports another component's stylesheet; its own `.css.ts` imports the markers or
+  vars it needs. The one exception is `DialogContentImpl`, an implementation detail of `DialogContent`.
 - **Spacing** (`gap`/`p*`/`m*`) uses numeric pixel tokens (`gap="8"`), NOT t-shirt names.
   **Dimensions** (`size`/`w`/`h`) and `borderRadius` use t-shirt tokens. No hard-coded numbers/colors;
   use `surface` not `white`; `z` from the token scale.
