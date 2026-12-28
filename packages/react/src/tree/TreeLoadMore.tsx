@@ -8,7 +8,7 @@ import { Spinner } from "../spinner";
 import { Text } from "../text";
 import { moreValueOf, type TreeOption, useTreeContext } from "./TreeContext";
 
-import * as styles from "./TreeItem.css";
+import * as styles from "./TreeLoadMore.css";
 
 export type TreeLoadMoreProps = {
   /**

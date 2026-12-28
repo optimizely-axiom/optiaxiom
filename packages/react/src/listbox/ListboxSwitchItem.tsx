@@ -5,7 +5,7 @@ import { Group } from "../group";
 import { Switch } from "../switch";
 import { ListboxItem } from "./ListboxItem";
 
-import * as styles from "./ListboxCheckboxItem.css";
+import * as styles from "./ListboxSwitchItem.css";
 
 export type ListboxSwitchItemProps = ComponentPropsWithoutRef<
   typeof ListboxItem
@@ -35,7 +35,7 @@ export const ListboxSwitchItem = forwardRef<
                   }
                 : undefined
             }
-            {...styles.checkbox()}
+            {...styles.toggle()}
           >
             <Switch
               checked={Boolean(
