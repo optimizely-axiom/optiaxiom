@@ -1,4 +1,4 @@
-// The stubs the test-environments guide tells jsdom users to add.
+// The stubs the testing guide tells jsdom users to add.
 globalThis.ResizeObserver ??= class {
   disconnect() {}
   observe() {}
