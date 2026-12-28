@@ -92,6 +92,21 @@ Use the input's role with `check()`, `uncheck()` or `click()`: `checkbox`, `radi
 await page.getByRole("switch", { name: "Notifications" }).check();
 ```
 
+### DateInput
+
+`DateInput` renders a `group` named by its label, holding a `spinbutton` for each part of the date, named by its unit: `"month"`, `"day"`, `"year"`, and `"hour"` and `"minute"` with a time. Click the first part and type its digits: each part moves on to the next once it's full, in the order the locale shows them.
+
+```ts
+const dueDate = page.getByRole("group", { name: "Due date" });
+await dueDate.getByRole("spinbutton", { name: "month" }).click();
+await page.keyboard.type("01152025");
+await expect(dueDate.getByRole("spinbutton", { name: "day" })).toHaveValue(
+  "15",
+);
+```
+
+The label also names a hidden native input that holds the value for forms, so `getByLabelText` finds two elements. Query the group by role instead.
+
 ### Tables
 
 `Table` and `DataTable` header cells are role `columnheader`, and a sortable header carries `aria-sort` and holds a `button` that toggles it. Playwright before 1.57 reports header cells as `cell`, so upgrade to query them by `columnheader`.

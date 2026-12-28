@@ -2,6 +2,7 @@ import { IconCalendar } from "@optiaxiom/icons/IconCalendar";
 import { IconXmark } from "@optiaxiom/icons/IconXmark";
 import { useId } from "@radix-ui/react-id";
 import { useControllableState } from "@radix-ui/react-use-controllable-state";
+import { createDateInputController } from "@ui-sdk/react/date-input";
 import clsx from "clsx";
 import {
   type ComponentPropsWithoutRef,
@@ -15,7 +16,7 @@ import { Calendar } from "../calendar";
 import { useFieldContext } from "../field/internals";
 import { useObserveValue, useResponsiveMatches } from "../hooks";
 import { Input } from "../input";
-import { useMessages } from "../locale";
+import { useLocaleContext, useMessages } from "../locale";
 import {
   type ExcludeProps,
   type ExtendProps,
@@ -28,6 +29,7 @@ import { DateInputAnchor } from "./DateInputAnchor";
 import { DateInputBody } from "./DateInputBody";
 import { DateInputContent } from "./DateInputContent";
 import { DateInputProvider } from "./DateInputContext";
+import { DateInputControl } from "./DateInputControl";
 import { DateInputFooter } from "./DateInputFooter";
 import { DateInputPopover } from "./DateInputPopover";
 import { DateInputTrigger } from "./DateInputTrigger";
@@ -40,6 +42,11 @@ export type DateInputProps = ExtendProps<
     ComponentPropsWithoutRef<typeof Calendar>,
     "holiday" | "placeholder" | "weekend"
   > & {
+    /**
+     * The initial value of the input, when uncontrolled, in the same format as
+     * `value`.
+     */
+    defaultValue?: string;
     /**
      * The latest date the user can enter, in the same format as `value`:
      * `YYYY-MM-DD` for `type="date"`, and `YYYY-MM-DDTHH:MM` for
@@ -75,6 +82,12 @@ export type DateInputProps = ExtendProps<
      * Control whether the input allows only date or both date and time.
      */
     type?: "date" | "datetime-local";
+    /**
+     * The value of the input. Use with `onValueChange` to control it:
+     * `YYYY-MM-DD` for `type="date"`, and `YYYY-MM-DDTHH:MM` for
+     * `type="datetime-local"`.
+     */
+    value?: string;
   }
 >;
 
@@ -94,15 +107,21 @@ export type DateInputProps = ExtendProps<
 export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
   (
     {
+      "aria-label": ariaLabel,
       className,
+      defaultValue,
       disabled,
       holiday,
       max: maxProp,
       min: minProp,
+      name,
       onChange,
+      onValueChange,
       placeholder,
+      required,
       step,
       type = "date",
+      value: valueProp,
       weekend,
       ...props
     },
@@ -113,6 +132,8 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
     );
     const labelId = useId();
     const messages = useMessages();
+    const { locale } = useLocaleContext("@optiaxiom/react/DateInput");
+    const [controller] = useState(createDateInputController);
     // Phones get the calendar in a dialog: a popover under the field leaves
     // little room for it.
     const popover = useResponsiveMatches({ base: false, sm: true });
@@ -122,22 +143,20 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
     const pickerRef = useRef<HTMLButtonElement>(null);
 
     const innerRef = useRef<HTMLInputElement>(null);
-
     const [value, setValue] = useControllableState({
       caller: "@optiaxiom/react/DateInput",
-      defaultProp: props.defaultValue,
-      prop: props.value,
+      defaultProp: defaultValue ?? "",
+      prop: valueProp,
     });
     const [ref, forceValueChange] = useObserveValue(
       innerRef,
       outerRef,
       setValue,
     );
-    const instant =
-      typeof value === "string" ? (toInstant(value) ?? null) : null;
+    const instant = toInstant(value) ?? null;
 
-    // Bounds keep Chrome's year segment to 4 digits. A `datetime-local` input
-    // ignores a date-only bound, so its defaults carry a time.
+    // Bounds keep the calendar to 4-digit years. A `datetime-local` bound
+    // carries a time.
     const withTime = type === "datetime-local";
     const max = maxProp || `2100-12-31${withTime ? "T23:59" : ""}`;
     const min = minProp || `1900-01-01${withTime ? "T00:00" : ""}`;
@@ -152,7 +171,7 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
               addonAfter={
                 value &&
                 !props.readOnly &&
-                !props.required && (
+                !required && (
                   <Button
                     appearance="subtle"
                     aria-label={messages["Clear"]}
@@ -177,52 +196,59 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
                   }}
                   ref={pickerRef}
                   role="img"
-                  {...styles.picker()}
                 >
                   <IconCalendar />
                 </DateInputTrigger>
               }
               asChild
               disabled={disabled}
-              max={max}
-              min={min}
-              onChange={(event) => {
-                onChange?.(event);
-                setValue(event.target.value);
-              }}
-              onClick={(e) => {
-                if (
-                  globalThis.CSS?.supports?.(
-                    "selector(::-webkit-datetime-edit)",
-                  )
-                ) {
-                  e.preventDefault();
-                }
-              }}
               onKeyDown={(e) => {
-                if (
-                  globalThis.CSS?.supports?.(
-                    "selector(::-webkit-datetime-edit)",
-                  )
-                ) {
-                  if (e.key === " ") {
-                    e.preventDefault();
-                    if (!props.readOnly) {
-                      setOpen(true);
-                    }
-                  } else if (e.key === "Escape") {
-                    e.preventDefault();
-                    setOpen(false);
+                if (e.key === " ") {
+                  e.preventDefault();
+                  if (!props.readOnly) {
+                    setOpen(true);
                   }
+                } else if (e.key === "Escape" && popover) {
+                  e.preventDefault();
+                  setOpen(false);
                 }
               }}
-              ref={ref}
-              step={step}
-              type={type}
               {...styles.date({}, className)}
               {...props}
             >
-              <input {...styles.input()} />
+              <DateInputControl
+                aria-label={ariaLabel}
+                controller={controller}
+                granularity={
+                  type === "date"
+                    ? "day"
+                    : step && Number(step) % 60 !== 0
+                      ? "second"
+                      : "minute"
+                }
+                input={{
+                  defaultValue,
+                  max,
+                  min,
+                  name,
+                  onChange: (event) => {
+                    onChange?.(event);
+                    onValueChange?.(event.target.value);
+                    setValue(event.target.value);
+                  },
+                  ref,
+                  required,
+                  step,
+                  type,
+                  value: valueProp,
+                }}
+                labelId={fieldLabelId}
+                locale={locale}
+                max={maxProp?.toString()}
+                min={minProp?.toString()}
+                onValueChange={(next) => forceValueChange(next ?? "")}
+                value={value || null}
+              />
             </Input>
           </DateInputAnchor>
           <DateInputContent
@@ -237,7 +263,13 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
               }
 
               event.preventDefault();
-              innerRef.current?.focus();
+              if (popover) {
+                controller.focus();
+              } else {
+                // The segment group, not a segment: focusing a segment opens
+                // the phone keyboard.
+                innerRef.current?.parentElement?.focus();
+              }
             }}
             onInteractOutside={(event) => {
               if (!(
