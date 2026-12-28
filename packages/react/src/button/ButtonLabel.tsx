@@ -3,13 +3,9 @@ import { forwardRef } from "react";
 import { type BoxProps } from "../box";
 import { Text } from "../text";
 import { ButtonLoadable } from "./ButtonLoadable";
+import { type ButtonRootProps } from "./ButtonRoot";
 
-import * as styles from "./ButtonRoot.css";
-
-export type ButtonLabelProps = BoxProps<
-  "div",
-  Pick<NonNullable<styles.ButtonVariants>, "size">
->;
+export type ButtonLabelProps = BoxProps<"div", Pick<ButtonRootProps, "size">>;
 
 const mapSizeToMargin = {
   sm: "4",
