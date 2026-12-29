@@ -42,11 +42,9 @@ export const trigger = recipe({
         },
         '&[data-orientation="horizontal"]': {
           borderBottomWidth: "2px",
-          marginBottom: "-1px",
         },
         '&[data-orientation="vertical"]': {
           borderRightWidth: "2px",
-          marginRight: "-1px",
           paddingInline: rem("10px"),
         },
         '&[data-state="active"]': {
