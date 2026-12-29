@@ -1,7 +1,7 @@
 // Registers every element lazily, the way consumers load the package. Form
 // elements only construct on that path.
 import "@optiaxiom/web-components";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 
 import { render, screen, waitFor, withinShadowRoot } from "../vitest.rtl";
 
@@ -9,6 +9,20 @@ const Checkbox = "ax-checkbox";
 const Input = "ax-input";
 
 describe("form-associated elements", () => {
+  // waitFor counts its timeout on the fake clock, which runs out long before a
+  // cold fetch of an element's code arrives. Loading it up front leaves the
+  // element only a cached import to resolve.
+  beforeAll(async () => {
+    await Promise.all([
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore
+      import("@optiaxiom/web-components/Checkbox"),
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore
+      import("@optiaxiom/web-components/Input"),
+    ]);
+  });
+
   it("should read the typed text from an input's value", async () => {
     const { user } = render(<Input aria-label="Name" />);
     const element = screen.getByLabelText<HTMLInputElement>("Name");
