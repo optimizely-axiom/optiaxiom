@@ -12,7 +12,7 @@ export const toggle = recipe({
       selectors: {
         "&::before": {
           content: "",
-          inset: rem("-8px"),
+          inset: `${rem("-12px")} ${rem("-4px")}`,
           position: "absolute",
         },
       },
