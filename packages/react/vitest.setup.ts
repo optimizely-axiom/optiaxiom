@@ -18,4 +18,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  // Drops timers queued by the unmount (Radix FocusScope restores focus on a
+  // timeout) so none fire after the file tears down its DOM globals.
+  vi.useRealTimers();
 });
