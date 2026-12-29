@@ -57,23 +57,38 @@ export function TransitionGroup({
   const open = openParent === false ? openParent : openProp;
   const { clear, start } = useTimeout();
   useEffect(() => {
+    // Closing cancels the opening animation, which settles its pending wait:
+    // abort it, or it reopens a closed group.
+    //
+    // The `transitions.length` checks are not redundant with waitForAnimation:
+    // under `TransitionGlobalConfig.skipAnimations`, which the testing guide
+    // tells consumers to set, no Transition registers. Presence must then
+    // update synchronously, or a test that closes with a synchronous
+    // `fireEvent` still sees the trigger expanded.
+    const controller = new AbortController();
     if (open) {
       start(() => {
         if (transitions.length) {
-          void waitForAnimation(transitions).then(() => setPresence(true));
+          void waitForAnimation(transitions, controller.signal).then(() =>
+            setPresence(true),
+          );
         } else {
           setPresence(true);
         }
       }, 10);
-      return clear;
     } else {
       if (transitions.length) {
-        void waitForAnimation(transitions).then(() => setPresence(false));
+        void waitForAnimation(transitions, controller.signal).then(() =>
+          setPresence(false),
+        );
       } else {
         setPresence(false);
       }
-      return;
     }
+    return () => {
+      controller.abort();
+      clear();
+    };
   }, [clear, open, start, setPresence, transitions]);
 
   const childrenRef = useRef(children);
