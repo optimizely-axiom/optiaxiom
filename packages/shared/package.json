@@ -26,10 +26,10 @@
     "@types/node": "^26.6.12",
     "@types/yargs": "^17.0.35",
     "@typescript-eslint/utils": "^8.77.0",
-    "@typescript/native": "npm:typescript@^7.1.2",
     "esbuild-0.17": "npm:esbuild@0.17.6",
     "fast-glob": "^3.3.3",
     "globals": "^17.15.1",
+    "typescript": "^7.1.2",
     "typescript-eslint": "^8.77.0"
   }
 }

@@ -1,7 +1,7 @@
-import { SymbolFlags, TypeFlags } from "@typescript/native/sync";
 import fg from "fast-glob";
 import fs from "fs";
 import path from "path";
+import { SymbolFlags, TypeFlags } from "typescript/sync";
 import { fileURLToPath } from "url";
 
 import { createProgram, Parser } from "../src/docgen.mjs";
@@ -14,10 +14,10 @@ const __dirname = path.dirname(__filename);
  * @typedef {import("../src/docgen.mjs").PropItem} PropItem
  * @typedef {import("../src/getDocs.mjs").Field} Field
  * @typedef {import("../src/getDocs.mjs").Shape} Shape
- * @typedef {import("@typescript/native/sync").Checker} Checker
- * @typedef {import("@typescript/native/sync").Program} Program
- * @typedef {import("@typescript/native/sync").Symbol} Symbol
- * @typedef {import("@typescript/native/sync").Type} Type
+ * @typedef {import("typescript/sync").Checker} Checker
+ * @typedef {import("typescript/sync").Program} Program
+ * @typedef {import("typescript/sync").Symbol} Symbol
+ * @typedef {import("typescript/sync").Type} Type
  */
 
 /**
@@ -247,7 +247,7 @@ function createShapeResolver({ checker, program }, parser, srcPath, docTypes) {
     }
     if (checker.isArrayType(type)) {
       const [element] = checker.getTypeArguments(
-        /** @type {import("@typescript/native/sync").TypeReference} */ (type),
+        /** @type {import("typescript/sync").TypeReference} */ (type),
       );
       const items = element && getShape(element);
       return items && { items };

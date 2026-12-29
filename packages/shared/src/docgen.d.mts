@@ -1,4 +1,4 @@
-import type { Node } from "@typescript/native/ast";
+import type { Node } from "typescript/ast";
 import type {
   API,
   Checker,
@@ -6,7 +6,7 @@ import type {
   Program,
   Symbol,
   Type,
-} from "@typescript/native/sync";
+} from "typescript/sync";
 
 export interface ComponentDoc {
   description: string;

@@ -26,7 +26,6 @@
     "@testing-library/user-event": "^14.6.15",
     "@types/react": "^18.3.33",
     "@types/react-dom": "^18.3.7",
-    "@typescript/native": "npm:typescript@^7.1.2",
     "@vanilla-extract/integration": "^8.0.11",
     "@vanilla-extract/rollup-plugin": "^1.5.4",
     "@vanilla-extract/vite-plugin": "^5.2.6",
@@ -46,7 +45,7 @@
     "rolldown": "^1.6.0",
     "rolldown-plugin-dts": "^0.31.3",
     "tsrs": "7.1.0-beta.tsrs2",
-    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript": "^7.1.2",
     "vitest": "^4.1.12",
     "wait-on": "^9.5.1"
   }
