@@ -1,4 +1,5 @@
-import { SyntaxKind } from "@typescript/native/ast";
+import path from "node:path";
+import { SyntaxKind } from "typescript/ast";
 import {
   isArrowFunction,
   isBindingElement,
@@ -18,9 +19,8 @@ import {
   isSpreadAssignment,
   isStringLiteral,
   isVariableStatement,
-} from "@typescript/native/ast/is";
-import { API, SymbolFlags } from "@typescript/native/sync";
-import path from "node:path";
+} from "typescript/ast/is";
+import { API, SymbolFlags } from "typescript/sync";
 
 /**
  * @typedef {import("./docgen.d.mts").ComponentDoc} ComponentDoc
@@ -28,11 +28,11 @@ import path from "node:path";
  * @typedef {import("./docgen.d.mts").PropItem} PropItem
  * @typedef {import("./docgen.d.mts").PropItemType} PropItemType
  * @typedef {import("./docgen.d.mts").Props} Props
- * @typedef {import("@typescript/native/sync").Checker} Checker
- * @typedef {import("@typescript/native/sync").NodeHandle} NodeHandle
- * @typedef {import("@typescript/native/sync").Program} Program
- * @typedef {import("@typescript/native/sync").Symbol} Symbol
- * @typedef {import("@typescript/native/sync").Type} Type
+ * @typedef {import("typescript/sync").Checker} Checker
+ * @typedef {import("typescript/sync").NodeHandle} NodeHandle
+ * @typedef {import("typescript/sync").Program} Program
+ * @typedef {import("typescript/sync").Symbol} Symbol
+ * @typedef {import("typescript/sync").Type} Type
  * @typedef {{ description: string; fullComment: string; tags: Record<string, string> }} JSDoc
  */
 
@@ -64,7 +64,7 @@ export class Parser {
   #options;
   /** @type {Program} */
   #program;
-  /** @type {Map<string, import("@typescript/native/ast").Node>} */
+  /** @type {Map<string, import("typescript/ast").Node>} */
   #resolved = new Map();
 
   /**
@@ -205,7 +205,7 @@ export class Parser {
         /** @type {string} */ (results[index * 2] ?? "")
       ).replace(/\r\n/g, "\n");
       const tags =
-        /** @type {readonly import("@typescript/native/sync").JSDocTagInfo[]} */ (
+        /** @type {readonly import("typescript/sync").JSDocTagInfo[]} */ (
           results[index * 2 + 1] ?? []
         );
       /** @type {string[]} */
@@ -265,7 +265,7 @@ export class Parser {
 
   /**
    * @param {Symbol} exp
-   * @param {import("@typescript/native/ast").SourceFile} source
+   * @param {import("typescript/ast").SourceFile} source
    * @returns {ComponentDoc | null}
    */
   #getComponentInfo(exp, source) {
@@ -406,7 +406,7 @@ export class Parser {
 
   /**
    * @param {Symbol} exp
-   * @param {import("@typescript/native/ast").SourceFile} source
+   * @param {import("typescript/ast").SourceFile} source
    */
   #getComponentName(exp, source) {
     const displayName =
@@ -427,7 +427,7 @@ export class Parser {
    * statement of its file holds.
    *
    * @param {Symbol} symbol
-   * @param {import("@typescript/native/ast").SourceFile} source
+   * @param {import("typescript/ast").SourceFile} source
    * @returns {Record<string, string>}
    */
   #getDefaultProps(symbol, source) {
@@ -439,7 +439,7 @@ export class Parser {
         ? this.#checker.getSymbolAtLocation(
             named.map(
               (statement) =>
-                /** @type {import("@typescript/native/ast").Node} */ (
+                /** @type {import("typescript/ast").Node} */ (
                   /** @type {{ name: unknown }} */ (statement).name
                 ),
             ),
@@ -456,7 +456,7 @@ export class Parser {
     };
   }
 
-  /** @param {import("@typescript/native/ast").SourceFile} source */
+  /** @param {import("typescript/ast").SourceFile} source */
   #getFileDefaults(source) {
     let defaults = this.#fileDefaults.get(source.fileName);
     if (!defaults) {
@@ -478,7 +478,7 @@ export class Parser {
     return /** @type {Record<string, string>} */ (defaults);
   }
 
-  /** @param {import("@typescript/native/ast").Statement} statement */
+  /** @param {import("typescript/ast").Statement} statement */
   #getDestructuringDefaults(statement) {
     const fn = this.#getFunctionStatement(statement);
     const name = fn?.parameters[0]?.name;
@@ -487,7 +487,7 @@ export class Parser {
       : {};
   }
 
-  /** @param {import("@typescript/native/ast").Statement} statement */
+  /** @param {import("typescript/ast").Statement} statement */
   #getFunctionStatement(statement) {
     if (isFunctionDeclaration(statement)) {
       return statement;
@@ -512,17 +512,16 @@ export class Parser {
   }
 
   /**
-   * @param {readonly import("@typescript/native/ast").Node[]} properties
+   * @param {readonly import("typescript/ast").Node[]} properties
    * @returns {Record<string, string>}
    */
   #getPropMap(properties) {
     /** @type {Record<string, string>} */
     const map = {};
     for (const property of properties) {
-      const name =
-        /** @type {{ name?: import("@typescript/native/ast").Node }} */ (
-          property
-        ).name;
+      const name = /** @type {{ name?: import("typescript/ast").Node }} */ (
+        property
+      ).name;
       if (isSpreadAssignment(property) || !name) {
         continue;
       }
@@ -542,12 +541,12 @@ export class Parser {
    * A default value as written, following identifiers to the literal they
    * hold.
    *
-   * @param {import("@typescript/native/ast").Node} property
+   * @param {import("typescript/ast").Node} property
    * @returns {null | string | undefined}
    */
   #getLiteralValue(property) {
     let initializer =
-      /** @type {{ initializer?: import("@typescript/native/ast").Expression }} */ (
+      /** @type {{ initializer?: import("typescript/ast").Expression }} */ (
         property
       ).initializer;
     if (!initializer && isShorthandPropertyAssignment(property)) {
@@ -557,7 +556,7 @@ export class Parser {
         )?.valueDeclaration;
       initializer =
         decl &&
-        /** @type {{ initializer?: import("@typescript/native/ast").Expression }} */ (
+        /** @type {{ initializer?: import("typescript/ast").Expression }} */ (
           this.resolve(decl)
         ).initializer;
     }
@@ -569,9 +568,8 @@ export class Parser {
         return "false";
       case SyntaxKind.Identifier: {
         if (
-          /** @type {import("@typescript/native/ast").Identifier} */ (
-            initializer
-          ).text === "undefined"
+          /** @type {import("typescript/ast").Identifier} */ (initializer)
+            .text === "undefined"
         ) {
           return "undefined";
         }
@@ -588,7 +586,7 @@ export class Parser {
       case SyntaxKind.NullKeyword:
         return "null";
       case SyntaxKind.NumericLiteral:
-        return `${/** @type {import("@typescript/native/ast").NumericLiteral} */ (initializer).text}`;
+        return `${/** @type {import("typescript/ast").NumericLiteral} */ (initializer).text}`;
       case SyntaxKind.PrefixUnaryExpression:
         return initializer.getFullText().trim();
       case SyntaxKind.PropertyAccessExpression: {
@@ -604,7 +602,7 @@ export class Parser {
         return initializer.getText();
       }
       case SyntaxKind.StringLiteral:
-        return /** @type {import("@typescript/native/ast").StringLiteral} */ (
+        return /** @type {import("typescript/ast").StringLiteral} */ (
           initializer
         ).text.trim();
       case SyntaxKind.TrueKeyword:
@@ -614,7 +612,7 @@ export class Parser {
     }
   }
 
-  /** @param {import("@typescript/native/ast").ImportSpecifier} specifier */
+  /** @param {import("typescript/ast").ImportSpecifier} specifier */
   #getImportedLiteralValue(specifier) {
     const symbol = this.#checker.getSymbolAtLocation(specifier.name);
     if (!symbol) {
@@ -795,7 +793,7 @@ export class Parser {
     const unions = effective.filter((type) => type.isUnionType());
     const memberLists = this.#batch(
       unions.map((type) =>
-        /** @type {import("@typescript/native/sync").UnionType} */ (
+        /** @type {import("typescript/sync").UnionType} */ (
           type
         ).getTypes.gen(),
       ),
@@ -895,7 +893,7 @@ export class Parser {
   /**
    * The declaration a handle points to, parsed once per file.
    *
-   * @template {import("@typescript/native/ast").Node} T
+   * @template {import("typescript/ast").Node} T
    * @param {NodeHandle<T>} handle
    * @returns {T}
    */
@@ -978,7 +976,7 @@ export function getDefaultExportForFile(source) {
   return identifier.length ? identifier : "DefaultName";
 }
 
-/** @param {import("@typescript/native/ast").Node} declaration */
+/** @param {import("typescript/ast").Node} declaration */
 function getClassDisplayName(declaration) {
   if (!isClassDeclaration(declaration)) {
     return "";
@@ -1001,7 +999,7 @@ function getClassDisplayName(declaration) {
 /**
  * The first string assigned to a `.displayName` in the file.
  *
- * @param {import("@typescript/native/ast").SourceFile} source
+ * @param {import("typescript/ast").SourceFile} source
  */
 function getDisplayNameAssignment(source) {
   for (const statement of source.statements) {
@@ -1009,7 +1007,7 @@ function getDisplayNameAssignment(source) {
       continue;
     }
     const expression =
-      /** @type {{ left?: { name?: { text?: string } }; right?: import("@typescript/native/ast").Node }} */ (
+      /** @type {{ left?: { name?: { text?: string } }; right?: import("typescript/ast").Node }} */ (
         statement.expression
       );
     if (
@@ -1023,7 +1021,7 @@ function getDisplayNameAssignment(source) {
   return "";
 }
 
-/** @param {import("@typescript/native/ast").Node} name */
+/** @param {import("typescript/ast").Node} name */
 function getPropertyName(name) {
   switch (name.kind) {
     case SyntaxKind.ComputedPropertyName:
@@ -1038,18 +1036,18 @@ function getPropertyName(name) {
   }
 }
 
-/** @param {import("@typescript/native/ast").Node} node */
+/** @param {import("typescript/ast").Node} node */
 const isTypeLiteral = (node) =>
   node.kind === SyntaxKind.TypeLiteral ||
   node.kind === SyntaxKind.ObjectLiteralExpression;
 
-/** @param {import("@typescript/native/ast").Node} node */
+/** @param {import("typescript/ast").Node} node */
 const isInterfaceOrTypeAliasDeclaration = (node) =>
   node.kind === SyntaxKind.InterfaceDeclaration ||
   node.kind === SyntaxKind.TypeAliasDeclaration;
 
 /**
- * @param {import("@typescript/native/ast").Node} node
+ * @param {import("typescript/ast").Node} node
  * @returns {string}
  */
 const nameOf = (node) =>
@@ -1059,7 +1057,7 @@ const nameOf = (node) =>
 /**
  * The type literals, interfaces and type aliases that declare a prop.
  *
- * @param {import("@typescript/native/ast").Node[]} declarations
+ * @param {import("typescript/ast").Node[]} declarations
  */
 function getDeclarations(declarations) {
   if (declarations.length === 0) {
@@ -1082,7 +1080,7 @@ function getDeclarations(declarations) {
 /**
  * The interface or type alias that declares a prop.
  *
- * @param {import("@typescript/native/ast").Node[]} declarations
+ * @param {import("typescript/ast").Node[]} declarations
  */
 function getParentType(declarations) {
   const parent = declarations[0]?.parent;
