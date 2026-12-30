@@ -140,4 +140,112 @@ describe("Spotlight component", () => {
       "Left and Right arrows switch tabs.",
     );
   });
+
+  it("should run a row that has actions on Enter", async () => {
+    const execute = vi.fn();
+    const { user } = setup({
+      options: [
+        {
+          execute,
+          label: "Spring launch",
+          subOptions: [{ label: "Copy link" }],
+        },
+      ],
+      tabs: undefined,
+    });
+
+    await user.click(await screen.findByRole("combobox"));
+    await user.keyboard("{ArrowDown}{Enter}");
+
+    expect(execute).toHaveBeenCalledTimes(1);
+  });
+
+  it("should open the actions of a row beside it with Alt+Enter", async () => {
+    const execute = vi.fn();
+    const { user } = setup({
+      options: [
+        {
+          execute: () => {},
+          label: "Spring launch",
+          subOptions: [{ execute, label: "Copy link" }],
+        },
+      ],
+      tabs: undefined,
+    });
+
+    await user.click(await screen.findByRole("combobox"));
+    await user.keyboard("{ArrowDown}{Alt>}{Enter}{/Alt}");
+    const action = await screen.findByRole("option", { name: "Copy link" });
+    expect(
+      screen.getByRole("option", { hidden: true, name: "Spring launch" }),
+    ).toBeInTheDocument();
+
+    await user.click(action);
+    expect(execute).toHaveBeenCalledTimes(1);
+  });
+
+  it("should keep a row that has actions in the search results", async () => {
+    const { user } = setup({
+      options: [
+        {
+          execute: () => {},
+          label: "Margin",
+          subOptions: [{ label: "Copy link" }],
+        },
+      ],
+      tabs: undefined,
+    });
+
+    await user.type(await screen.findByRole("combobox"), "mar");
+
+    expect(
+      screen.getAllByRole("option").map((option) => option.textContent),
+    ).toEqual(["Margin"]);
+  });
+
+  it("should close only the actions on Escape", async () => {
+    const { user } = setup({
+      options: [
+        {
+          execute: () => {},
+          label: "Spring launch",
+          subOptions: [{ label: "Copy link" }],
+        },
+      ],
+      tabs: undefined,
+    });
+
+    await user.click(await screen.findByRole("combobox"));
+    await user.keyboard("{ArrowDown}{Alt>}{Enter}{/Alt}");
+    expect(
+      await screen.findByRole("option", { name: "Copy link" }),
+    ).toBeInTheDocument();
+
+    await user.keyboard("{Escape}");
+
+    expect(
+      screen.queryByRole("option", { name: "Copy link" }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole("combobox")).toBeInTheDocument();
+  });
+
+  it("should describe the actions shortcut on the search input and its rows", async () => {
+    setup({
+      options: [
+        {
+          execute: () => {},
+          label: "Spring launch",
+          subOptions: [{ label: "Copy link" }],
+        },
+      ],
+      tabs: undefined,
+    });
+
+    expect(await screen.findByRole("combobox")).toHaveAccessibleDescription(
+      "Alt+Enter shows more actions.",
+    );
+    expect(
+      screen.getByRole("option", { name: "Spring launch" }),
+    ).toHaveAttribute("aria-keyshortcuts", "Alt+Enter");
+  });
 });

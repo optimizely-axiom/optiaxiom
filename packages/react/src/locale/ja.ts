@@ -6,6 +6,7 @@ const messages: Messages = {
   "(last page)": "(最後のページ)",
   Accept: "承認",
   All: "すべて",
+  "Alt+Enter shows more actions.": "Alt+Enter キーでその他の操作を表示します。",
   "App companion suggestion": "アプリコンパニオンの提案",
   Away: "離席中",
   Bold: "太字",

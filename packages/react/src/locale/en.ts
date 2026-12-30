@@ -8,6 +8,7 @@ const messages = {
   "(last page)": "(last page)",
   Accept: "Accept",
   All: "All",
+  "Alt+Enter shows more actions.": "Alt+Enter shows more actions.",
   "App companion suggestion": "App companion suggestion",
   Away: "Away",
   Bold: "Bold",

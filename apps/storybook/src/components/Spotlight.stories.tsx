@@ -139,6 +139,28 @@ export const Tabs: Story = {
   },
 };
 
+export const Actions: Story = {
+  args: {
+    children: <SpotlightContent h="full" />,
+    options: pages.map((page) => ({
+      description: page.description,
+      execute: () => toaster.create(`Opened "${page.title}"`),
+      group: page.category,
+      label: page.title,
+      subOptions: [
+        {
+          execute: () => toaster.create(`Copied link to "${page.title}"`),
+          label: "Copy link",
+        },
+        {
+          execute: () => toaster.create(`Opened "${page.title}" in a new tab`),
+          label: "Open in new tab",
+        },
+      ],
+    })),
+  },
+};
+
 export const IconOnly: Story = {
   args: {
     children: (

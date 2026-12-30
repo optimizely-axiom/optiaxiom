@@ -1,12 +1,15 @@
+import { IconEllipsisStroke } from "@optiaxiom/icons/IconEllipsisStroke";
 import { type ComponentPropsWithoutRef, forwardRef } from "react";
 
+import { Box } from "../box";
 import { CommandListbox } from "../command";
 import { type CommandOption, useCommandContext } from "../command/internals";
+import { Icon } from "../icon";
 import { ListboxLabel, ListboxSeparator } from "../listbox";
 import { shouldShowGroup, shouldShowSeparator } from "../listbox/utils";
 import { Popover } from "../popover";
 import { MenuCheckboxItem } from "./MenuCheckboxItem";
-import { useMenuContext } from "./MenuContext";
+import { hasItemActions, useMenuContext } from "./MenuContext";
 import { MenuItem } from "./MenuItem";
 import { MenuRadioItem } from "./MenuRadioItem";
 import { MenuSubContent } from "./MenuSubContent";
@@ -18,9 +21,13 @@ export type MenuListboxProps = ComponentPropsWithoutRef<typeof CommandListbox>;
 
 export const MenuListbox = forwardRef<HTMLDivElement, MenuListboxProps>(
   ({ children, ...props }, ref) => {
-    const { inputValue } = useCommandContext("@optiaxiom/react/MenuListbox");
+    const { highlightedItem, inputValue } = useCommandContext(
+      "@optiaxiom/react/MenuListbox",
+    );
     const { size } = useMenuContext("@optiaxiom/react/MenuListbox");
-    const { open } = useMenuSubContext("@optiaxiom/react/MenuListbox");
+    const { itemRef, open, setOpen } = useMenuSubContext(
+      "@optiaxiom/react/MenuListbox",
+    );
 
     return (
       <>
@@ -50,13 +57,63 @@ export const MenuListbox = forwardRef<HTMLDivElement, MenuListboxProps>(
                   {shouldShowGroup(group, prevItem) && (
                     <ListboxLabel>{group.label}</ListboxLabel>
                   )}
-                  <Comp index={index} item={item} />
+                  {hasItemActions(item, size) ? (
+                    <MenuItem
+                      addonAfter={
+                        // Shown on the highlighted row only, which follows the
+                        // pointer. Not a button and hidden from screen readers:
+                        // anything focusable inside an option is
+                        // nested-interactive. Alt+Enter is the keyboard path.
+                        item === highlightedItem && (
+                          <Box
+                            alignItems="center"
+                            aria-hidden
+                            color="fg.secondary"
+                            cursor="pointer"
+                            data-row-actions=""
+                            display="flex"
+                            justifyContent="center"
+                            onClick={(event) => {
+                              event.preventDefault();
+                              event.stopPropagation();
+                              setOpen(true);
+                            }}
+                            rounded="sm"
+                            size="sm"
+                          >
+                            <Icon asChild>
+                              <IconEllipsisStroke />
+                            </Icon>
+                          </Box>
+                        )
+                      }
+                      aria-keyshortcuts="Alt+Enter"
+                      index={index}
+                      item={item}
+                      ref={(element) => {
+                        if (element && item === highlightedItem) {
+                          itemRef.current = element;
+                        }
+                      }}
+                    />
+                  ) : (
+                    <Comp index={index} item={item} />
+                  )}
                 </>
               );
             })}
         </CommandListbox>
-        {!inputValue && size === "sm" && (
-          <Popover open={open}>
+        {((!inputValue && size === "sm") ||
+          hasItemActions(highlightedItem, size)) && (
+          // Actions are modal: the rows behind them ignore the pointer, and a
+          // click outside only closes the actions.
+          <Popover
+            modal={size === "lg"}
+            // Not in the small menu: focus moves between the parent input and
+            // the submenu there, which a non-modal popover reads as leaving.
+            onOpenChange={size === "lg" ? setOpen : undefined}
+            open={open}
+          >
             <MenuSubContent />
           </Popover>
         )}
