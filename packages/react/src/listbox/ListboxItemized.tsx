@@ -6,7 +6,10 @@ import { Skeleton } from "../skeleton";
 import { Listbox } from "./Listbox";
 import { ListboxEmpty } from "./ListboxEmpty";
 import { ListboxItem } from "./ListboxItem";
-import { ListboxVirtualized } from "./ListboxVirtualized";
+import {
+  ListboxVirtualized,
+  type ListboxVirtualizedProps,
+} from "./ListboxVirtualized";
 
 const VIRTUALIZE_THRESHOLD = 50;
 
@@ -19,6 +22,10 @@ export type ListboxItemizedProps = BoxProps<
      * Custom empty state content.
      */
     empty?: ReactNode;
+    /**
+     * Whether the keyboard moved the highlight last.
+     */
+    focusVisible?: ListboxVirtualizedProps["focusVisible"];
     /**
      * The currently highlighted item.
      */
@@ -53,6 +60,7 @@ export const ListboxItemized = forwardRef<HTMLDivElement, ListboxItemizedProps>(
     {
       children,
       empty,
+      focusVisible,
       highlightedItem,
       items,
       itemToKey,
@@ -103,6 +111,7 @@ export const ListboxItemized = forwardRef<HTMLDivElement, ListboxItemizedProps>(
         ) : typeof children === "function" ? (
           items.length > VIRTUALIZE_THRESHOLD ? (
             <ListboxVirtualized
+              focusVisible={focusVisible}
               highlightedItem={highlightedItem}
               items={items}
               itemToKey={itemToKey}

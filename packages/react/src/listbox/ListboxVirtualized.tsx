@@ -11,7 +11,7 @@ import {
 } from "react";
 
 import { Box, type BoxProps } from "../box";
-import { useAnimationFrame } from "../hooks";
+import { useAnimationFrame, useEvent } from "../hooks";
 import { useTransitionGroupContext } from "../transition/internals";
 import { Listbox } from "./Listbox";
 
@@ -19,6 +19,10 @@ export type ListboxVirtualizedProps<T = unknown> = BoxProps<
   typeof Listbox,
   {
     children: (item: T, index: number, prevItem: T | undefined) => ReactNode;
+    /**
+     * Whether the keyboard moved the highlight last.
+     */
+    focusVisible?: boolean;
     /**
      * The currently highlighted item.
      */
@@ -43,7 +47,15 @@ export const ListboxVirtualized = forwardRef<
   ListboxVirtualizedProps
 >(
   (
-    { children, highlightedItem, items, itemToKey, mask, ...props },
+    {
+      children,
+      focusVisible,
+      highlightedItem,
+      items,
+      itemToKey,
+      mask,
+      ...props
+    },
     outerRef,
   ) => {
     const innerRef = useRef<HTMLDivElement>(null);
@@ -77,17 +89,37 @@ export const ListboxVirtualized = forwardRef<
       () => new Map(items.map((item, index) => [item, index])),
       [items],
     );
-    useEffect(() => {
+    const scrollToHighlighted = useEvent(() => {
       const index = itemToIndexMap.get(highlightedItem);
+      if (typeof index === "number") {
+        rowVirtualizer.scrollToIndex(index);
+      }
+    });
+    // Opening scrolls to the highlighted row, however the list opened.
+    useEffect(() => {
+      if (presence) {
+        scrollToHighlighted();
+      }
+    }, [presence, scrollToHighlighted]);
+    // After that only keyboard moves scroll, even mid-scroll: a press can land
+    // while the last one is still scrolling. A mouse move clears focusVisible.
+    useEffect(() => {
       if (
         !presence ||
-        typeof index !== "number" ||
-        rowVirtualizer.isScrolling
+        focusVisible === false ||
+        (focusVisible === undefined && rowVirtualizer.isScrolling)
       ) {
         return;
       }
-      rowVirtualizer.scrollToIndex(index);
-    }, [presence, highlightedItem, itemToIndexMap, rowVirtualizer]);
+      scrollToHighlighted();
+    }, [
+      focusVisible,
+      highlightedItem,
+      itemToIndexMap,
+      presence,
+      rowVirtualizer,
+      scrollToHighlighted,
+    ]);
 
     const virtualItems = rowVirtualizer.getVirtualItems();
     const [paddingTop, paddingBottom] =

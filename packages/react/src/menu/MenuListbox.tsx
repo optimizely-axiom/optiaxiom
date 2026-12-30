@@ -19,12 +19,14 @@ export type MenuListboxProps = ComponentPropsWithoutRef<typeof CommandListbox>;
 export const MenuListbox = forwardRef<HTMLDivElement, MenuListboxProps>(
   ({ children, ...props }, ref) => {
     const { inputValue } = useCommandContext("@optiaxiom/react/MenuListbox");
-    const { size } = useMenuContext("@optiaxiom/react/MenuListbox");
+    const { focusVisible, size } = useMenuContext(
+      "@optiaxiom/react/MenuListbox",
+    );
     const { open } = useMenuSubContext("@optiaxiom/react/MenuListbox");
 
     return (
       <>
-        <CommandListbox mask ref={ref} {...props}>
+        <CommandListbox focusVisible={focusVisible} mask ref={ref} {...props}>
           {children ??
             ((
               item: CommandOption,
