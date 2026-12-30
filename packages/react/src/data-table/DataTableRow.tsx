@@ -1,5 +1,4 @@
 import { useComposedRefs } from "@radix-ui/react-compose-refs";
-import { useId } from "@radix-ui/react-id";
 import {
   forwardRef,
   type MouseEvent,
@@ -42,7 +41,8 @@ export const DataTableRow = forwardRef<HTMLTableRowElement, DataTableRowProps>(
     } = useDataTableContext("@optiaxiom/react/DataTableRow");
 
     const [subHighlightedIndex, setSubHighlightedIndex] = useState(-1);
-    const labelId = useId();
+    const [labelIds, setLabelIds] = useState<string[]>([]);
+    const labelId = labelIds.join(" ") || undefined;
 
     const [actions, setActions] = useState<
       Array<{
@@ -113,6 +113,11 @@ export const DataTableRow = forwardRef<HTMLTableRowElement, DataTableRowProps>(
           );
       },
     );
+
+    const onLabelMount = useEvent((id: string) => {
+      setLabelIds((ids) => [...ids, id]);
+      return () => setLabelIds((ids) => ids.filter((item) => item !== id));
+    });
 
     return (
       <TableRow
@@ -296,6 +301,7 @@ export const DataTableRow = forwardRef<HTMLTableRowElement, DataTableRowProps>(
           highlightedIndex={subHighlightedIndex}
           labelId={labelId}
           onActionMount={onActionMount}
+          onLabelMount={onLabelMount}
           row={row}
           setHighlightedIndex={useEvent((nextIndex: number) => {
             setSubHighlightedIndex(nextIndex);

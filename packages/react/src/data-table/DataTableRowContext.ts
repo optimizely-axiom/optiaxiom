@@ -23,6 +23,7 @@ export const [DataTableRowProvider, useDataTableRowContext] = createContext<{
         ref: RefObject<HTMLDivElement>;
       }) => void)
     | undefined;
+  onLabelMount: ((id: string) => () => void) | undefined;
   row: TanStackRow | undefined;
   setHighlightedIndex: ((highlightedIndex: number) => void) | undefined;
   setSelector:
@@ -34,6 +35,7 @@ export const [DataTableRowProvider, useDataTableRowContext] = createContext<{
   highlightedIndex: -1,
   labelId: undefined,
   onActionMount: undefined,
+  onLabelMount: undefined,
   row: undefined,
   setHighlightedIndex: undefined,
   setSelector: undefined,
