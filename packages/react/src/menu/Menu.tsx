@@ -2,6 +2,7 @@ import { useControllableState } from "@radix-ui/react-use-controllable-state";
 import {
   type ComponentPropsWithoutRef,
   type ReactNode,
+  type SetStateAction,
   useEffect,
   useMemo,
   useRef,
@@ -13,12 +14,29 @@ import type { ExcludeProps, ExtendProps } from "../utils";
 import { Command } from "../command";
 import { type CommandOption, resolveItemProperty } from "../command/internals";
 import { Dialog } from "../dialog";
-import { useResponsiveMatches } from "../hooks";
+import { useEvent, useResponsiveMatches } from "../hooks";
 import { useMessages } from "../locale";
 import { MenuProvider } from "./MenuContext";
 import { MenuPopover } from "./MenuPopover";
 import { MenuSubProvider } from "./MenuSubContext";
 import { useMenuSurface } from "./useMenuSurface";
+
+export type MenuChip = {
+  /**
+   * Images or icons to show before the chip label.
+   */
+  addon?: ReactNode;
+  key: string;
+  label: string;
+  /**
+   * Handler that is called when the chip is clicked.
+   */
+  onClick?: () => void;
+  /**
+   * Handler that is called when the chip is removed by a click or Backspace.
+   */
+  onRemove?: () => void;
+};
 
 export type MenuOption = CommandOption;
 
@@ -27,6 +45,15 @@ export type MenuProps = ExcludeProps<
     ComponentPropsWithoutRef<typeof Command>,
     {
       children: ReactNode;
+      /**
+       * Chips shown before the search text, such as applied filters.
+       * Backspace in an empty input removes the last chip.
+       */
+      chips?: MenuChip[];
+      /**
+       * The text the search input starts with each time it opens.
+       */
+      defaultInputValue?: string;
       /**
        * The initial open state in uncontrolled mode.
        */
@@ -44,6 +71,10 @@ export type MenuProps = ExcludeProps<
        */
       onOpenChange?: (open: boolean) => void;
       /**
+       * Handler that is called when the drill-in path changes.
+       */
+      onPathChange?: (path: string[]) => void;
+      /**
        * Handler that is called when the user picks a tab, with `null` for
        * "All".
        */
@@ -56,6 +87,12 @@ export type MenuProps = ExcludeProps<
        * item keep the menu open, such as while an async create finishes.
        */
       open?: boolean;
+      /**
+       * The drill-in path in controlled mode: the keys of the open options,
+       * from the root down. Each key is the option's `key`, or its label.
+       * Menu resets the path each time it opens.
+       */
+      path?: string[];
       /**
        * The placeholder for the search input. The default is translated for
        * the `AxiomProvider` locale.
@@ -79,6 +116,11 @@ export type MenuProps = ExcludeProps<
        * a tab narrows the list to the options whose `tab` matches its label.
        */
       tabs?: string[];
+      /**
+       * Content shown at the start of the tab row, such as a filter button.
+       * Pointer presses on it keep focus in the search input.
+       */
+      tabsAddon?: ReactNode;
     }
   >,
   "enabled" | "onHover" | "onSelect"
@@ -113,19 +155,24 @@ export type MenuProps = ExcludeProps<
  */
 export function Menu({
   children,
+  chips,
+  defaultInputValue,
   defaultOpen = false,
   defaultTab,
   inputValue: inputValueProp,
   inputVisible: inputVisibleProp,
   onInputValueChange,
   onOpenChange,
+  onPathChange,
   onTabChange,
   open: openProp,
   options: optionsProp,
+  path: pathProp,
   placeholder,
   size: sizeProp,
   tab: tabProp,
   tabs = [],
+  tabsAddon,
   ...props
 }: MenuProps) {
   const messages = useMessages();
@@ -150,37 +197,13 @@ export function Menu({
     prop: inputValueProp,
   });
 
-  const [activeItemStack, setActiveItemStack] = useState<CommandOption[]>([]);
   const [tab, setTab] = useControllableState({
     caller: "@optiaxiom/react/Menu",
     defaultProp: defaultTab ?? null,
     onChange: onTabChange,
     prop: tabProp,
   });
-  const [subMenuOpen, setSubMenuOpen] = useState(false);
-  useEffect(() => {
-    if (inputValue && size === "sm") {
-      setSubMenuOpen(false);
-    }
-  }, [inputValue, size]);
-  useEffect(() => {
-    if (size === "sm") {
-      if (!open) {
-        setSubMenuOpen(false);
-      }
-    } else {
-      if (open) {
-        setActiveItemStack((activeItemStack) =>
-          activeItemStack.length ? [] : activeItemStack,
-        );
-      }
-    }
-  }, [open, size]);
-
-  const contentRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const itemRef = useRef<HTMLDivElement | null>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
+  const palette = size === "lg" && (tabs.length > 0 || !!chips);
   const tabOptions = useMemo(
     () =>
       tab === null
@@ -188,6 +211,91 @@ export function Menu({
         : optionsProp.filter((option) => option.tab === tab),
     [optionsProp, tab],
   );
+
+  const [path, setPath] = useControllableState<string[]>({
+    caller: "@optiaxiom/react/Menu",
+    defaultProp: [],
+    onChange: onPathChange,
+    prop: pathProp,
+  });
+  const activeItemStack = useMemo(() => {
+    const stack: CommandOption[] = [];
+    let level = tabOptions;
+    for (const key of path) {
+      const item = level.find(
+        (option) =>
+          (option.key ?? resolveItemProperty(option.label, { inputValue })) ===
+          key,
+      );
+      if (!item) {
+        break;
+      }
+      stack.push(item);
+      level = resolveItemProperty(item.subOptions, { inputValue }) ?? [];
+    }
+    return stack;
+  }, [tabOptions, inputValue, path]);
+  const setActiveItemStack = useEvent(
+    (action: SetStateAction<CommandOption[]>) => {
+      const stack =
+        typeof action === "function" ? action(activeItemStack) : action;
+      if (stack !== activeItemStack) {
+        setPath(
+          stack.map(
+            (option) =>
+              option.key ?? resolveItemProperty(option.label, { inputValue }),
+          ),
+        );
+      }
+    },
+  );
+  const pathKey = path.join("\0");
+  const pathKeyRef = useRef(pathKey);
+  useEffect(() => {
+    if (pathKeyRef.current === pathKey) {
+      return;
+    }
+    pathKeyRef.current = pathKey;
+    if (
+      typeof pathProp !== "undefined" ||
+      activeItemStack.at(-1)?.flattenInSearch === false
+    ) {
+      setInputValue("");
+    }
+  }, [activeItemStack, pathKey, pathProp, setInputValue]);
+
+  const [subMenuOpen, setSubMenuOpen] = useState(false);
+  useEffect(() => {
+    if (inputValue && size === "sm") {
+      setSubMenuOpen(false);
+    }
+  }, [inputValue, size]);
+  const resetPath = useEvent(() =>
+    setPath((path) => (path?.length ? [] : path)),
+  );
+  useEffect(() => {
+    if (size === "sm") {
+      if (!open) {
+        setSubMenuOpen(false);
+      }
+    } else {
+      if (open) {
+        resetPath();
+      }
+    }
+  }, [open, resetPath, size]);
+
+  const [actionKey, setActionKey] = useState<null | string>(null);
+  useEffect(() => {
+    if (!open) {
+      setActionKey(null);
+    }
+  }, [open]);
+
+  const contentRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const itemRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const options = useMemo(
     () =>
       size === "sm"
@@ -201,24 +309,9 @@ export function Menu({
               : resolveItemProperty(option.label, { inputValue }),
           }))
         : activeItemStack.length
-          ? activeItemStack.reduce((result, stackItem) => {
-              const stackKey =
-                stackItem.key ??
-                resolveItemProperty(stackItem.label, { inputValue });
-              for (const resultItem of result) {
-                const resultKey =
-                  resultItem.key ??
-                  resolveItemProperty(resultItem.label, { inputValue });
-                if (resultKey === stackKey) {
-                  return (
-                    resolveItemProperty(resultItem.subOptions, {
-                      inputValue,
-                    }) ?? []
-                  );
-                }
-              }
-              throw new Error(`Could not find item: ${stackKey}`);
-            }, tabOptions)
+          ? (resolveItemProperty(activeItemStack.at(-1)?.subOptions, {
+              inputValue,
+            }) ?? [])
           : tabOptions,
     [activeItemStack, tabOptions, inputValue, size],
   );
@@ -252,12 +345,15 @@ export function Menu({
     if (size === "lg") {
       setInputVisible(inputDefaultVisibleRef.current);
     }
-  }, [activeItemStack, size]);
+  }, [activeItemStack.length, size]);
 
   return (
     <Comp onOpenChange={setOpen} open={open}>
       <MenuProvider
+        actionKey={actionKey}
         activeItemStack={activeItemStack}
+        chips={chips}
+        defaultInputValue={defaultInputValue}
         focusVisible={focusVisible}
         inputRef={inputRef}
         inputVisible={inputVisible}
@@ -270,14 +366,16 @@ export function Menu({
           }
         }}
         open={open}
+        palette={palette}
         placeholder={
-          activeItemStack.length
+          activeItemStack.length && !palette
             ? resolveItemProperty(
                 activeItemStack[activeItemStack.length - 1].label,
                 { inputValue },
               )
             : (placeholder ?? messages["Filter..."])
         }
+        setActionKey={setActionKey}
         setActiveItemStack={setActiveItemStack}
         setFocusVisible={setFocusVisible}
         setOpen={setOpen}
@@ -285,6 +383,7 @@ export function Menu({
         size={size}
         tab={tab}
         tabs={tabs}
+        tabsAddon={tabsAddon}
         tabsVisible={tabs.length > 0 && activeItemStack.length === 0}
         triggerRef={triggerRef}
       >

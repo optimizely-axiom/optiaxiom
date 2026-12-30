@@ -105,6 +105,7 @@ export const addon = recipe({
   variants: {
     slot: {
       after: {
+        alignSelf: "center",
         ml: "8",
       },
       before: {},

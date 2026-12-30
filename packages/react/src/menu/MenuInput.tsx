@@ -9,10 +9,11 @@ import {
 
 import { Box } from "../box";
 import { CommandInput } from "../command";
-import { useCommandContext } from "../command/internals";
+import { resolveItemProperty, useCommandContext } from "../command/internals";
 import { useMessages } from "../locale";
 import { VisuallyHidden } from "../visually-hidden";
 import { useMenuContext } from "./MenuContext";
+import { MenuInputChips } from "./MenuInputChips";
 
 import * as styles from "./MenuInput.css";
 
@@ -22,8 +23,13 @@ export const MenuInput = forwardRef<HTMLInputElement, MenuInputProps>(
   ({ className, onKeyDown, ...props }, outerRef) => {
     const messages = useMessages();
     const {
+      activeItemStack,
+      chips,
+      defaultInputValue,
       inputRef,
       open,
+      palette,
+      setActionKey,
       setActiveItemStack,
       setTab,
       size,
@@ -31,7 +37,7 @@ export const MenuInput = forwardRef<HTMLInputElement, MenuInputProps>(
       tabs,
       tabsVisible,
     } = useMenuContext("@optiaxiom/react/MenuInput");
-    const { downshift, highlightedItem } = useCommandContext(
+    const { downshift, highlightedItem, inputValue } = useCommandContext(
       "@optiaxiom/react/MenuInput",
     );
     const ref = useComposedRefs(inputRef, outerRef);
@@ -52,7 +58,20 @@ export const MenuInput = forwardRef<HTMLInputElement, MenuInputProps>(
     return (
       <Box ref={containerRef} style={{ minWidth: 160 }}>
         <CommandInput
+          {...(palette &&
+            (activeItemStack.length || chips?.length) && {
+              addonBefore: <MenuInputChips />,
+            })}
           aria-describedby={tabsVisible ? hintId : undefined}
+          aria-label={
+            palette && activeItemStack.length
+              ? resolveItemProperty(
+                  activeItemStack[activeItemStack.length - 1].label,
+                  { inputValue },
+                )
+              : props.placeholder
+          }
+          initialValue={defaultInputValue}
           onKeyDown={(event) => {
             onKeyDown?.(event);
             if (event.defaultPrevented) {
@@ -64,11 +83,27 @@ export const MenuInput = forwardRef<HTMLInputElement, MenuInputProps>(
               return;
             }
 
+            if (
+              event.key === "Enter" &&
+              event.altKey &&
+              highlightedItem?.actions?.length
+            ) {
+              event.preventDefault();
+              Object.assign(event, { preventDownshiftDefault: true });
+              setActionKey(
+                highlightedItem.key ??
+                  resolveItemProperty(highlightedItem.label, { inputValue }),
+              );
+              return;
+            }
+
             if (!input.value && event.key === "Backspace" && size === "lg") {
               event.preventDefault();
-              setActiveItemStack((stack) =>
-                stack.length ? stack.slice(0, -1) : stack,
-              );
+              if (activeItemStack.length) {
+                setActiveItemStack((stack) => stack.slice(0, -1));
+              } else if (palette && chips?.length) {
+                chips[chips.length - 1].onRemove?.();
+              }
             } else if (
               !input.value &&
               event.key === "ArrowRight" &&
