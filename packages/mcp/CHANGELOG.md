@@ -1,5 +1,14 @@
 # @optiaxiom/mcp
 
+## 3.6.6
+
+### Patch Changes
+
+- 1d98ee1: softened purple avatar colors, mainly in dark theme
+- 4031bce: fixed `DateInput` field to follow the `AxiomProvider` locale
+- e207c91: added `tabs` to `Menu` and `Spotlight` with option `tab`
+- 2d189cc: renamed the `test-environments` guide to `testing`
+
 ## 3.6.5
 
 ### Patch Changes

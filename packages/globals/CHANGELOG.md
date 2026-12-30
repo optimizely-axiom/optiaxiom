@@ -1,5 +1,11 @@
 # @optiaxiom/globals
 
+## 3.1.3
+
+### Patch Changes
+
+- 1d98ee1: softened purple avatar colors, mainly in dark theme
+
 ## 3.1.2
 
 ### Patch Changes

@@ -1,5 +1,28 @@
 # @optiaxiom/react
 
+## 3.9.0
+
+### Minor Changes
+
+- e207c91: added `tabs` to `Menu` and `Spotlight` with option `tab`
+
+### Patch Changes
+
+- 1d98ee1: softened purple avatar colors, mainly in dark theme
+- ef8a049: restyled `Code` as a tinted chip without backticks
+- 2c0ac34: moved `DateInput` calendar into a dialog on small screens
+- 4031bce: fixed `DateInput` field to follow the `AxiomProvider` locale
+- 2122610: updated dependencies to their latest compatible versions
+- 6dffc92: updated dependencies to their latest compatible versions
+- 3543b0b: hid the Menu and Select item focus ring on mouse move
+- a78c6f1: fixed `Select` and `SearchInput` to follow form reset
+- c3ad8aa: matched menu switch item click area to checkbox items
+- 9bb041e: fixed a stray vertical scrollbar on scrolling `Tabs` rows
+- 4e8d7a6: fixed overlays briefly reopening when closed while still opening
+- 2909343: fixed virtualized lists losing the highlighted item on fast keyboard navigation
+- Updated dependencies [1d98ee1]
+  - @optiaxiom/globals@3.1.3
+
 ## 3.8.3
 
 ### Patch Changes
