@@ -19,7 +19,7 @@ import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-} from "@optiaxiom/react/unstable";
+} from "@optiaxiom/react";
 
 export default () => (
   <HoverCard>
@@ -62,6 +62,26 @@ We can also completely change the trigger by using `asChild` and passing our own
 <PropsTable component="HoverCardContent" />
 
 ## Changelog
+
+### 3.9.0
+
+- Moved component out of **Alpha**.
+
+  ```jsx
+  // Before
+  import {
+    HoverCard,
+    HoverCardContent,
+    HoverCardTrigger,
+  } from "@optiaxiom/react/unstable";
+
+  // After
+  import {
+    HoverCard,
+    HoverCardContent,
+    HoverCardTrigger,
+  } from "@optiaxiom/react";
+  ```
 
 ### 1.7.6
 

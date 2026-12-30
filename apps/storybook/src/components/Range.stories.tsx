@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Box, Field, Group, Text } from "@optiaxiom/react";
-import { Range } from "@optiaxiom/react/unstable";
+import { Box, Field, Group, Range, Text } from "@optiaxiom/react";
 import { useState } from "react";
 import { expect, screen, userEvent, waitFor } from "storybook/test";
 

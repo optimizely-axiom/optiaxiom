@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { AxiomProvider } from "@optiaxiom/react";
-import { Time } from "@optiaxiom/react/unstable";
+import { AxiomProvider, Time } from "@optiaxiom/react";
 
 export default {
   component: Time,

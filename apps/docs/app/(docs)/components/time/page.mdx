@@ -1,0 +1,59 @@
+import { Cards, Demo, Links, PropsTable } from "@/components";
+
+# Time
+
+`Time` component displays a date, and optionally its time, formatted for the current locale inside a semantic `<time>` element.
+
+<Links component="time" />
+
+## Documentation
+
+### Usage
+
+Pass a `Date` object or an ISO 8601 string to the `date` prop. Values that can't be parsed render nothing.
+
+<Demo component="time/usage" />
+
+### Show time
+
+Use the `showTime` prop to add the time of day after the date.
+
+<Demo component="time/show-time-usage" />
+
+### Time only
+
+Set `showDate` to `false` together with `showTime` to show only the time of day.
+
+<Demo component="time/time-only-usage" />
+
+### Locale
+
+Dates are formatted for the locale passed to [AxiomProvider](../axiom-provider/) with the `locale` prop, or the browser locale when none is passed.
+
+### Related
+
+<Cards items={["DateInput"]} />
+
+## Props
+
+### Time
+
+<PropsTable component="Time" />
+
+## Changelog
+
+### 3.9.0
+
+- Moved component out of **Alpha**.
+
+  ```jsx
+  // Before
+  import { Time } from "@optiaxiom/react/unstable";
+
+  // After
+  import { Time } from "@optiaxiom/react";
+  ```
+
+### 1.9.11
+
+- Added component

@@ -119,9 +119,7 @@ export default {
       "data-table": "DataTable",
       "date-input": "DateInput",
       "date-range-picker": "DateRangePicker",
-      "details-panel": {
-        title: <AlphaItem>DetailsPanel</AlphaItem>,
-      },
+      "details-panel": "DetailsPanel",
       dialog: "Dialog",
       disclosure: "Disclosure",
       "dropdown-menu": {
@@ -131,22 +129,16 @@ export default {
       },
       "ellipsis-menu-button": "EllipsisMenuButton",
       field: "Field",
-      "file-upload": {
-        title: <AlphaItem>FileUpload</AlphaItem>,
-      },
+      "file-upload": "FileUpload",
       flex: {
         title: <LegacyItem replacedBy="/components/group/">Flex</LegacyItem>,
       },
       grid: "Grid",
       group: "Group",
       heading: "Heading",
-      "hover-card": {
-        title: <AlphaItem>HoverCard</AlphaItem>,
-      },
+      "hover-card": "HoverCard",
       indicator: "Indicator",
-      "inline-input": {
-        display: "hidden",
-      },
+      "inline-input": "InlineInput",
       input: "Input",
       kbd: {
         display: "hidden",
@@ -162,24 +154,18 @@ export default {
       pill: {
         title: <AlphaItem>Pill</AlphaItem>,
       },
-      "pill-menu": {
-        title: <AlphaItem>PillMenu</AlphaItem>,
-      },
+      "pill-menu": "PillMenu",
       popover: "Popover",
       progress: "Progress",
       "radio-group": "RadioGroup",
-      range: {
-        title: <AlphaItem>Range</AlphaItem>,
-      },
+      range: "Range",
       "search-input": "SearchInput",
       "segmented-control": "SegmentedControl",
       select: "Select",
       separator: "Separator",
       sidebar: "Sidebar",
       skeleton: "Skeleton",
-      sortable: {
-        title: <AlphaItem>Sortable</AlphaItem>,
-      },
+      sortable: "Sortable",
       spinner: "Spinner",
       spotlight: {
         title: <AlphaItem>Spotlight</AlphaItem>,
@@ -189,12 +175,14 @@ export default {
       tabs: "Tabs",
       text: "Text",
       textarea: "Textarea",
+      time: "Time",
       toast: "Toast",
       "toggle-button": "ToggleButton",
       tooltip: "Tooltip",
       tree: {
         title: <AlphaItem>Tree</AlphaItem>,
       },
+      "visually-hidden": "VisuallyHidden",
     },
     title: "Components",
   },

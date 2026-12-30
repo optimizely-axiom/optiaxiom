@@ -10,7 +10,7 @@ export type DataTableExpandableHeaderProps = {
  * Table header component for expandable columns.
  *
  * @group DataTable
- * @experimental
+ * @since 1.7.0
  */
 export function DataTableExpandableHeader({
   children,

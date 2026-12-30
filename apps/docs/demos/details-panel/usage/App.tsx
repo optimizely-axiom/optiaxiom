@@ -1,10 +1,11 @@
-import { Box, Button } from "@optiaxiom/react";
 import {
+  Box,
+  Button,
   DetailsPanel,
   DetailsPanelBody,
   DetailsPanelFooter,
   DetailsPanelHeader,
-} from "@optiaxiom/react/unstable";
+} from "@optiaxiom/react";
 
 export function App() {
   return (

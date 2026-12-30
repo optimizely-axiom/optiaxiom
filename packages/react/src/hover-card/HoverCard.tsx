@@ -15,7 +15,6 @@ export type HoverCardProps = ComponentPropsWithoutRef<
  * @category overlay
  * @group HoverCard
  * @since 1.7.6
- * @experimental
  */
 export function HoverCard({
   children,

@@ -1,0 +1,51 @@
+import { Demo, Links, PropsTable } from "@/components";
+
+# VisuallyHidden
+
+`VisuallyHidden` component hides content visually while keeping it available to screen readers, such as extra context for an icon or a button label.
+
+<Links component="visually-hidden" />
+
+## Documentation
+
+### Usage
+
+Wrap the text that only screen reader users need. The button below reads as "Delete invoice INV001" to a screen reader.
+
+<Demo component="visually-hidden/usage" />
+
+### Status messages
+
+Add `role="status"` to announce a status message. Keep the element mounted and change only its text: most screen readers don't announce a region that mounts with its text already in it.
+
+<Demo component="visually-hidden/status-usage" />
+
+### Disabled
+
+Use the `disabled` prop to show the content visually instead of hiding it.
+
+<Demo component="visually-hidden/disabled-usage" />
+
+## Props
+
+### VisuallyHidden
+
+<PropsTable component="VisuallyHidden" />
+
+## Changelog
+
+### 3.9.0
+
+- Moved component out of **Alpha**.
+
+  ```jsx
+  // Before
+  import { VisuallyHidden } from "@optiaxiom/react/unstable";
+
+  // After
+  import { VisuallyHidden } from "@optiaxiom/react";
+  ```
+
+### 1.9.18
+
+- Added component

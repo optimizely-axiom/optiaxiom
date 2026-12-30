@@ -1,5 +1,5 @@
 import { Cards, Demo, Links, PropsTable } from "@/components";
-import { Alert, Badge } from "@optiaxiom/react";
+import { Alert } from "@optiaxiom/react";
 
 # DataTable
 
@@ -231,7 +231,7 @@ A collection page combines a search input and filter menus above the table with 
 
 <Demo component="data-table/list-view-usage" />
 
-### Expanding rows <Badge intent="primary">ALPHA</Badge>
+### Expanding rows
 
 Follow the [expanding guide](https://tanstack.com/table/latest/docs/guide/expanding) to allow expanding and collapsing rows with `getExpandedRowModel` and `getSubRows`. On v9, register `rowExpandingFeature` with `expandedRowModel: createExpandedRowModel()`.
 
@@ -291,6 +291,24 @@ Columns will be virtualized when there are more than 20 columns in a table and r
 - Mark one `DataTableAction` per row as `primary` to enable arrow key navigation between rows and actions.
 
 ## Changelog
+
+### 3.9.0
+
+- Moved `DataTableExpandableCell` and `DataTableExpandableHeader` out of **Alpha**.
+
+  ```jsx
+  // Before
+  import {
+    DataTableExpandableCell,
+    DataTableExpandableHeader,
+  } from "@optiaxiom/react/unstable";
+
+  // After
+  import {
+    DataTableExpandableCell,
+    DataTableExpandableHeader,
+  } from "@optiaxiom/react";
+  ```
 
 ### 3.7.0
 

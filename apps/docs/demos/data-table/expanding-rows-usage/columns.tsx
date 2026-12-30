@@ -1,7 +1,7 @@
 import {
   DataTableExpandableCell,
   DataTableExpandableHeader,
-} from "@optiaxiom/react/unstable";
+} from "@optiaxiom/react";
 import { createColumnHelper } from "@tanstack/react-table";
 
 type Data = {

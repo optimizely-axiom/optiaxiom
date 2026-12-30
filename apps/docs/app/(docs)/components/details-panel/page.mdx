@@ -21,7 +21,7 @@ import {
   DetailsPanelBody,
   DetailsPanelFooter,
   DetailsPanelHeader,
-} from "@optiaxiom/react/unstable";
+} from "@optiaxiom/react";
 
 export default () => (
   <DetailsPanel>
@@ -55,6 +55,18 @@ export default () => (
 <PropsTable component="DetailsPanelFooter" />
 
 ## Changelog
+
+### 3.9.0
+
+- Moved component out of **Alpha**.
+
+  ```jsx
+  // Before
+  import { DetailsPanel, DetailsPanelBody } from "@optiaxiom/react/unstable";
+
+  // After
+  import { DetailsPanel, DetailsPanelBody } from "@optiaxiom/react";
+  ```
 
 ### 1.6.0
 

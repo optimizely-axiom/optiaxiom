@@ -2,7 +2,7 @@
 
 import type { ComponentPropsWithRef } from "react";
 
-import { Range } from "@optiaxiom/react/unstable";
+import { Range } from "@optiaxiom/react";
 
 export function App({
   size,

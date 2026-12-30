@@ -1,13 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { IconXmark } from "@optiaxiom/icons";
-import { Button, Group } from "@optiaxiom/react";
 import {
+  Button,
   DetailsPanel,
   DetailsPanelBody,
   DetailsPanelFooter,
   DetailsPanelHeader,
-} from "@optiaxiom/react/unstable";
+  Group,
+} from "@optiaxiom/react";
 
 export default {
   args: {

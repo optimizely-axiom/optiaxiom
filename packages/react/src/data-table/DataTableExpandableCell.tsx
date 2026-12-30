@@ -40,7 +40,7 @@ export type DataTableExpandableCellProps<TData, TValue> = {
  * Table cell component with expandable row functionality.
  *
  * @group DataTable
- * @experimental
+ * @since 1.7.0
  */
 export function DataTableExpandableCell<TData, TValue>({
   children,

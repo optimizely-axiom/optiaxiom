@@ -10,6 +10,11 @@ import {
 import {
   Box,
   Button,
+  FileUpload,
+  FileUploadDropzone,
+  FileUploadList,
+  type FileUploadListProps,
+  FileUploadTrigger,
   Group,
   Menu,
   MenuContent,
@@ -18,15 +23,8 @@ import {
   Textarea,
   toaster,
   Tooltip,
-} from "@optiaxiom/react";
-import {
-  FileUpload,
-  FileUploadDropzone,
-  FileUploadList,
-  type FileUploadListProps,
-  FileUploadTrigger,
   useFileUploadTrigger,
-} from "@optiaxiom/react/unstable";
+} from "@optiaxiom/react";
 import { useState } from "react";
 
 export default {

@@ -1,11 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Field, Flex, type MenuOption } from "@optiaxiom/react";
 import {
+  Field,
+  Flex,
+  type MenuOption,
   PillMenu,
   PillMenuContent,
   PillMenuTrigger,
-} from "@optiaxiom/react/unstable";
+} from "@optiaxiom/react";
 import {
   type ComponentPropsWithoutRef,
   useMemo,

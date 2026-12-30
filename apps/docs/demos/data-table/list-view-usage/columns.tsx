@@ -6,8 +6,8 @@ import {
   MenuContent,
   MenuTrigger,
   toaster,
+  VisuallyHidden,
 } from "@optiaxiom/react";
-import { VisuallyHidden } from "@optiaxiom/react/unstable";
 import { createColumnHelper } from "@tanstack/react-table";
 
 import type { Item } from "./data";

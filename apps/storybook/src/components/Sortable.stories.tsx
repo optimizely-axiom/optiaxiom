@@ -12,15 +12,13 @@ import {
   DisclosureContent,
   DisclosureTrigger,
   Group,
-  Text,
-} from "@optiaxiom/react";
-import { de } from "@optiaxiom/react/locale/de";
-import {
   Sortable,
   SortableGroup,
   SortableHandle,
   SortableItem,
-} from "@optiaxiom/react/unstable";
+  Text,
+} from "@optiaxiom/react";
+import { de } from "@optiaxiom/react/locale/de";
 import { useState } from "react";
 import { expect, userEvent, waitFor } from "storybook/test";
 

@@ -115,6 +115,11 @@
       "import": "./dist/esm/date-range-picker.js",
       "require": "./dist/cjs/date-range-picker.js"
     },
+    "./details-panel": {
+      "types": "./dist/details-panel.d.ts",
+      "import": "./dist/esm/details-panel.js",
+      "require": "./dist/cjs/details-panel.js"
+    },
     "./dialog": {
       "types": "./dist/dialog.d.ts",
       "import": "./dist/esm/dialog.js",
@@ -150,6 +155,11 @@
       "import": "./dist/esm/field.js",
       "require": "./dist/cjs/field.js"
     },
+    "./file-upload": {
+      "types": "./dist/file-upload.d.ts",
+      "import": "./dist/esm/file-upload.js",
+      "require": "./dist/cjs/file-upload.js"
+    },
     "./flex": {
       "types": "./dist/flex.d.ts",
       "import": "./dist/esm/flex.js",
@@ -170,10 +180,20 @@
       "import": "./dist/esm/heading.js",
       "require": "./dist/cjs/heading.js"
     },
+    "./hover-card": {
+      "types": "./dist/hover-card.d.ts",
+      "import": "./dist/esm/hover-card.js",
+      "require": "./dist/cjs/hover-card.js"
+    },
     "./indicator": {
       "types": "./dist/indicator.d.ts",
       "import": "./dist/esm/indicator.js",
       "require": "./dist/cjs/indicator.js"
+    },
+    "./inline-input": {
+      "types": "./dist/inline-input.d.ts",
+      "import": "./dist/esm/inline-input.js",
+      "require": "./dist/cjs/inline-input.js"
     },
     "./input": {
       "types": "./dist/input.d.ts",
@@ -256,6 +276,11 @@
       "import": "./dist/esm/paper.js",
       "require": "./dist/cjs/paper.js"
     },
+    "./pill-menu": {
+      "types": "./dist/pill-menu.d.ts",
+      "import": "./dist/esm/pill-menu.js",
+      "require": "./dist/cjs/pill-menu.js"
+    },
     "./popover": {
       "types": "./dist/popover.d.ts",
       "import": "./dist/esm/popover.js",
@@ -270,6 +295,11 @@
       "types": "./dist/radio.d.ts",
       "import": "./dist/esm/radio.js",
       "require": "./dist/cjs/radio.js"
+    },
+    "./range": {
+      "types": "./dist/range.d.ts",
+      "import": "./dist/esm/range.js",
+      "require": "./dist/cjs/range.js"
     },
     "./search-input": {
       "types": "./dist/search-input.d.ts",
@@ -300,6 +330,11 @@
       "types": "./dist/skeleton.d.ts",
       "import": "./dist/esm/skeleton.js",
       "require": "./dist/cjs/skeleton.js"
+    },
+    "./sortable": {
+      "types": "./dist/sortable.d.ts",
+      "import": "./dist/esm/sortable.js",
+      "require": "./dist/cjs/sortable.js"
     },
     "./spinner": {
       "types": "./dist/spinner.d.ts",
@@ -356,6 +391,11 @@
       "import": "./dist/esm/theme-provider.js",
       "require": "./dist/cjs/theme-provider.js"
     },
+    "./time": {
+      "types": "./dist/time.d.ts",
+      "import": "./dist/esm/time.js",
+      "require": "./dist/cjs/time.js"
+    },
     "./toast": {
       "types": "./dist/toast.d.ts",
       "import": "./dist/esm/toast.js",
@@ -380,6 +420,11 @@
       "types": "./dist/unstable.d.ts",
       "import": "./dist/esm/unstable.js",
       "require": "./dist/cjs/unstable.js"
+    },
+    "./visually-hidden": {
+      "types": "./dist/visually-hidden.d.ts",
+      "import": "./dist/esm/visually-hidden.js",
+      "require": "./dist/cjs/visually-hidden.js"
     }
   },
   "sideEffects": [

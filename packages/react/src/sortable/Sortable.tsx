@@ -62,7 +62,6 @@ type List = Exclude<SortableItemProps["item"], string>[] | string[];
  * @group Sortable
  * @category actions
  * @since 1.5.0
- * @experimental
  */
 export const Sortable = forwardRef<HTMLDivElement, SortableProps<Items>>(
   ({ children, items: itemsProp, onChange, onItemsChange, ...props }, ref) => {

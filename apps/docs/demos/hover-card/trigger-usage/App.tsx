@@ -1,10 +1,11 @@
 import { IconEnvelope } from "@optiaxiom/icons";
-import { Button, Text } from "@optiaxiom/react";
 import {
+  Button,
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-} from "@optiaxiom/react/unstable";
+  Text,
+} from "@optiaxiom/react";
 
 export function App() {
   return (

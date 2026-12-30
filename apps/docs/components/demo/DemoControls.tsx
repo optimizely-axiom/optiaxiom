@@ -5,12 +5,12 @@ import {
   Field,
   Group,
   Input,
+  Range,
   Select,
   SelectContent,
   SelectTrigger,
   Switch,
 } from "@optiaxiom/react";
-import { Range } from "@optiaxiom/react/unstable";
 
 type DemoControlProps = ComponentPropsWithRef<typeof Group> & {
   onChange: Dispatch<

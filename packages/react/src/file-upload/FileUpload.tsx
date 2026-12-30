@@ -34,7 +34,6 @@ export type FileUploadProps = BoxProps<
  *
  * @category form
  * @since 1.6.0
- * @experimental
  */
 export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
   (

@@ -1,11 +1,11 @@
 "use client";
 
-import { type MenuOption } from "@optiaxiom/react";
 import {
+  type MenuOption,
   PillMenu,
   PillMenuContent,
   PillMenuTrigger,
-} from "@optiaxiom/react/unstable";
+} from "@optiaxiom/react";
 import { useMemo, useState } from "react";
 
 const colors = ["Ocean", "Blue", "Purple", "Red", "Orange", "Yellow"];

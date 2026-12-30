@@ -20,6 +20,8 @@ export type VisuallyHiddenProps = ComponentPropsWithoutRef<
  * and `aria-live` land on that element. For a status message, keep the live
  * region mounted and change only its text: most screen readers don't announce
  * a region that mounts with its text already in it.
+ *
+ * @since 1.9.18
  */
 export const VisuallyHidden = forwardRef<HTMLSpanElement, VisuallyHiddenProps>(
   ({ asChild, children, disabled, style, ...props }, ref) => {

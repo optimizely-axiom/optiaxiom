@@ -22,13 +22,11 @@ import {
   MenuContent,
   MenuTrigger,
   RadioGroup,
-  Text,
-} from "@optiaxiom/react";
-import {
   Sortable,
   SortableHandle,
   SortableItem,
-} from "@optiaxiom/react/unstable";
+  Text,
+} from "@optiaxiom/react";
 import { useState } from "react";
 import { expect, screen, userEvent } from "storybook/test";
 

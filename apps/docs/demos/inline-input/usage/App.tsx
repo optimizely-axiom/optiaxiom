@@ -1,5 +1,4 @@
-import { Text } from "@optiaxiom/react";
-import { InlineInput } from "@optiaxiom/react/unstable";
+import { InlineInput, Text } from "@optiaxiom/react";
 
 export function App() {
   return (
