@@ -292,9 +292,7 @@ export function Menu({
           enabled={open ? activeItemStack.length + 1 : false}
           inputValue={inputValue}
           onHover={(item, pointer) => {
-            if (!pointer) {
-              setFocusVisible(true);
-            }
+            setFocusVisible(!pointer);
             setSubMenuOpen(
               pointer &&
                 (typeof item.subOptions === "function" ||
