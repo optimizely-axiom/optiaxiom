@@ -1,5 +1,6 @@
 import { useComposedRefs } from "@radix-ui/react-compose-refs";
 import { useId } from "@radix-ui/react-id";
+import { useLayoutEffect } from "@radix-ui/react-use-layout-effect";
 import {
   forwardRef,
   type MouseEvent,
@@ -90,9 +91,10 @@ export const DataTableRow = forwardRef<HTMLTableRowElement, DataTableRowProps>(
 
     /**
      * Keep the highlight on the focused row when data changes move it to a new
-     * index, so arrow keys and `tabIndex` follow the row.
+     * index, so arrow keys and `tabIndex` follow the row. Not a passive effect:
+     * a key press landing before it ran would step from the old index.
      */
-    useEffect(() => {
+    useLayoutEffect(() => {
       if (innerRef.current?.contains(document.activeElement)) {
         setHighlightedIndex(index);
       }
