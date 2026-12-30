@@ -240,10 +240,11 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           setHighlightedIndex(changes.highlightedIndex);
         }
 
-        if (!(
-          changes.type === useSelect.stateChangeTypes.ItemMouseMove ||
-          changes.type === useSelect.stateChangeTypes.ToggleButtonClick
-        )) {
+        if (changes.type === useSelect.stateChangeTypes.ItemMouseMove) {
+          setFocusVisible(false);
+        } else if (
+          changes.type !== useSelect.stateChangeTypes.ToggleButtonClick
+        ) {
           setFocusVisible(true);
         }
       },
