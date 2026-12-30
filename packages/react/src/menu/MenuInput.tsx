@@ -1,5 +1,6 @@
 import { useComposedRefs } from "@radix-ui/react-compose-refs";
 import { useId } from "@radix-ui/react-id";
+import clsx from "clsx";
 import {
   type ComponentPropsWithoutRef,
   forwardRef,
@@ -12,7 +13,8 @@ import { CommandInput } from "../command";
 import { useCommandContext } from "../command/internals";
 import { useMessages } from "../locale";
 import { VisuallyHidden } from "../visually-hidden";
-import { useMenuContext } from "./MenuContext";
+import { hasItemActions, useMenuContext } from "./MenuContext";
+import { useMenuSubContext } from "./MenuSubContext";
 
 import * as styles from "./MenuInput.css";
 
@@ -31,11 +33,16 @@ export const MenuInput = forwardRef<HTMLInputElement, MenuInputProps>(
       tabs,
       tabsVisible,
     } = useMenuContext("@optiaxiom/react/MenuInput");
-    const { downshift, highlightedItem } = useCommandContext(
+    const { downshift, highlightedItem, items } = useCommandContext(
+      "@optiaxiom/react/MenuInput",
+    );
+    const { setOpen: setSubMenuOpen } = useMenuSubContext(
       "@optiaxiom/react/MenuInput",
     );
     const ref = useComposedRefs(inputRef, outerRef);
     const hintId = useId();
+    const actionsHintId = useId();
+    const actionsVisible = items.some((item) => hasItemActions(item, size));
 
     const containerRef = useRef<HTMLDivElement>(null);
     useEffect(() => {
@@ -52,7 +59,10 @@ export const MenuInput = forwardRef<HTMLInputElement, MenuInputProps>(
     return (
       <Box ref={containerRef} style={{ minWidth: 160 }}>
         <CommandInput
-          aria-describedby={tabsVisible ? hintId : undefined}
+          aria-describedby={
+            clsx(tabsVisible && hintId, actionsVisible && actionsHintId) ||
+            undefined
+          }
           onKeyDown={(event) => {
             onKeyDown?.(event);
             if (event.defaultPrevented) {
@@ -64,7 +74,19 @@ export const MenuInput = forwardRef<HTMLInputElement, MenuInputProps>(
               return;
             }
 
-            if (!input.value && event.key === "Backspace" && size === "lg") {
+            if (
+              event.key === "Enter" &&
+              event.altKey &&
+              hasItemActions(highlightedItem, size)
+            ) {
+              event.preventDefault();
+              Object.assign(event, { preventDownshiftDefault: true });
+              setSubMenuOpen(true);
+            } else if (
+              !input.value &&
+              event.key === "Backspace" &&
+              size === "lg"
+            ) {
               event.preventDefault();
               setActiveItemStack((stack) =>
                 stack.length ? stack.slice(0, -1) : stack,
@@ -112,6 +134,11 @@ export const MenuInput = forwardRef<HTMLInputElement, MenuInputProps>(
         {tabsVisible && (
           <VisuallyHidden id={hintId}>
             {messages["Left and Right arrows switch tabs."]}
+          </VisuallyHidden>
+        )}
+        {actionsVisible && (
+          <VisuallyHidden id={actionsHintId}>
+            {messages["Alt+Enter shows more actions."]}
           </VisuallyHidden>
         )}
       </Box>

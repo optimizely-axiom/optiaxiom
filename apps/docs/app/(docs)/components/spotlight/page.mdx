@@ -41,6 +41,12 @@ To load results for the picked tab yourself, such as from a server that searches
 
 <Demo component="spotlight/tabs-usage" />
 
+### Actions
+
+Give an option both `execute` (or `href`) and `subOptions` to show the sub-options as actions beside it. Enter still runs the option; Alt+Enter, or the … button on the highlighted row, opens its actions. Escape closes only the actions. While searching, the option matches by its own label, not by its actions. Options with only `subOptions` still open as a nested list.
+
+<Demo component="spotlight/actions-usage" />
+
 ### Recent items
 
 Use the `visible` callback on options to show recent items while the search input is empty, and search results once the user types.

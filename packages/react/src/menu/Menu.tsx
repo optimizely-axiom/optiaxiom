@@ -15,7 +15,7 @@ import { type CommandOption, resolveItemProperty } from "../command/internals";
 import { Dialog } from "../dialog";
 import { useResponsiveMatches } from "../hooks";
 import { useMessages } from "../locale";
-import { MenuProvider } from "./MenuContext";
+import { hasItemActions, MenuProvider } from "./MenuContext";
 import { MenuPopover } from "./MenuPopover";
 import { MenuSubProvider } from "./MenuSubContext";
 import { useMenuSurface } from "./useMenuSurface";
@@ -297,6 +297,7 @@ export function Menu({
             }
             setSubMenuOpen(
               pointer &&
+                size === "sm" &&
                 (typeof item.subOptions === "function" ||
                   !!item.subOptions?.length),
             );
@@ -304,8 +305,9 @@ export function Menu({
           onInputValueChange={setInputValue}
           onSelect={(item, { dismiss }) => {
             if (
-              typeof item.subOptions === "function" ||
-              item.subOptions?.length
+              (typeof item.subOptions === "function" ||
+                item.subOptions?.length) &&
+              !hasItemActions(item, size)
             ) {
               if (size === "lg") {
                 setActiveItemStack((stack) => [...(stack ?? []), item]);

@@ -70,7 +70,9 @@ export const useCommandItems = ({
     const callback =
       (parentOption?: CommandOption) =>
       (item: CommandOption): CommandOption[] => {
-        return item.subOptions && substring
+        // A row that runs or links somewhere stays a result itself; only
+        // rows that just open sub-options are replaced by them while typing.
+        return item.subOptions && substring && !(item.execute || item.href)
           ? resolveItemProperty(item.subOptions, { inputValue }).flatMap(
               callback(item),
             )
