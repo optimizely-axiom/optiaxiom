@@ -66,6 +66,7 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(
     );
     const {
       downshift,
+      focusVisible,
       highlightedItem,
       highlightedItemRef,
       isOpen,
@@ -115,6 +116,7 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(
                 sideOffset={4}
               >
                 <ListboxItemized
+                  focusVisible={focusVisible}
                   highlightedItem={highlightedItem}
                   items={items}
                   itemToKey={(item: SelectOption) => item.value}
